@@ -1,0 +1,449 @@
+{
+ "versao": "Vídeo 2, parte 1 (o achado e o tamanho), roteiro v4",
+ "cenas": [
+  {
+   "tipo": "s1_fato",
+   "texto": "Dia da eleição, cinco e sete da tarde. Em Bragança, no Pará, um mesário digita o número do título dele na urna. Dois segundos depois, o mesmo número é digitado em outra urna, em Rio Maria. Setecentos e oitenta e seis quilômetros dali. Ninguém está em dois lugares em dois segundos.",
+   "legendas": [
+    [
+     "Dia da eleição,",
+     "Dia da eleição,"
+    ],
+    [
+     "cinco e sete da tarde.",
+     "17h07."
+    ],
+    [
+     "Em Bragança, no Pará,",
+     "Em Bragança, no Pará,"
+    ],
+    [
+     "um mesário digita o número do título dele na urna.",
+     "um mesário digita o número do título dele na urna."
+    ],
+    [
+     "Dois segundos depois,",
+     "2 segundos depois,"
+    ],
+    [
+     "o mesmo número é digitado em outra urna,",
+     "o mesmo número é digitado em outra urna,"
+    ],
+    [
+     "em Rio Maria.",
+     "em Rio Maria."
+    ],
+    [
+     "Setecentos e oitenta e seis quilômetros dali.",
+     "786 quilômetros dali."
+    ],
+    [
+     "Ninguém está em dois lugares",
+     "Ninguém está em dois lugares"
+    ],
+    [
+     "em dois segundos.",
+     "em 2 segundos."
+    ]
+   ]
+  },
+  {
+   "tipo": "s2_origem",
+   "texto": "Quem viu isso primeiro foi um procurador de Mato Grosso do Sul. Ele achou no diário que cada urna grava de tudo o que acontece nela, e que o TSE publica. O TSE respondeu que era erro de digitação e chamou de boato. Eu fui conferir. Li o diário de todas as urnas do país, dos dois turnos. Mais de um milhão de arquivos.",
+   "legendas": [
+    [
+     "Quem viu isso primeiro",
+     "Quem viu isso primeiro"
+    ],
+    [
+     "foi um procurador de Mato Grosso do Sul.",
+     "foi um procurador de Mato Grosso do Sul."
+    ],
+    [
+     "Ele achou no diário que cada urna grava",
+     "Ele achou no diário que cada urna grava"
+    ],
+    [
+     "de tudo o que acontece nela,",
+     "de tudo o que acontece nela,"
+    ],
+    [
+     "e que o TSE publica.",
+     "e que o TSE publica."
+    ],
+    [
+     "O TSE respondeu que era erro de digitação",
+     "O TSE respondeu que era erro de digitação"
+    ],
+    [
+     "e chamou de boato.",
+     "e chamou de boato."
+    ],
+    [
+     "Eu fui conferir.",
+     "Eu fui conferir."
+    ],
+    [
+     "Li o diário de todas as urnas do país,",
+     "Li o diário de todas as urnas do país,"
+    ],
+    [
+     "dos dois turnos.",
+     "dos 2 turnos."
+    ],
+    [
+     "Mais de um milhão de arquivos.",
+     "Mais de 1 milhão de arquivos."
+    ]
+   ]
+  },
+  {
+   "tipo": "s3_erro",
+   "texto": "E o TSE tem razão numa coisa: é erro de digitação. Não é uma pessoa em dois lugares. É alguém, na segunda urna, que digitou o próprio número errado, e o erro caiu no número de outro mesário. Mas olha o que essa explicação revela: a urna aceitou. Aceitou um número que não era de quem estava ali. Casos assim, do mesmo número em dois lugares que ninguém alcança a tempo, foram vinte e sete no primeiro turno e vinte e seis no segundo.",
+   "legendas": [
+    [
+     "E o TSE tem razão numa coisa:",
+     "E o TSE tem razão numa coisa:"
+    ],
+    [
+     "é erro de digitação.",
+     "é erro de digitação."
+    ],
+    [
+     "Não é uma pessoa em dois lugares.",
+     "Não é uma pessoa em dois lugares."
+    ],
+    [
+     "É alguém, na segunda urna,",
+     "É alguém, na segunda urna,"
+    ],
+    [
+     "que digitou o próprio número errado,",
+     "que digitou o próprio número errado,"
+    ],
+    [
+     "e o erro caiu no número de outro mesário.",
+     "e o erro caiu no número de outro mesário."
+    ],
+    [
+     "Mas olha o que essa explicação revela:",
+     "Mas olha o que essa explicação revela:"
+    ],
+    [
+     "a urna aceitou.",
+     "a urna aceitou."
+    ],
+    [
+     "Aceitou um número",
+     "Aceitou um número"
+    ],
+    [
+     "que não era de quem estava ali.",
+     "que não era de quem estava ali."
+    ],
+    [
+     "Casos assim, do mesmo número em dois lugares",
+     "Casos assim, do mesmo número em dois lugares"
+    ],
+    [
+     "que ninguém alcança a tempo,",
+     "que ninguém alcança a tempo,"
+    ],
+    [
+     "foram vinte e sete no primeiro turno",
+     "foram 27 no 1º turno"
+    ],
+    [
+     "e vinte e seis no segundo.",
+     "e 26 no 2º."
+    ]
+   ]
+  },
+  {
+   "tipo": "s4_confere",
+   "texto": "Para você votar, a urna confere a sua digital com o cadastro. Com o mesário, que é quem opera a urna, é diferente. Ela só confere se o número digitado é um número possível, por uma conta parecida com a do CPF. Não confere se é dele. Ela aceitou até número com a sequência toda em zeros. Em dois de cada três registros, o mesário não vota naquela seção, e aí a digital dele fica só guardada, sem comparar com nada. Em trinta e oito por cento das seções do segundo turno, ninguém da mesa teve a identidade conferida pela urna.",
+   "legendas": [
+    [
+     "Para você votar,",
+     "Para você votar,"
+    ],
+    [
+     "a urna confere a sua digital com o cadastro.",
+     "a urna confere a sua digital com o cadastro."
+    ],
+    [
+     "Com o mesário, que é quem opera a urna,",
+     "Com o mesário, que é quem opera a urna,"
+    ],
+    [
+     "é diferente.",
+     "é diferente."
+    ],
+    [
+     "Ela só confere se o número digitado",
+     "Ela só confere se o número digitado"
+    ],
+    [
+     "é um número possível,",
+     "é um número possível,"
+    ],
+    [
+     "por uma conta parecida com a do CPF.",
+     "por uma conta parecida com a do CPF."
+    ],
+    [
+     "Não confere se é dele.",
+     "Não confere se é dele."
+    ],
+    [
+     "Ela aceitou até número",
+     "Ela aceitou até número"
+    ],
+    [
+     "com a sequência toda em zeros.",
+     "com a sequência toda em zeros."
+    ],
+    [
+     "Em dois de cada três registros,",
+     "Em 2 de cada 3 registros,"
+    ],
+    [
+     "o mesário não vota naquela seção,",
+     "o mesário não vota naquela seção,"
+    ],
+    [
+     "e aí a digital dele fica só guardada,",
+     "e aí a digital dele fica só guardada,"
+    ],
+    [
+     "sem comparar com nada.",
+     "sem comparar com nada."
+    ],
+    [
+     "Em trinta e oito por cento das seções do segundo turno,",
+     "Em 38% das seções do 2º turno,"
+    ],
+    [
+     "ninguém da mesa teve a identidade",
+     "ninguém da mesa teve a identidade"
+    ],
+    [
+     "conferida pela urna.",
+     "conferida pela urna."
+    ]
+   ]
+  },
+  {
+   "tipo": "s5_opcional",
+   "texto": "E tem mais: registrar o mesário nem é obrigatório. Antes de abrir, a urna pergunta se vai haver registro de mesários. O operador pode responder que não. E ela abre a votação do mesmo jeito. No segundo turno, quatro mil cento e oitenta e três seções receberam voto antes de qualquer mesário registrado. Oitenta e nove passaram o dia inteiro sem nenhum.",
+   "legendas": [
+    [
+     "E tem mais:",
+     "E tem mais:"
+    ],
+    [
+     "registrar o mesário nem é obrigatório.",
+     "registrar o mesário nem é obrigatório."
+    ],
+    [
+     "Antes de abrir,",
+     "Antes de abrir,"
+    ],
+    [
+     "a urna pergunta se vai haver registro de mesários.",
+     "a urna pergunta se vai haver registro de mesários."
+    ],
+    [
+     "O operador pode responder que não.",
+     "O operador pode responder que não."
+    ],
+    [
+     "E ela abre a votação do mesmo jeito.",
+     "E ela abre a votação do mesmo jeito."
+    ],
+    [
+     "No segundo turno,",
+     "No 2º turno,"
+    ],
+    [
+     "quatro mil cento e oitenta e três seções",
+     "4.183 seções"
+    ],
+    [
+     "receberam voto antes de qualquer mesário registrado.",
+     "receberam voto antes de qualquer mesário registrado."
+    ],
+    [
+     "Oitenta e nove passaram o dia inteiro",
+     "89 passaram o dia inteiro"
+    ],
+    [
+     "sem nenhum.",
+     "sem nenhum."
+    ]
+   ]
+  },
+  {
+   "tipo": "s6_poder",
+   "texto": "Por que isso importa? Porque quem opera a urna tem um poder: liberar o eleitor quando a digital do eleitor não é reconhecida. Nessa hora a urna pede a digital do mesário, para registrar quem autorizou. Só que ela não exige que seja de um mesário registrado. Se o dedo não for de ninguém, ela guarda a digital nova e libera o eleitor do mesmo jeito. Eu sorteei quatrocentas urnas. Isso aconteceu mil duzentas e sessenta e oito vezes. Liberou em todas.",
+   "legendas": [
+    [
+     "Por que isso importa?",
+     "Por que isso importa?"
+    ],
+    [
+     "Porque quem opera a urna tem um poder:",
+     "Porque quem opera a urna tem um poder:"
+    ],
+    [
+     "liberar o eleitor",
+     "liberar o eleitor"
+    ],
+    [
+     "quando a digital do eleitor não é reconhecida.",
+     "quando a digital do eleitor não é reconhecida."
+    ],
+    [
+     "Nessa hora a urna pede a digital do mesário,",
+     "Nessa hora a urna pede a digital do mesário,"
+    ],
+    [
+     "para registrar quem autorizou.",
+     "para registrar quem autorizou."
+    ],
+    [
+     "Só que ela não exige",
+     "Só que ela não exige"
+    ],
+    [
+     "que seja de um mesário registrado.",
+     "que seja de um mesário registrado."
+    ],
+    [
+     "Se o dedo não for de ninguém,",
+     "Se o dedo não for de ninguém,"
+    ],
+    [
+     "ela guarda a digital nova",
+     "ela guarda a digital nova"
+    ],
+    [
+     "e libera o eleitor do mesmo jeito.",
+     "e libera o eleitor do mesmo jeito."
+    ],
+    [
+     "Eu sorteei quatrocentas urnas.",
+     "Eu sorteei 400 urnas."
+    ],
+    [
+     "Isso aconteceu mil duzentas e sessenta e oito vezes.",
+     "Isso aconteceu 1.268 vezes."
+    ],
+    [
+     "Liberou em todas.",
+     "Liberou em todas."
+    ]
+   ]
+  },
+  {
+   "tipo": "s7_tamanho",
+   "texto": "Agora o tamanho. De cada cem votos do segundo turno, oitenta e sete entraram pela digital do próprio eleitor. Nesses, a urna é rigorosa. Os outros treze, mais de dezesseis milhões de votos, entraram sem a digital do eleitor: ou porque ele não tem digital cadastrada, ou porque foi liberado pela mesa. Desses dezesseis milhões, só dois milhões foram autorizados por um mesário que a urna conferiu. Sobram cerca de catorze milhões de votos que entraram pela palavra de quem estava na mesa. A eleição foi decidida por quatro vírgula quatro milhões.",
+   "legendas": [
+    [
+     "Agora o tamanho.",
+     "Agora o tamanho."
+    ],
+    [
+     "De cada cem votos do segundo turno,",
+     "De cada 100 votos do 2º turno,"
+    ],
+    [
+     "oitenta e sete entraram",
+     "87 entraram"
+    ],
+    [
+     "pela digital do próprio eleitor.",
+     "pela digital do próprio eleitor."
+    ],
+    [
+     "Nesses, a urna é rigorosa.",
+     "Nesses, a urna é rigorosa."
+    ],
+    [
+     "Os outros treze,",
+     "Os outros 13,"
+    ],
+    [
+     "mais de dezesseis milhões de votos,",
+     "mais de 16 milhões de votos,"
+    ],
+    [
+     "entraram sem a digital do eleitor:",
+     "entraram sem a digital do eleitor:"
+    ],
+    [
+     "ou porque ele não tem digital cadastrada,",
+     "ou porque ele não tem digital cadastrada,"
+    ],
+    [
+     "ou porque foi liberado pela mesa.",
+     "ou porque foi liberado pela mesa."
+    ],
+    [
+     "Desses dezesseis milhões,",
+     "Desses 16 milhões,"
+    ],
+    [
+     "só dois milhões foram autorizados",
+     "só 2 milhões foram autorizados"
+    ],
+    [
+     "por um mesário que a urna conferiu.",
+     "por um mesário que a urna conferiu."
+    ],
+    [
+     "Sobram cerca de catorze milhões de votos",
+     "Sobram cerca de 14 milhões de votos"
+    ],
+    [
+     "que entraram pela palavra de quem estava na mesa.",
+     "que entraram pela palavra de quem estava na mesa."
+    ],
+    [
+     "A eleição foi decidida",
+     "A eleição foi decidida"
+    ],
+    [
+     "por quatro vírgula quatro milhões.",
+     "por 4,4 milhões."
+    ]
+   ]
+  },
+  {
+   "tipo": "s7b_gancho",
+   "texto": "Catorze milhões de votos pela palavra da mesa. Isso prova que houve fraude? Na parte dois eu respondo, e mostro o que mais pode estar errado.",
+   "legendas": [
+    [
+     "Catorze milhões de votos",
+     "14 milhões de votos"
+    ],
+    [
+     "pela palavra da mesa.",
+     "pela palavra da mesa."
+    ],
+    [
+     "Isso prova que houve fraude?",
+     "Isso prova que houve fraude?"
+    ],
+    [
+     "Na parte dois eu respondo,",
+     "Na parte 2 eu respondo,"
+    ],
+    [
+     "e mostro o que mais pode estar errado.",
+     "e mostro o que mais pode estar errado."
+    ]
+   ]
+  }
+ ]
+}

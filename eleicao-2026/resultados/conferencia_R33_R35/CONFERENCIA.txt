@@ -67,3 +67,29 @@ O QUE A CONFERÊNCIA NÃO COBRE
 OCORRÊNCIA
 O conferente B, ao inspecionar a estrutura dos dados, imprimiu no próprio terminal cerca de 8 números de 12 dígitos
 de campos que não tinha mascarado. Não gravou em disco nem no relatório, e nada disso veio para o repositório.
+
+CONFERENTE C: os testes de efeito no voto (acrescentado em 30/11/2026, antes de produzir o vídeo 2)
+Refez do zero, com código e rotina de regressão próprios (conferida contra mínimos quadrados com dummies de local),
+as três comparações que sustentam a frase "não achei sinal de que essa porta foi usada".
+  Item                                                        Primeiro agente      Conferente C
+  E17, mesa sem ninguém conferido (2º turno, vizinhas de prédio): 183.701 tratadas, 214.974 controles, 50.799 locais
+    fatia de Lula                                             -0,017 (ep 0,013)    -0,0172 (ep 0,0130)
+    comparecimento                                            -0,339 (ep 0,012)    -0,3387 (ep 0,0119)
+    mudança da fatia de Lula entre os turnos                  +0,021 (ep 0,007)    +0,0214 (ep 0,0068)
+    mudança do comparecimento                                 +0,053 (ep 0,007)    +0,0532 (ep 0,0066)
+  V7 B, 10 votos ou mais antes do primeiro registro: 3.354 tratadas, 23.804 controles
+    fatia de Lula                                             -0,10 (ep 0,07)      -0,1029 (ep 0,0686)
+    comparecimento                                            +0,02 (ep 0,07)      +0,0171 (ep 0,0662)
+  V7 A, nenhum mesário no dia: 60 tratadas, 291 controles
+    fatia de Lula                                             +0,43 (ep 0,48)      +0,4266 (ep 0,4808)
+    mudança do comparecimento                                 +0,67 (ep 0,34)      +0,6660 (ep 0,3376)
+  S8, voto de Lula por liberação não conferida a mais         -0,0021 (ep 0,0017)  -0,00206 (ep 0,00171)
+  S8, comparecimento                                          +0,0014 (ep 0,0017)  +0,00137 (ep 0,00170)
+  S8, espelho com votos de Flávio                             -0,0002 (ep 0,0015)  -0,00021 (ep 0,00151)
+Nenhuma divergência.
+Ressalva de leitura, que vale registrar: em E17 as diferenças nas MUDANÇAS entre os turnos (+0,02 ponto na fatia de
+Lula e +0,05 no comparecimento) são estatisticamente diferentes de zero, porque são quase 400 mil seções. São 50
+vezes menores que o limiar registrado de 1 ponto e, nos níveis, o comparecimento das seções sem mesa conferida é
+menor, não maior. A frase do vídeo ("não tiveram mais comparecimento nem mais voto para um lado que as vizinhas do
+mesmo prédio") descreve os níveis.
+Com isso, todos os números e todos os testes citados no vídeo 2 foram refeitos por conferente independente.
