@@ -10,6 +10,7 @@ Uso:
   python3 -I scripts/analisar_R33_censo.py casos        E11, E12, E13, E15 e E16 (exploratório); grava a lista de seções a baixar do site
   python3 -I scripts/analisar_R33_censo.py m5site       E11: mensagens de eleitor impedido nos logs inteiros dos casos de M5
   python3 -I scripts/analisar_R33_censo.py e12b         E14: esperado pelo acaso casado com o tipo de erro
+  python3 -I scripts/analisar_R33_censo.py e18          E18: distância e velocidade necessária (tese de segurança)
   python3 -I scripts/analisar_R33_censo.py relatorio    grava resultados/R33_mesarios_repetidos.json (sem números de título)
 
 DECISÕES ACRESCENTADAS AQUI (antes de contar)
@@ -316,7 +317,7 @@ def carrega(prontos):
                 c['logs_ilegiveis'] += 1
                 continue
             u = unidades_de(r)
-            mesa[turno][k] = {tit: (x['t'], x['es'], x['conf'], x['fases'], x['hb'], x['rg'], tuple(x['ts'])) for tit, x in u.items()}
+            mesa[turno][k] = {tit: (x['t'], x['es'], x['conf'], x['fases'], x['hb'], x['rg'], tuple(x['ts']), tuple(x['hb_t']) if x['hb_t'] else ()) for tit, x in u.items()}
             onde[turno][k] = (parte, r['vo'], r['nv'])
             c['unidades'] += len(u)
             c['secoes_sem_mesario_registrado'] += (0 if u else 1)
@@ -1546,6 +1547,166 @@ def relatorio():
     A.P('gravado', dest, len(txt) // 1024, 'kB;', len(tits), 'títulos conferidos, nenhum no arquivo')
 
 
+def coordenadas():
+    """{turno: {chave: (lat, lon, aproximado)}} do arquivo de locais de votação do TSE (E18). Guarda um resumo no disco de trabalho."""
+    import csv, statistics
+    cache = TRAB + '/locais/coord.json.gz'
+    if os.path.exists(cache):
+        with gzip.open(cache, 'rt') as f:
+            return json.load(f)
+    z = zipfile.ZipFile(TRAB + '/locais/eleitorado_local_votacao_2026.zip')
+    out = {'1t': {}, '2t': {}}
+    for nome in z.namelist():
+        if not nome.endswith('.csv') or 'BRASIL' in nome:
+            continue
+        with z.open(nome) as f:
+            r = csv.reader(io.TextIOWrapper(f, encoding='latin1'), delimiter=';')
+            h = next(r)
+            ix = {c: h.index(c) for c in ('NR_TURNO', 'SG_UF', 'CD_MUNICIPIO', 'NR_ZONA', 'NR_SECAO', 'NR_LATITUDE', 'NR_LONGITUDE')}
+            linhas = []
+            for row in r:
+                tn = {'1': '1t', '2': '2t'}.get(row[ix['NR_TURNO']])
+                if tn is None:
+                    continue
+                k = f"{row[ix['SG_UF']]}|{int(row[ix['CD_MUNICIPIO']])}|{int(row[ix['NR_ZONA']])}|{int(row[ix['NR_SECAO']])}"
+                try:
+                    la = float(row[ix['NR_LATITUDE']].replace(',', '.')); lo = float(row[ix['NR_LONGITUDE']].replace(',', '.'))
+                except ValueError:
+                    la = lo = -1.0
+                ok = not (la == -1.0 and lo == -1.0) and -35 < la < 7 and -75 < lo < -30
+                linhas.append((tn, k, la if ok else None, lo if ok else None))
+        # mediana por município para os locais sem coordenada
+        pm = collections.defaultdict(list)
+        for tn, k, la, lo in linhas:
+            if la is not None:
+                pm['|'.join(k.split('|')[:2])].append((la, lo))
+        med = {m: (statistics.median(x[0] for x in v), statistics.median(x[1] for x in v)) for m, v in pm.items()}
+        for tn, k, la, lo in linhas:
+            if la is not None:
+                out[tn][k] = (la, lo, 0)
+            else:
+                m = med.get('|'.join(k.split('|')[:2]))
+                if m:
+                    out[tn][k] = (m[0], m[1], 1)
+    with gzip.open(cache, 'wt') as f:
+        json.dump(out, f)
+    return out
+
+
+def km(a, b):
+    """Distância em linha reta (haversine), em km."""
+    la1, lo1, la2, lo2 = map(math.radians, (a[0], a[1], b[0], b[1]))
+    h = math.sin((la2 - la1) / 2) ** 2 + math.cos(la1) * math.cos(la2) * math.sin((lo2 - lo1) / 2) ** 2
+    return 2 * 6371.0 * math.asin(math.sqrt(h))
+
+
+def e18():
+    """E18: distância e velocidade necessária para uma pessoa estar nas duas seções (tese de segurança)."""
+    sys.path.insert(0, RAIZ + '/scripts')
+    import lib
+    prontos = pacotes_prontos()
+    cob = {tn: sorted(uf for t, uf in prontos if t == tn) for tn in ('1t', '2t')}
+    mesa, onde, desc, outros = carrega(prontos)
+    base = lib.carregar(RAIZ + '/dados/secoes2026.json.gz')
+    co = coordenadas()
+    TN = {'1t': '1', '2t': '2'}
+
+    def presencas(tn, k, tit):
+        x = mesa[tn][k][tit]
+        f = FUSO.get(k.split('|')[0], 0) * 3600
+        ts = [p[0] - f for p in x[6]]
+        if x[4] and x[7]:
+            ts += [x[7][0] - f, x[7][1] - f]
+        return sorted(ts)
+
+    def classe_vel(d, s):
+        if d < 2:
+            return 'possível'
+        if s <= 0:
+            return 'impossível até de avião'
+        v = d / (s / 3600.0)
+        if v > 900:
+            return 'impossível até de avião'
+        if v > 150:
+            return 'impossível para uma pessoa'
+        return 'possível' if v <= 60 else 'duvidoso'
+
+    R = {'cobertura': cob}
+    for tn in ('1t', '2t'):
+        idx = collections.defaultdict(list)
+        for k, u in mesa[tn].items():
+            for tit in u:
+                idx[tit].append(k)
+        tab = collections.Counter(); tab10 = collections.Counter(); linhas = []; semcoord = 0; aprox = 0
+        dist_km = collections.defaultdict(list)
+        secoes_imp = set(); preench = []
+        for tit, ks in idx.items():
+            if len(ks) < 2:
+                continue
+            cl = classe_de(ks, base, TN[tn])
+            if cl == 'mesmo local':
+                continue
+            pior = None
+            for i in range(len(ks)):
+                for j in range(i + 1, len(ks)):
+                    a, b = ks[i], ks[j]
+                    sa = base.get(a, {}).get(TN[tn]); sb = base.get(b, {}).get(TN[tn])
+                    if sa and sb and a.split('|')[:3] == b.split('|')[:3] and sa['loc'] == sb['loc']:
+                        continue
+                    ca, cb = co[tn].get(a), co[tn].get(b)
+                    if not ca or not cb:
+                        semcoord += 1
+                        continue
+                    d = km(ca, cb)
+                    pa, pb = presencas(tn, a, tit), presencas(tn, b, tit)
+                    s = min(abs(x - y) for x in pa for y in pb)
+                    c0, c10 = classe_vel(d, s), classe_vel(d, s + 600)
+                    ordem = ['possível', 'duvidoso', 'impossível para uma pessoa', 'impossível até de avião']
+                    cand = (ordem.index(c0), d, s, a, b, c0, c10, bool(ca[2] or cb[2]))
+                    if pior is None or cand > pior:
+                        pior = cand
+            if pior is None:
+                continue
+            _, d, s, a, b, c0, c10, ap = pior
+            if len(ks) >= 5:
+                preench.append({'pseud': pseud(tit), 'secoes': len(ks), 'pior_par': {'km': round(d, 1), 'menor_diferenca_s': s, 'classe': c0, 'classe_com_10_min': c10}})
+                continue
+            aprox += 1 if ap else 0
+            tab[(cl, c0)] += 1; tab10[(cl, c10)] += 1
+            dist_km[cl].append(d)
+            if c0.startswith('impossível'):
+                secoes_imp.update((a, b))
+            if cl != 'mesmo municipio, locais diferentes' or c0.startswith('impossível'):
+                linhas.append({'pseud': pseud(tit), 'classe': cl, 'a': a, 'b': b, 'km': round(d, 1), 'menor_diferenca_s': s,
+                               'velocidade_necessaria_km_h': round(d / (s / 3600.0)) if s > 0 else None, 'leitura': c0, 'leitura_com_10_min': c10,
+                               'coordenada_aproximada': ap, 'secoes_do_titulo': len(ks)})
+        linhas.sort(key=lambda l: (l['classe'], -l['km']))
+        def quantis(v):
+            v = sorted(v)
+            return {q: round(v[min(len(v) - 1, int(q * len(v)))], 1) for q in (0.1, 0.5, 0.9)} | {'maximo': round(v[-1], 1)} if v else {}
+        R[tn] = {'titulos_em_locais_diferentes_com_conta': sum(tab.values()), 'pares_sem_coordenada': semcoord, 'titulos_com_coordenada_aproximada': aprox,
+                 'por_classe_e_leitura': {f'{c} | {l}': v for (c, l), v in sorted(tab.items())},
+                 'por_classe_e_leitura_com_10_min_de_tolerancia': {f'{c} | {l}': v for (c, l), v in sorted(tab10.items())},
+                 'titulos_impossiveis': sum(v for (c, l), v in tab.items() if l.startswith('impossível')),
+                 'titulos_impossiveis_com_10_min': sum(v for (c, l), v in tab10.items() if l.startswith('impossível')),
+                 'titulos_impossiveis_ate_de_aviao': sum(v for (c, l), v in tab.items() if l == 'impossível até de avião'),
+                 'secoes_envolvidas_nos_impossiveis': len(secoes_imp),
+                 'votos_das_secoes_envolvidas_nos_impossiveis': sum(onde[tn][k][2] for k in secoes_imp),
+                 'distancia_km_por_classe': {c: quantis(v) for c, v in dist_km.items()},
+                 'numeros_de_preenchimento': preench,
+                 'linhas (entre municipios todas; mesmo municipio so as impossiveis)': linhas[:400]}
+    C = json.load(open(TRAB + '/saida/casos.json'))
+    C['E18_distancia_e_velocidade'] = R
+    with open(TRAB + '/saida/casos.json', 'w') as f:
+        json.dump(C, f, ensure_ascii=False, indent=1)
+    for tn in ('1t', '2t'):
+        print('=====', tn, json.dumps({k: v for k, v in R[tn].items() if not k.startswith('linhas')}, ensure_ascii=False, indent=1))
+        for l in R[tn]['linhas (entre municipios todas; mesmo municipio so as impossiveis)']:
+            if l['classe'] != 'mesmo municipio, locais diferentes':
+                print('  ', l['pseud'], l['classe'][:12], f"{l['a']:<20} {l['b']:<20} {l['km']:>7} km {l['menor_diferenca_s']:>6} s  {str(l['velocidade_necessaria_km_h']):>9} km/h  {l['leitura']} | +10min: {l['leitura_com_10_min']}" + (' (aprox)' if l['coordenada_aproximada'] else ''))
+    return R
+
+
 _CACHE_UF = {}
 
 
@@ -1589,6 +1750,8 @@ if __name__ == '__main__':
         m5site()
     elif cmd == 'e12b':
         e12b()
+    elif cmd == 'e18':
+        e18()
     elif cmd == 'relatorio':
         relatorio()
     else:
