@@ -1,0 +1,72 @@
+ADENDO 36: COMO VOTARAM AS URNAS ONDE ESTÃO OS VOTOS QUE ENTRARAM PELA PALAVRA DA MESA (RESULTADOS)
+
+Registro: Adendo 36, commit 5cc8213 (30/11/2026), antes de rodar. Script: scripts/analisar_R36_voto_das_urnas.py.
+Números completos em resultados/R36_voto_das_urnas.json. Descritivo e exploratório; ainda sem conferente independente.
+
+AVISO
+O voto é secreto. O log diz por qual canal cada eleitor foi liberado; nada público liga isso ao voto dele. Não existe
+"o resultado dos 14 milhões". O que segue é o resultado das urnas onde esses votos estão, pesado pela quantidade
+deles em cada urna.
+
+RESUMO EM UMA LINHA
+Esses votos estão em quase toda urna do país, e as urnas onde estão votaram como o resto: Lula 51,7% contra 51,3% no
+peso dos votos por biometria (diferença +0,4 ponto, entre -0,9 e +1,8) e a mesma virada entre os turnos.
+
+Base: as 400 seções da amostra aleatória do Adendo 34, 103.075 votos (igual ao comparecimento oficial delas).
+Palavra da mesa = votos menos biometria do eleitor menos liberação por mesário conferido: 11.597 votos, 11,25%,
+14,4 milhões no país (entre 13,3 e 15,7 pela reamostragem).
+
+W2, onde estão
+  398 das 400 seções têm ao menos um. Parcela por seção: mediana 9,4%, metade das seções entre 5,7% e 14,7%.
+  Os 10% de seções com mais concentram 28,6% do total. Só 16 seções passam de 30% e 2 passam de 50% (uma no
+  exterior, onde não há biometria, com 100%).
+
+W3, resultado das urnas, pesado por canal (2º turno)
+  canal                        votos    Lula   Flávio  brancos  nulos   fatia de Lula (intervalo de 95%)
+  palavra da mesa             11.597   50,03   46,67    1,09    2,21    51,74  (49,81 a 53,74)
+    sem biometria cadastrada   6.275   49,77   46,98    1,04    2,21    51,44  (49,10 a 53,79)
+    mesário não conferido      3.060   49,11   47,54    1,14    2,20    50,81  (48,46 a 53,31)
+    digital gravada no dia       994   48,85   47,74    1,19    2,23    50,57  (47,03 a 54,09)
+    digital nova                1.268   54,52   42,20    1,13    2,16    56,37  (52,26 a 60,27)
+  mesário conferido            1.595   51,44   45,46    1,12    1,98    53,08  (49,28 a 56,91)
+  biometria do eleitor        89.883   49,62   47,08    1,13    2,17    51,32  (49,69 a 52,92)
+  amostra inteira            103.075   49,70   47,01    1,13    2,17    51,39  (49,80 a 53,01)
+  país, resultado oficial                                                51,79
+  (Lula, Flávio, brancos e nulos em % do comparecimento; fatia de Lula entre os dois.)
+  Palavra da mesa menos biometria: +0,42 ponto (entre -0,93 e +1,83). A amostra não distingue os dois.
+  Digital nova menos biometria: +5,06 pontos (entre +1,36 e +8,62). É diferença de nível: as mesmas urnas já davam
+  53,10% a Lula no 1º turno. É o que o Adendo 24 (C2) achou com 3.897 seções: a relação já estava no 1º turno.
+
+W4, nível contra mudança (fatia de Lula entre os finalistas, mesmas seções)
+  canal                      1º turno  2º turno  virada   virada menos a do peso biometria
+  palavra da mesa              48,51     51,73    +3,22    -0,01  (-0,32 a +0,23)
+    sem biometria cadastrada   48,20     51,44    +3,23     0,00  (-0,51 a +0,42)
+    mesário não conferido      47,57     50,79    +3,22    -0,01  (-0,27 a +0,24)
+    digital gravada no dia     47,47     50,60    +3,13    -0,10  (-0,48 a +0,31)
+    digital nova               53,10     56,34    +3,24    +0,01  (-0,53 a +0,56)
+  mesário conferido            50,24     53,07    +2,83    -0,40  (-0,74 a -0,06)
+  biometria do eleitor         48,09     51,32    +3,23
+  As urnas com mais votos pela palavra da mesa viraram para Lula o mesmo tanto que as outras. Entre as viradas, a
+  única diferença que o intervalo separa de zero é a do mesário conferido, para menos; são 12 comparações contra a
+  biometria ao todo (6 canais, nível e virada), e não leio nada nela.
+
+W5, conta de "se" (se esses eleitores votaram como a urna em que estavam; a hipótese não pode ser conferida)
+  Dos 14,4 milhões: Lula 7,22 milhões, Flávio 6,73 milhões, brancos 0,16 milhão, nulos 0,32 milhão.
+  Margem de Lula dentro deles: +485 mil (entre -51 mil e +1,05 milhão). A margem da eleição foi 4.430.191; a parte
+  proporcional a 11,25% dos votos seria 498 mil.
+
+W6, terços das seções pela parcela de palavra da mesa
+  terço                 seções   votos   fatia 2º turno  fatia 1º turno  virada
+  até 6,85%               133   34.185       51,11           48,17       +2,94
+  6,87% a 12,22%          133   34.917       51,80           49,06       +2,73
+  12,24% ou mais          134   33.973       51,26           48,03       +3,23
+
+LEITURA (fixada antes de rodar)
+Resultado pesado diferente do nacional não seria marca de uso da porta; e aqui nem diferente é. A marca de uso seria
+mudança, não nível, e foi medida com poder em C1 e C2 (Adendo 24), S8, E17 e V7, sem sinal. Esta conta não mede o
+voto dos 14 milhões: mede as urnas onde eles estão.
+
+LIMITES
+Amostra de 400 seções: o nível tem cerca de 1,6 ponto de incerteza para cada lado; as diferenças entre canais dentro
+da mesma amostra são mais firmes que os níveis. Conta feita por um código só, ainda não refeita por conferente.
+Os totais por canal reproduzem os do Adendo 34 (103.075 votos; S 6.275; DG 994; OR 1.268; MI 4.655).

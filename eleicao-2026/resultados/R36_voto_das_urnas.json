@@ -1,0 +1,826 @@
+{
+ "secoes_na_conta": 400,
+ "votos_no_log": 103075,
+ "comparecimento_na_base_dessas_secoes": 103075,
+ "pais_oficial": {
+  "comparecimento": 128236074,
+  "lula": 64256232,
+  "flavio": 59826041,
+  "fatia_de_lula_pct": 51.7851828842626,
+  "margem_de_lula": 4430191
+ },
+ "amostra_inteira": {
+  "lula": 51227,
+  "flavio": 48453,
+  "fatia_de_lula_pct": 51.39145264847512
+ },
+ "W2_onde_estao": {
+  "secoes_com_ao_menos_um": 398,
+  "secoes": 400,
+  "parcela_por_secao_pct": {
+   "minimo": 0.0,
+   "q25": 5.699481865284974,
+   "mediana": 9.35483870967742,
+   "q75": 14.732142857142858,
+   "maximo": 100.0
+  },
+  "parcela_do_total_nos_10pct_de_secoes_com_mais": 28.62809347244977
+ },
+ "W3_W4_W5_por_canal": {
+  "palavra da mesa": {
+   "votos_na_amostra": 11597,
+   "parcela_dos_votos_pct": 11.251030802813485,
+   "projecao_no_pais": 14427880.186058696,
+   "lula_pct_do_comparecimento": 50.03458056853701,
+   "flavio_pct_do_comparecimento": 46.67108580074202,
+   "brancos_pct": 1.0881953908546411,
+   "nulos_pct": 2.2061382398663234,
+   "fatia_de_lula_pct": 51.739037066841156,
+   "fatia_2t_media_pesada_pct": 51.731088876287444,
+   "fatia_1t_media_pesada_pct": 48.50769811762094,
+   "virada_pontos": 3.223390758666506,
+   "se_votaram_como_a_urna": {
+    "lula": 7218929.336025526,
+    "flavio": 6733648.340863711,
+    "brancos": 157003.52718272075,
+    "nulos": 318298.98198673734,
+    "margem_de_lula": 485280.99516181496
+   },
+   "fatia_menos_a_do_peso_B_pontos": 0.42253763631232033,
+   "virada_menos_a_do_peso_B_pontos": -0.00793102142789781
+  },
+  "S": {
+   "votos_na_amostra": 6275,
+   "parcela_dos_votos_pct": 6.087800145525103,
+   "projecao_no_pais": 7806755.899587679,
+   "lula_pct_do_comparecimento": 49.766012026848486,
+   "flavio_pct_do_comparecimento": 46.98021188070333,
+   "brancos_pct": 1.0397057638081193,
+   "nulos_pct": 2.214070328640074,
+   "fatia_de_lula_pct": 51.43974619040801,
+   "fatia_2t_media_pesada_pct": 51.43508523661685,
+   "fatia_1t_media_pesada_pct": 48.20095633916593,
+   "virada_pontos": 3.2341288974509217,
+   "se_votaram_como_a_urna": {
+    "lula": 3885111.0798955075,
+    "flavio": 3667630.4626355986,
+    "brancos": 81167.29105444349,
+    "nulos": 172847.06600212926,
+    "margem_de_lula": 217480.61725990917
+   },
+   "fatia_menos_a_do_peso_B_pontos": 0.12324675987917288,
+   "virada_menos_a_do_peso_B_pontos": 0.002807117356518063
+  },
+  "MI não conferido": {
+   "votos_na_amostra": 3060,
+   "parcela_dos_votos_pct": 2.9687121028377397,
+   "projecao_no_pais": 3806959.8490419597,
+   "lula_pct_do_comparecimento": 49.110578411520045,
+   "flavio_pct_do_comparecimento": 47.54490666157846,
+   "brancos_pct": 1.140775357397713,
+   "nulos_pct": 2.203739569503778,
+   "fatia_de_lula_pct": 50.80992390072715,
+   "fatia_2t_media_pesada_pct": 50.79482610727831,
+   "fatia_1t_media_pesada_pct": 47.56998147580266,
+   "virada_pontos": 3.2248446314756487,
+   "se_votaram_como_a_urna": {
+    "lula": 1869620.0017588367,
+    "flavio": 1810015.506870768,
+    "brancos": 43428.85982389586,
+    "nulos": 83895.48058845896,
+    "margem_de_lula": 59604.49488806869
+   },
+   "fatia_menos_a_do_peso_B_pontos": -0.5065755298016867,
+   "virada_menos_a_do_peso_B_pontos": -0.006477148618754924
+  },
+  "DG": {
+   "votos_na_amostra": 994,
+   "parcela_dos_votos_pct": 0.9643463497453311,
+   "projecao_no_pais": 1236639.8986757216,
+   "lula_pct_do_comparecimento": 48.84715601254734,
+   "flavio_pct_do_comparecimento": 47.73935120788772,
+   "brancos_pct": 1.185064131367917,
+   "nulos_pct": 2.2284286481970197,
+   "fatia_de_lula_pct": 50.573478033599095,
+   "fatia_2t_media_pesada_pct": 50.60361319356116,
+   "fatia_1t_media_pesada_pct": 47.470850426226136,
+   "virada_pontos": 3.1327627673350236,
+   "se_votaram_como_a_urna": {
+    "lula": 604063.420619537,
+    "flavio": 590363.8644056696,
+    "brancos": 14654.975873390531,
+    "nulos": 27557.637777124375,
+    "margem_de_lula": 13699.556213867405
+   },
+   "fatia_menos_a_do_peso_B_pontos": -0.7430213969297412,
+   "virada_menos_a_do_peso_B_pontos": -0.09855901275938006
+  },
+  "OR": {
+   "votos_na_amostra": 1268,
+   "parcela_dos_votos_pct": 1.2301722047053116,
+   "projecao_no_pais": 1577524.538753335,
+   "lula_pct_do_comparecimento": 54.52433940782823,
+   "flavio_pct_do_comparecimento": 42.19512854473289,
+   "brancos_pct": 1.1253327599594738,
+   "nulos_pct": 2.1551992874794093,
+   "fatia_de_lula_pct": 56.373696590815904,
+   "fatia_2t_media_pesada_pct": 56.33921012292055,
+   "fatia_1t_media_pesada_pct": 53.10142381873728,
+   "virada_pontos": 3.2377863041832655,
+   "se_votaram_como_a_urna": {
+    "lula": 860134.833751645,
+    "flavio": 665638.5069516742,
+    "brancos": 17752.40043099086,
+    "nulos": 33998.797619024714,
+    "margem_de_lula": 194496.32679997076
+   },
+   "fatia_menos_a_do_peso_B_pontos": 5.057197160287068,
+   "virada_menos_a_do_peso_B_pontos": 0.006464524088861889
+  },
+  "MI conferido": {
+   "votos_na_amostra": 1595,
+   "parcela_dos_votos_pct": 1.547416929420325,
+   "projecao_no_pais": 1984346.7186999756,
+   "lula_pct_do_comparecimento": 51.44291269096388,
+   "flavio_pct_do_comparecimento": 45.46487932879351,
+   "brancos_pct": 1.1160725686645774,
+   "nulos_pct": 1.9761354115780425,
+   "fatia_de_lula_pct": 53.08439251249868,
+   "fatia_2t_media_pesada_pct": 53.074864247561294,
+   "fatia_1t_media_pesada_pct": 50.241264906446894,
+   "virada_pontos": 2.833599341114401,
+   "se_votaram_como_a_urna": {
+    "lula": 1020805.7499868352,
+    "flavio": 902180.8411218175,
+    "brancos": 22146.749394606075,
+    "nulos": 39213.378196717145,
+    "margem_de_lula": 118624.90886501769
+   },
+   "fatia_menos_a_do_peso_B_pontos": 1.767893081969845,
+   "virada_menos_a_do_peso_B_pontos": -0.3977224389800025
+  },
+  "B": {
+   "votos_na_amostra": 89883,
+   "parcela_dos_votos_pct": 87.20155226776619,
+   "projecao_no_pais": 111823847.09524134,
+   "lula_pct_do_comparecimento": 49.62448431187865,
+   "flavio_pct_do_comparecimento": 47.078301074055936,
+   "brancos_pct": 1.1303590479316303,
+   "nulos_pct": 2.166855566133788,
+   "fatia_de_lula_pct": 51.316499430528836,
+   "fatia_2t_media_pesada_pct": 51.3209221768142,
+   "fatia_1t_media_pesada_pct": 48.089600396719796,
+   "virada_pontos": 3.2313217800944036,
+   "se_votaram_como_a_urna": {
+    "lula": 55492007.45871721,
+    "flavio": 52644767.40808967,
+    "brancos": 1264010.9733862919,
+    "nulos": 2423061.255048173,
+    "margem_de_lula": 2847240.050627542
+   },
+   "fatia_menos_a_do_peso_B_pontos": 0.0,
+   "virada_menos_a_do_peso_B_pontos": 0.0
+  },
+  "todos": {
+   "votos_na_amostra": 103075,
+   "parcela_dos_votos_pct": 100.0,
+   "projecao_no_pais": 128236074.0,
+   "lula_pct_do_comparecimento": 49.698763036623816,
+   "flavio_pct_do_comparecimento": 47.00751879699248,
+   "brancos_pct": 1.125394130487509,
+   "nulos_pct": 2.1683240358961924,
+   "fatia_de_lula_pct": 51.39145264847512,
+   "fatia_2t_media_pesada_pct": 51.39421095504978,
+   "fatia_1t_media_pesada_pct": 48.16993592097209,
+   "virada_pontos": 3.224275034077695,
+   "se_votaram_como_a_urna": {
+    "lula": 63731742.54472957,
+    "flavio": 60280596.59007519,
+    "brancos": 1443161.2499636186,
+    "nulos": 2780573.6152316276,
+    "margem_de_lula": 3451145.9546543765
+   },
+   "fatia_menos_a_do_peso_B_pontos": 0.07495321794628751,
+   "virada_menos_a_do_peso_B_pontos": -0.007046746016708738
+  }
+ },
+ "W7_intervalos_95": {
+  "palavra da mesa/votos_na_amostra": [
+   10698,
+   12662
+  ],
+  "palavra da mesa/parcela_dos_votos_pct": [
+   10.3824816377559,
+   12.254387427775434
+  ],
+  "palavra da mesa/projecao_no_pais": [
+   13314086.836029068,
+   15714545.330128802
+  ],
+  "palavra da mesa/lula_pct_do_comparecimento": [
+   48.13266052467736,
+   51.976391498545325
+  ],
+  "palavra da mesa/flavio_pct_do_comparecimento": [
+   44.76912257892853,
+   48.540735377475066
+  ],
+  "palavra da mesa/brancos_pct": [
+   0.9825210107126923,
+   1.1876893931490369
+  ],
+  "palavra da mesa/nulos_pct": [
+   2.0792228083555067,
+   2.33237921766458
+  ],
+  "palavra da mesa/fatia_de_lula_pct": [
+   49.80941285762328,
+   53.736547910851904
+  ],
+  "palavra da mesa/fatia_2t_media_pesada_pct": [
+   49.805664831548604,
+   53.72676856572704
+  ],
+  "palavra da mesa/fatia_1t_media_pesada_pct": [
+   46.41149372837241,
+   50.64345397398646
+  ],
+  "palavra da mesa/virada_pontos": [
+   2.863740850057378,
+   3.5447034278472067
+  ],
+  "palavra da mesa/se_votaram_como_a_urna/lula": [
+   6604733.342331662,
+   7960708.707641298
+  ],
+  "palavra da mesa/se_votaram_como_a_urna/flavio": [
+   6129403.25598047,
+   7373611.3150753165
+  ],
+  "palavra da mesa/se_votaram_como_a_urna/brancos": [
+   141103.3095255189,
+   173829.1219036468
+  ],
+  "palavra da mesa/se_votaram_como_a_urna/nulos": [
+   288665.5255466663,
+   351016.5067629431
+  ],
+  "palavra da mesa/se_votaram_como_a_urna/margem_de_lula": [
+   -50790.59886647874,
+   1053563.137443171
+  ],
+  "palavra da mesa/fatia_menos_a_do_peso_B_pontos": [
+   -0.9312541122399978,
+   1.8274202284649874
+  ],
+  "palavra da mesa/virada_menos_a_do_peso_B_pontos": [
+   -0.31721264526756743,
+   0.23116157845975982
+  ],
+  "S/votos_na_amostra": [
+   5496,
+   7254
+  ],
+  "S/parcela_dos_votos_pct": [
+   5.336600836096295,
+   7.01827403306361
+  ],
+  "S/projecao_no_pais": [
+   6843447.397261064,
+   8999959.082562236
+  ],
+  "S/lula_pct_do_comparecimento": [
+   47.50794432575366,
+   52.062246250966616
+  ],
+  "S/flavio_pct_do_comparecimento": [
+   44.73967246030722,
+   49.25011785702797
+  ],
+  "S/brancos_pct": [
+   0.9009801871588997,
+   1.1720289608910983
+  ],
+  "S/nulos_pct": [
+   2.070410121287094,
+   2.3644090384591196
+  ],
+  "S/fatia_de_lula_pct": [
+   49.095850346698,
+   53.794653566934315
+  ],
+  "S/fatia_2t_media_pesada_pct": [
+   49.088977277949944,
+   53.7859491533478
+  ],
+  "S/fatia_1t_media_pesada_pct": [
+   45.716151519215714,
+   50.812310955787076
+  ],
+  "S/virada_pontos": [
+   2.6779549592180096,
+   3.6930558963114866
+  ],
+  "S/se_votaram_como_a_urna/lula": [
+   3365697.8529859013,
+   4574137.558621073
+  ],
+  "S/se_votaram_como_a_urna/flavio": [
+   3189475.0642885477,
+   4221577.43096166
+  ],
+  "S/se_votaram_como_a_urna/brancos": [
+   69523.31002102833,
+   94231.53969287928
+  ],
+  "S/se_votaram_como_a_urna/nulos": [
+   149666.93115869872,
+   200763.02235739512
+  ],
+  "S/se_votaram_como_a_urna/margem_de_lula": [
+   -135537.0077870769,
+   596960.5080071093
+  ],
+  "S/fatia_menos_a_do_peso_B_pontos": [
+   -1.8575613856099906,
+   2.0974920741081746
+  ],
+  "S/virada_menos_a_do_peso_B_pontos": [
+   -0.5110983654602888,
+   0.41752110167030976
+  ],
+  "MI não conferido/votos_na_amostra": [
+   2725,
+   3425
+  ],
+  "MI não conferido/parcela_dos_votos_pct": [
+   2.650117730050238,
+   3.319449457163202
+  ],
+  "MI não conferido/projecao_no_pais": [
+   3398406.933394343,
+   4256731.662280402
+  ],
+  "MI não conferido/lula_pct_do_comparecimento": [
+   46.79536199378462,
+   51.53414972375373
+  ],
+  "MI não conferido/flavio_pct_do_comparecimento": [
+   45.133724492957036,
+   49.82075996255521
+  ],
+  "MI não conferido/brancos_pct": [
+   1.0197301503933132,
+   1.2635785299726796
+  ],
+  "MI não conferido/nulos_pct": [
+   2.0568068821237007,
+   2.3557797471589046
+  ],
+  "MI não conferido/fatia_de_lula_pct": [
+   48.45805785771945,
+   53.305445794699324
+  ],
+  "MI não conferido/fatia_2t_media_pesada_pct": [
+   48.45226320556403,
+   53.282328697062795
+  ],
+  "MI não conferido/fatia_1t_media_pesada_pct": [
+   45.10465893160679,
+   50.19210729658816
+  ],
+  "MI não conferido/virada_pontos": [
+   2.8919063947076995,
+   3.578245589885698
+  ],
+  "MI não conferido/se_votaram_como_a_urna/lula": [
+   1655218.590145983,
+   2112139.205557585
+  ],
+  "MI não conferido/se_votaram_como_a_urna/flavio": [
+   1595481.5057787716,
+   2047341.4274253778
+  ],
+  "MI não conferido/se_votaram_como_a_urna/brancos": [
+   37265.37395057908,
+   50193.93739130457
+  ],
+  "MI não conferido/se_votaram_como_a_urna/nulos": [
+   73339.69447554683,
+   95524.81712971955
+  ],
+  "MI não conferido/se_votaram_como_a_urna/margem_de_lula": [
+   -114753.33621714808,
+   241005.42276148495
+  ],
+  "MI não conferido/fatia_menos_a_do_peso_B_pontos": [
+   -2.4265696730894035,
+   1.5638695469349955
+  ],
+  "MI não conferido/virada_menos_a_do_peso_B_pontos": [
+   -0.26682859925579727,
+   0.23693393072721802
+  ],
+  "DG/votos_na_amostra": [
+   824,
+   1181
+  ],
+  "DG/parcela_dos_votos_pct": [
+   0.7993443255230932,
+   1.1463250168577208
+  ],
+  "DG/projecao_no_pais": [
+   1025047.7807925948,
+   1470002.1968981794
+  ],
+  "DG/lula_pct_do_comparecimento": [
+   45.409690959426506,
+   52.20209168143879
+  ],
+  "DG/flavio_pct_do_comparecimento": [
+   44.283947571190055,
+   51.22827835646019
+  ],
+  "DG/brancos_pct": [
+   1.0116621628109366,
+   1.3784260827867991
+  ],
+  "DG/nulos_pct": [
+   2.0084111758182615,
+   2.463527267869173
+  ],
+  "DG/fatia_de_lula_pct": [
+   47.02561739313884,
+   54.0892456501018
+  ],
+  "DG/fatia_2t_media_pesada_pct": [
+   47.0466968576792,
+   54.11464587483813
+  ],
+  "DG/fatia_1t_media_pesada_pct": [
+   43.79899671352321,
+   51.1452019260229
+  ],
+  "DG/virada_pontos": [
+   2.7032035268215795,
+   3.5858458129104043
+  ],
+  "DG/se_votaram_como_a_urna/lula": [
+   493498.67685642745,
+   728913.3677458091
+  ],
+  "DG/se_votaram_como_a_urna/flavio": [
+   480339.1944970725,
+   717660.4452750726
+  ],
+  "DG/se_votaram_como_a_urna/brancos": [
+   11398.601788512484,
+   18582.199843500803
+  ],
+  "DG/se_votaram_como_a_urna/nulos": [
+   21978.789238121408,
+   33950.46471060321
+  ],
+  "DG/se_votaram_como_a_urna/margem_de_lula": [
+   -73605.79048343671,
+   101630.13545360665
+  ],
+  "DG/fatia_menos_a_do_peso_B_pontos": [
+   -3.8774158222197954,
+   2.4346434529375713
+  ],
+  "DG/virada_menos_a_do_peso_B_pontos": [
+   -0.47654993082827435,
+   0.31164880181288623
+  ],
+  "OR/votos_na_amostra": [
+   1033,
+   1514
+  ],
+  "OR/parcela_dos_votos_pct": [
+   1.0043685154848272,
+   1.470115446441619
+  ],
+  "OR/projecao_no_pais": [
+   1287962.7527498244,
+   1885218.3317843052
+  ],
+  "OR/lula_pct_do_comparecimento": [
+   50.44291525461077,
+   58.377713060466164
+  ],
+  "OR/flavio_pct_do_comparecimento": [
+   38.48406301813211,
+   46.14754130310352
+  ],
+  "OR/brancos_pct": [
+   0.9821343071971199,
+   1.2755600529165192
+  ],
+  "OR/nulos_pct": [
+   1.9391534800235606,
+   2.371974884316874
+  ],
+  "OR/fatia_de_lula_pct": [
+   52.26359171703795,
+   60.272758033475014
+  ],
+  "OR/fatia_2t_media_pesada_pct": [
+   52.266388259948194,
+   60.196866153935204
+  ],
+  "OR/fatia_1t_media_pesada_pct": [
+   48.73208875126148,
+   57.306938919390184
+  ],
+  "OR/virada_pontos": [
+   2.636562355472305,
+   3.8439074141660976
+  ],
+  "OR/se_votaram_como_a_urna/lula": [
+   678867.7478989571,
+   1051676.1965838075
+  ],
+  "OR/se_votaram_como_a_urna/flavio": [
+   539064.5347555105,
+   801140.2398964996
+  ],
+  "OR/se_votaram_como_a_urna/brancos": [
+   13931.086787243494,
+   21795.069538716318
+  ],
+  "OR/se_votaram_como_a_urna/nulos": [
+   27125.474152447907,
+   41973.13343794837
+  ],
+  "OR/se_votaram_como_a_urna/margem_de_lula": [
+   62271.56728104677,
+   337800.3660606641
+  ],
+  "OR/fatia_menos_a_do_peso_B_pontos": [
+   1.3560178337753968,
+   8.616391682975134
+  ],
+  "OR/virada_menos_a_do_peso_B_pontos": [
+   -0.532827372415495,
+   0.5606346277307162
+  ],
+  "MI conferido/votos_na_amostra": [
+   1349,
+   1866
+  ],
+  "MI conferido/parcela_dos_votos_pct": [
+   1.3058724749345583,
+   1.8090197569129702
+  ],
+  "MI conferido/projecao_no_pais": [
+   1674599.5933027116,
+   2319815.9141495363
+  ],
+  "MI conferido/lula_pct_do_comparecimento": [
+   47.76436519660096,
+   55.20964468286187
+  ],
+  "MI conferido/flavio_pct_do_comparecimento": [
+   41.80678204407277,
+   49.138305549699275
+  ],
+  "MI conferido/brancos_pct": [
+   0.9462114081141914,
+   1.2905710436762254
+  ],
+  "MI conferido/nulos_pct": [
+   1.7633860889317854,
+   2.181303703576255
+  ],
+  "MI conferido/fatia_de_lula_pct": [
+   49.2776996275144,
+   56.90507602742845
+  ],
+  "MI conferido/fatia_2t_media_pesada_pct": [
+   49.31960947716203,
+   56.89842356557829
+  ],
+  "MI conferido/fatia_1t_media_pesada_pct": [
+   46.38649308375785,
+   54.14702289761423
+  ],
+  "MI conferido/virada_pontos": [
+   2.443243018255914,
+   3.226220647291261
+  ],
+  "MI conferido/se_votaram_como_a_urna/lula": [
+   844294.6300584192,
+   1217045.0295588323
+  ],
+  "MI conferido/se_votaram_como_a_urna/flavio": [
+   751145.6836156726,
+   1078573.1999665822
+  ],
+  "MI conferido/se_votaram_como_a_urna/brancos": [
+   17590.92858853926,
+   27167.923458564776
+  ],
+  "MI conferido/se_votaram_como_a_urna/nulos": [
+   31783.611520896062,
+   47110.02703790397
+  ],
+  "MI conferido/se_votaram_como_a_urna/margem_de_lula": [
+   -26683.595269505913,
+   275243.9348171619
+  ],
+  "MI conferido/fatia_menos_a_do_peso_B_pontos": [
+   -1.3467179971106304,
+   4.962515218884526
+  ],
+  "MI conferido/virada_menos_a_do_peso_B_pontos": [
+   -0.7434345847260881,
+   -0.06091218466078274
+  ],
+  "B/votos_na_amostra": [
+   87779,
+   91916
+  ],
+  "B/parcela_dos_votos_pct": [
+   86.22809211412302,
+   88.03899183279178
+  ],
+  "B/projecao_no_pais": [
+   110575520.01225495,
+   112897746.71555282
+  ],
+  "B/lula_pct_do_comparecimento": [
+   48.043761316014965,
+   51.19585636573181
+  ],
+  "B/flavio_pct_do_comparecimento": [
+   45.51525231102765,
+   48.66041308791973
+  ],
+  "B/brancos_pct": [
+   1.052913752050468,
+   1.2051936401215773
+  ],
+  "B/nulos_pct": [
+   2.048573122919694,
+   2.2820034593364547
+  ],
+  "B/fatia_de_lula_pct": [
+   49.69235672789116,
+   52.924836404171025
+  ],
+  "B/fatia_2t_media_pesada_pct": [
+   49.70061745149791,
+   52.92197511635462
+  ],
+  "B/fatia_1t_media_pesada_pct": [
+   46.41345502012784,
+   49.77927960921548
+  ],
+  "B/virada_pontos": [
+   2.988996221390999,
+   3.4764332696068934
+  ],
+  "B/se_votaram_como_a_urna/lula": [
+   53597165.78351085,
+   57263279.734104745
+  ],
+  "B/se_votaram_como_a_urna/flavio": [
+   50712451.15745159,
+   54411030.2939167
+  ],
+  "B/se_votaram_como_a_urna/brancos": [
+   1175073.7655749414,
+   1348425.2071038154
+  ],
+  "B/se_votaram_como_a_urna/nulos": [
+   2291136.005866361,
+   2552865.5472440105
+  ],
+  "B/se_votaram_como_a_urna/margem_de_lula": [
+   -663895.0626905643,
+   6310347.166959014
+  ],
+  "B/fatia_menos_a_do_peso_B_pontos": [
+   0.0,
+   0.0
+  ],
+  "B/virada_menos_a_do_peso_B_pontos": [
+   0.0,
+   0.0
+  ],
+  "todos/votos_na_amostra": [
+   101027,
+   105055
+  ],
+  "todos/parcela_dos_votos_pct": [
+   100.0,
+   100.0
+  ],
+  "todos/projecao_no_pais": [
+   128236074.0,
+   128236074.0
+  ],
+  "todos/lula_pct_do_comparecimento": [
+   48.1438876974069,
+   51.27723588141732
+  ],
+  "todos/flavio_pct_do_comparecimento": [
+   45.44471773713651,
+   48.56627522473163
+  ],
+  "todos/brancos_pct": [
+   1.0489923763370959,
+   1.1999617846565396
+  ],
+  "todos/nulos_pct": [
+   2.0525189124265055,
+   2.280360277841386
+  ],
+  "todos/fatia_de_lula_pct": [
+   49.80084100557645,
+   53.01119812927742
+  ],
+  "todos/fatia_2t_media_pesada_pct": [
+   49.807640029127796,
+   53.005833896571886
+  ],
+  "todos/fatia_1t_media_pesada_pct": [
+   46.48627364006319,
+   49.85111385112726
+  ],
+  "todos/virada_pontos": [
+   2.9841447082260775,
+   3.4623271188798044
+  ],
+  "todos/se_votaram_como_a_urna/lula": [
+   61737831.45412361,
+   65755914.15004886
+  ],
+  "todos/se_votaram_como_a_urna/flavio": [
+   58276521.8664855,
+   62279484.63623052
+  ],
+  "todos/se_votaram_como_a_urna/brancos": [
+   1345186.6399739967,
+   1538783.882143881
+  ],
+  "todos/se_votaram_como_a_urna/nulos": [
+   2632069.671403249,
+   2924244.4933592854
+  ],
+  "todos/se_votaram_como_a_urna/margem_de_lula": [
+   -493792.6421329677,
+   7467211.2089464925
+  ],
+  "todos/fatia_menos_a_do_peso_B_pontos": [
+   -0.06572506354611818,
+   0.22185554263720775
+  ],
+  "todos/virada_menos_a_do_peso_B_pontos": [
+   -0.04244555251097237,
+   0.0188814604954457
+  ]
+ },
+ "W6_tercos": [
+  {
+   "secoes": 133,
+   "votos": 34185,
+   "votos_palavra_da_mesa": 1330,
+   "parcela_de_palavra_da_mesa_de_ate_pct": [
+    0.0,
+    6.853582554517134
+   ],
+   "fatia_de_lula_2t_pct": 51.11164813919768,
+   "fatia_de_lula_1t_pct": 48.167856661727065,
+   "virada_pontos": 2.9437914774706195,
+   "margem_de_lula_2t": 736
+  },
+  {
+   "secoes": 133,
+   "votos": 34917,
+   "votos_palavra_da_mesa": 3226,
+   "parcela_de_palavra_da_mesa_de_ate_pct": [
+    6.865671641791045,
+    12.222222222222221
+   ],
+   "fatia_de_lula_2t_pct": 51.79535877500148,
+   "fatia_de_lula_1t_pct": 49.061246502848284,
+   "virada_pontos": 2.7341122721532054,
+   "margem_de_lula_2t": 1210
+  },
+  {
+   "secoes": 134,
+   "votos": 33973,
+   "votos_palavra_da_mesa": 7041,
+   "parcela_de_palavra_da_mesa_de_ate_pct": [
+    12.236286919831224,
+    100.0
+   ],
+   "fatia_de_lula_2t_pct": 51.25920068130665,
+   "fatia_de_lula_1t_pct": 48.03043867502238,
+   "virada_pontos": 3.2287620062842692,
+   "margem_de_lula_2t": 828
+  }
+ ]
+}

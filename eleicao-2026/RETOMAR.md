@@ -117,6 +117,7 @@ Com tudo o que é público recalculado e atacado de novo, não apareceu marca de
 | 33 | Vídeo "mesários fantasmas": mesmo número de mesário em cidades distantes (todos os logs do país) | O fato existe e a tese de segurança está certa; sem marca no voto | `ADENDO33_resultados.txt` |
 | 34 | Falhas de controle em volta da mesa (segurança) | Registro de mesário opcional e sem conferência; digital do mesário não barra liberação; sem marca de abuso | `ADENDO34_resultados.txt` |
 | 35 | Mapa dos controles da urna pelos logs | Rígida com o dado (cadastro, assinatura), frouxa com o operador (mesa, relógio digitado) | `ADENDO35_resultados.txt` |
+| 36 | Como votaram as urnas onde estão os 14,4 milhões de votos pela palavra da mesa (amostra de 400 seções; o voto é secreto, a conta pesa a urna) | Como o resto do país: Lula 51,7% contra 51,3% no peso da biometria, mesma virada; sem conferente ainda | `ADENDO36_resultados.txt` |
 
 ### 4.3 O que decide, e a quem pedir
 
