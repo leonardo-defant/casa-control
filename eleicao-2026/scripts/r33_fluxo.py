@@ -22,6 +22,20 @@ def _pedido(url, ini=None, fim=None):
 
 
 def indice(url):
+    """Lê o diretório central do zip (com até 6 tentativas, porque a conexão às vezes é recusada na abertura)."""
+    for tent in range(6):
+        try:
+            return _indice(url)
+        except RuntimeError:
+            raise
+        except Exception as e:
+            if tent == 5:
+                raise
+            P(f'  índice: {e!r}; tento de novo')
+            time.sleep(10 * (tent + 1))
+
+
+def _indice(url):
     """Lê o diretório central do zip com dois pedidos de faixa. Devolve (tamanho, cabeçalhos, entradas)."""
     req = urllib.request.Request(url, method='HEAD', headers={'User-Agent': AGENTE})
     with urllib.request.urlopen(req, timeout=120, context=CTX) as r:
