@@ -49,7 +49,7 @@ E10. ESCRITO DEPOIS DE VER O PRIMEIRO CASO (Bragança e Rio Maria, pelos logs do
 E9. Cobertura: enquanto nem todos os pacotes foram lidos, toda contagem vale para as UFs e turnos lidos e isso é
     dito no resultado. Repetição entre UFs só é contada entre UFs lidas no mesmo turno.
 
-DECISÕES E11 A E13: ESCRITAS DEPOIS DO CENSO PARCIAL (14 UFs nos dois turnos, 30/11 04:50 UTC) E ANTES DE ABRIR OS
+DECISÕES E11 A E13: ESCRITAS DEPOIS DO CENSO PARCIAL (14 UFs nos dois turnos, 30/11, por volta de 04:40 UTC) E ANTES DE ABRIR OS
 LOGS DOS CASOS DE M5 E DE RODAR AS CONTAS NOVAS. São pós-resultado e saem marcadas como exploratórias.
 E11. M5 pela letra deu SINAL DURO no parcial: 6 títulos aparecem como "eleitor da seção" em duas seções no mesmo
     turno, todos dentro de um município. O critério supunha que um título só está no cadastro de uma urna. As
@@ -76,6 +76,18 @@ E13. Tabela dos pares entre municípios (todos, um por linha, sem número de tí
     (3) um lado da casa (eleitor da seção ou 3 fases ou mais) e o outro avulso (1 ou 2 fases, sem par);
     (4) os dois avulsos; (5) os dois da casa. Um par entra no primeiro tipo que servir, nesta ordem: 2, 1, 5, 3, 4.
     Números de preenchimento (E7): descrevo um a um por seção, fase e hora, sem o número.
+E14. ESCRITA DEPOIS DA PRIMEIRA RODADA DE E12 (parcial, 14 UFs). E12 deu esperado de 28 coincidências entre
+    municípios por turno contra 6 e 4 observadas com erro identificado. Abrindo os pares de uma UF (RS, 431 pares)
+    vi que o erro de tecla real não é uniforme entre os vizinhos: quase sempre começa no segundo dígito (zero à
+    esquerda a mais ou a menos) e joga o número para outra faixa da numeração, onde há menos mesários. E12 fica
+    relatado como rodou. E12b refaz a conta casada com o tipo de erro: (1) erro = par de títulos da mesma seção, a
+    até 2 erros de tecla, nunca registrados na mesma fase do mesmo turno; lado errado = o que tem menos fases nos
+    dois turnos (empate fica fora); (2) de cada erro tiro a operação (tirar o dígito da posição i e pôr o dígito v
+    na posição j; ou trocar os dígitos das posições i e j pelos digitados); (3) aplico a mesma operação a 300
+    títulos reais sorteados da mesma UF do número (semente 20261130) e meço, entre os resultados com dígito
+    verificador válido, a parcela que é título de mesário registrado em outra seção no mesmo turno; (4) esperado =
+    soma dessas parcelas sobre os erros do turno; observado = lados errados que estão registrados em outra seção no
+    mesmo turno. Por classe (mesmo local, mesmo município, entre municípios). Exploratório.
 """
 import array, collections, glob, gzip, hashlib, io, json, math, os, random, sys, zipfile
 
@@ -974,6 +986,414 @@ def fichas():
     return res
 
 
+# ---------------------------------------------------------------- casos (E11 a E13, exploratório)
+UF_DO_NUMERO = {'01': 'SP', '02': 'MG', '03': 'RJ', '04': 'RS', '05': 'BA', '06': 'PR', '07': 'CE', '08': 'PE', '09': 'SC', '10': 'GO',
+                '11': 'MA', '12': 'PB', '13': 'PA', '14': 'ES', '15': 'PI', '16': 'RN', '17': 'AL', '18': 'MT', '19': 'MS', '20': 'DF',
+                '21': 'SE', '22': 'AM', '23': 'RO', '24': 'AC', '25': 'AP', '26': 'RR', '27': 'TO', '28': 'ZZ'}
+
+
+def casos():
+    """E11 (casos de M5), E12 (M9b por classe) e E13 (tabela dos pares entre municípios e números de preenchimento)."""
+    sys.path.insert(0, RAIZ + '/scripts')
+    import lib
+    rnd = random.Random(SEMENTE)
+    prontos = pacotes_prontos()
+    cob = {tn: sorted(uf for t, uf in prontos if t == tn) for tn in ('1t', '2t')}
+    mesa, onde, desc, outros = carrega(prontos)
+    base = lib.carregar(RAIZ + '/dados/secoes2026.json.gz')
+    TN = {'1t': '1', '2t': '2'}
+    idx = {}
+    for tn in ('1t', '2t'):
+        d = collections.defaultdict(list)
+        for k, u in mesa[tn].items():
+            for tit in u:
+                d[tit].append(k)
+        idx[tn] = d
+    ENTRE = ('municipios diferentes, mesma UF', 'UFs diferentes')
+
+    def fases_de(k):
+        d = collections.defaultdict(set)
+        for t2 in ('1t', '2t'):
+            for tit2, x in (mesa[t2].get(k) or {}).items():
+                for f in x[3]:
+                    d[tit2].add((t2, f))
+        return d
+
+    def gemeo(k, tit, teto=4):
+        """Menor distância de edição de tit até um título da mesa de k (dois turnos) nunca registrado na mesma fase."""
+        fd = fases_de(k)
+        meu = fd.get(tit, set())
+        best = None
+        for d, fs in fd.items():
+            if d == tit or (meu & fs):
+                continue
+            e = lev(tit, d, teto)
+            if e <= teto and (best is None or e < best[0]):
+                best = (e, dist(tit, d))
+        return best
+
+    def lado(tn, k, tit):
+        x = mesa[tn][k][tit]
+        nf = sum(len(mesa[t2].get(k, {}).get(tit, (0, 0, 0, ''))[3]) for t2 in ('1t', '2t'))
+        g = gemeo(k, tit)
+        s = base.get(k, {}).get(TN[tn]) or {}
+        return {'secao': k, 'fases_no_turno': x[3], 'fases_nos_dois_turnos': nf, 'eleitor_da_secao': x[1], 'digital_bateu': x[2], 'liberou': x[4],
+                'par_mais_proximo_na_mesa (erros de tecla, posicoes)': list(g) if g else None, 'votos_da_secao': onde[tn][k][2],
+                'tamanho_da_mesa': len(mesa[tn][k]), 'da_casa': bool(x[1] == 1 or nf >= 3), 'erro_de_tecla': bool(g and g[0] <= 2)}
+
+    def menor(tn, ka, kb, tit):
+        return min((abs(p[0] - q[0]), hms(p[0]) + ' ' + str(p[1]), hms(q[0]) + ' ' + str(q[1])) for p in mesa[tn][ka][tit][6] for q in mesa[tn][kb][tit][6])
+
+    R = {'cobertura': cob}
+    # ---------------- E13: pares entre municípios
+    tab = {}
+    for tn in ('1t', '2t'):
+        linhas = []; tipos = collections.Counter(); mais = []
+        for tit, ks in idx[tn].items():
+            if len(ks) < 2 or len(ks) >= 5:
+                continue
+            if classe_de(ks, base, TN[tn]) not in ENTRE:
+                continue
+            if len(ks) > 2:
+                mais.append({'pseud': pseud(tit), 'secoes': ks})
+                continue
+            a, b = lado(tn, ks[0], tit), lado(tn, ks[1], tit)
+            ua, za = ks[0].split('|')[0], ks[0].split('|')[2]
+            ub, zb = ks[1].split('|')[0], ks[1].split('|')[2]
+            mz = (ua == ub and za == zb)
+            if a['erro_de_tecla'] != b['erro_de_tecla']:
+                tp = '2 erro de tecla identificado em um lado'
+            elif mz:
+                tp = '1 mesma zona eleitoral'
+            elif a['da_casa'] and b['da_casa']:
+                tp = '5 os dois lados da casa'
+            elif a['da_casa'] or b['da_casa']:
+                tp = '3 um lado da casa, o outro avulso'
+            else:
+                tp = '4 os dois lados avulsos'
+            dm = menor(tn, ks[0], ks[1], tit)
+            tipos[tp] += 1
+            linhas.append({'pseud': pseud(tit), 'tipo': tp, 'mesma_zona': mz, 'uf_do_numero': UF_DO_NUMERO.get(tit.zfill(12)[8:10], '?'),
+                           'menor_diferenca_s': dm[0], 'linhas_mais_proximas': [dm[1], dm[2]], 'a': a, 'b': b})
+        linhas.sort(key=lambda l: (l['tipo'], l['menor_diferenca_s']))
+        tab[tn] = {'pares': len(linhas), 'por_tipo': dict(sorted(tipos.items())), 'titulos_em_3_ou_4_secoes_entre_municipios': mais, 'linhas': linhas,
+                   'votos_das_secoes_do_lado_avulso_ou_errado': sum((l['b'] if (l['a']['da_casa'] and not l['a']['erro_de_tecla']) else l['a'])['votos_da_secao'] for l in linhas),
+                   'liberacoes_pelo_lado_avulso_ou_errado': sum((l['b'] if (l['a']['da_casa'] and not l['a']['erro_de_tecla']) else l['a'])['liberou'] for l in linhas)}
+    R['E13_pares_entre_municipios'] = tab
+    # ---------------- E13: números de preenchimento
+    pre = {}
+    for tn in ('1t', '2t'):
+        out = []
+        for tit, ks in idx[tn].items():
+            if len(ks) < 5:
+                continue
+            locs = {}
+            secs = []
+            for k in sorted(ks, key=lambda k: mesa[tn][k][tit][0]):
+                x = mesa[tn][k][tit]
+                s = base.get(k, {}).get(TN[tn]) or {}
+                lc = (k.split('|')[2], s.get('loc'))
+                locs.setdefault(lc, len(locs) + 1)
+                g = gemeo(k, tit)
+                secs.append({'secao': k, 'local': f'L{locs[lc]}', 'fases': x[3], 'horas': [hms(p[0]) + ' ' + str(p[1]) for p in x[6]], 'eleitor_da_secao': x[1],
+                             'digital_bateu': x[2], 'liberou': x[4], 'fases_nos_dois_turnos': sum(len(mesa[t2].get(k, {}).get(tit, (0, 0, 0, ''))[3]) for t2 in ('1t', '2t')),
+                             'par_mais_proximo_na_mesa': list(g) if g else None, 'votos_da_secao': onde[tn][k][2]})
+            out.append({'pseud': pseud(tit), 'secoes': len(ks), 'locais': len(locs), 'zonas': sorted({k.split('|')[2] for k in ks}),
+                        'municipios': sorted({'|'.join(k.split('|')[:2]) for k in ks}), 'uf_do_numero': UF_DO_NUMERO.get(tit.zfill(12)[8:10], '?'),
+                        'tambem_no_outro_turno_em': len(idx['2t' if tn == '1t' else '1t'].get(tit, [])), 'por_secao': secs})
+        pre[tn] = out
+    R['E13_numeros_de_preenchimento'] = pre
+    # ---------------- E11: casos de M5
+    m5 = {}
+    for tn in ('1t', '2t'):
+        out = []
+        for tit, ks in idx[tn].items():
+            if len(ks) < 2:
+                continue
+            el = [k for k in ks if mesa[tn][k][tit][1] == 1]
+            if len(el) < 2:
+                continue
+            cl = classe_de(el, base, TN[tn])
+            conf = [mesa[tn][k][tit][2] for k in el]
+            dm = min(menor(tn, el[i], el[j], tit) for i in range(len(el)) for j in range(i + 1, len(el)))
+            if all(c == 1 for c in conf):
+                letra = 'a: mesma pessoa nas duas, pela digital'
+            elif cl == 'mesmo local' and dm[0] >= 60:
+                letra = 'b: compatível com uma pessoa só'
+            elif cl == 'mesmo municipio, locais diferentes' and dm[0] >= 600:
+                letra = 'b: compatível com uma pessoa só'
+            else:
+                letra = 'c: não explicado'
+            ot = '2t' if tn == '1t' else '1t'
+            out.append({'pseud': pseud(tit), 'classe': cl, 'leitura_E11': letra, 'menor_diferenca_s': dm[0], 'linhas_mais_proximas': [dm[1], dm[2]],
+                        'secoes': [{'secao': k, 'fases': mesa[tn][k][tit][3], 'digital_bateu': mesa[tn][k][tit][2], 'liberou': mesa[tn][k][tit][4],
+                                    'horas': [hms(p[0]) + ' ' + str(p[1]) for p in mesa[tn][k][tit][6]],
+                                    'no_outro_turno': (lambda y: None if y is None else {'fases': y[3], 'eleitor_da_secao': y[1], 'digital_bateu': y[2]})(mesa[ot].get(k, {}).get(tit))}
+                                   for k in el],
+                        'outras_secoes_em_que_aparece_sem_ser_eleitor': [k for k in ks if k not in el]})
+        m5[tn] = {'casos': out, 'por_leitura': dict(collections.Counter(c['leitura_E11'] for c in out)),
+                  'unidades_eleitor_da_secao': desc[tn]['es_sim']}
+    R['E11_casos_de_M5'] = m5
+    # ---------------- E12: M9b por classe
+    C = json.load(open(TRAB + '/saida/censo.json'))
+    e12 = {}
+    for tn in ('1t', '2t'):
+        tits = sorted(t for t in idx[tn] if len(idx[tn][t]) == 1 and len(t.zfill(12)) == 12)
+        am = rnd.sample(tits, min(2000, len(tits)))
+        res = {}
+        for tipo in ('tira_e_poe', 'duas_trocas', 'uma_troca'):
+            hits = collections.Counter(); validos = 0
+            for tit in am:
+                tt = tit.zfill(12)
+                k0 = idx[tn][tit][0]
+                vistos = set()
+                if tipo == 'tira_e_poe':
+                    seq, resto = tt[:8], tt[8:]
+                    for i in range(8):
+                        s7 = seq[:i] + seq[i + 1:]
+                        for j in range(8):
+                            for x in '0123456789':
+                                vistos.add(s7[:j] + x + s7[j:] + resto)
+                elif tipo == 'duas_trocas':
+                    for i in range(12):
+                        for j in range(i + 1, 12):
+                            for x in '0123456789':
+                                if x == tt[i]:
+                                    continue
+                                pre_ = tt[:i] + x + tt[i + 1:j]
+                                for y in '0123456789':
+                                    if y != tt[j]:
+                                        vistos.add(pre_ + y + tt[j + 1:])
+                else:
+                    for i in range(12):
+                        for x in '0123456789':
+                            if x != tt[i]:
+                                vistos.add(tt[:i] + x + tt[i + 1:])
+                vistos.discard(tt)
+                for c in vistos:
+                    if not dv_ok(c):
+                        continue
+                    validos += 1
+                    ks = idx[tn].get(c) or idx[tn].get(c.lstrip('0'))
+                    if ks:
+                        hits[classe_de([k0, ks[0]], base, TN[tn]) if ks[0] != k0 else 'mesma secao'] += 1
+            res[tipo] = {'titulos_sorteados': len(am), 'vizinhos_validos': validos, 'vizinhos_validos_por_titulo': validos / len(am) if am else None,
+                         'achados_por_classe': dict(hits), 'q_por_classe': {c: v / validos for c, v in hits.items()} if validos else {},
+                         'q_total': sum(hits.values()) / validos if validos else None}
+        # erros identificados por tipo (regra ajustada), do censo: a contagem é dos dois turnos somados e dos dois lados de cada par
+        tp = C['M9']['regra_ajustada_E10_exploratoria']['tipos']
+        tot_tp = sum(tp.values())
+        mix = {'uma_troca': sum(v for k, v in tp.items() if k.startswith('edicao_1_')) / tot_tp,
+               'duas_trocas': sum(v for k, v in tp.items() if k == 'edicao_2_posicoes_2') / tot_tp}
+        mix['tira_e_poe'] = 1 - mix['uma_troca'] - mix['duas_trocas']
+        T = C['M9']['regra_ajustada_E10_exploratoria']['unidades_com_par_a_ate_2_erros_de_tecla'].get(tn, 0) / 2
+        esp = collections.Counter()
+        for tipo, w in mix.items():
+            for c, q in res[tipo]['q_por_classe'].items():
+                esp[c] += T * w * q
+        # observado: títulos em exatamente 2 seções com um lado erro de tecla identificado, por classe
+        obs = collections.Counter(); tot_cl = collections.Counter()
+        for tit, ks in idx[tn].items():
+            if len(ks) != 2:
+                continue
+            cl = classe_de(ks, base, TN[tn])
+            tot_cl[cl] += 1
+            ga, gb = gemeo(ks[0], tit, 2), gemeo(ks[1], tit, 2)
+            if (ga is not None) != (gb is not None):
+                obs[cl] += 1
+        e12[tn] = {'vizinhos': res, 'mistura_dos_erros_identificados': mix, 'erros_de_tecla_identificados': T,
+                   'esperado_pelo_acaso_por_classe': dict(esp), 'esperado_entre_municipios': sum(v for c, v in esp.items() if c in ENTRE),
+                   'observado_com_erro_identificado_por_classe': dict(obs), 'observado_entre_municipios': sum(v for c, v in obs.items() if c in ENTRE),
+                   'titulos_em_2_secoes_por_classe': dict(tot_cl)}
+    R['E12_M9b_por_classe'] = e12
+    with open(TRAB + '/saida/casos.json', 'w') as f:
+        json.dump(R, f, ensure_ascii=False, indent=1)
+    # lista para baixar do site os logs inteiros dos casos de M5 e dos pares entre municípios
+    lst = set()
+    for tn in ('1t', '2t'):
+        for c in m5[tn]['casos']:
+            lst.update(s['secao'] for s in c['secoes'])
+        for l in tab[tn]['linhas']:
+            lst.update((l['a']['secao'], l['b']['secao']))
+    cit = json.load(open(TRAB + '/municipios_citados.json'))
+    ja = {f"{k.split('|')[0]}|{v['cd']}" for k, v in cit.items() if k not in ('SP|SAO PAULO', 'RJ|RIO DE JANEIRO')}
+    with open(TRAB + '/l5_casos.txt', 'w') as f:
+        for k in sorted(lst):
+            if '|'.join(k.split('|')[:2]) not in ja:
+                f.write(k + '\n')
+    A.P('gravado', TRAB + '/saida/casos.json;', len(lst), 'seções na lista de casos')
+    return R
+
+
+def textos_do_log(b):
+    """Textos (latin1) de todos os blocos de um -log.jez, na ordem do arquivo."""
+    z = zipfile.ZipFile(io.BytesIO(b))
+    for n in z.namelist():
+        if n.startswith('logd'):
+            yield z.read(n).decode('latin1')
+        elif n.endswith('.jez'):
+            try:
+                zz = zipfile.ZipFile(io.BytesIO(z.read(n)))
+            except zipfile.BadZipFile:
+                continue
+            for mm in zz.namelist():
+                if mm.startswith('logd'):
+                    yield zz.read(mm).decode('latin1')
+
+
+def m5site():
+    """E11: nos logs inteiros (site) das seções dos casos de M5, conta no dia as mensagens de eleitor impedido."""
+    R = json.load(open(TRAB + '/saida/casos.json'))
+    out = []
+    for tn, pasta in (('1t', 't1'), ('2t', 't2')):
+        for c in R['E11_casos_de_M5'][tn]['casos']:
+            item = {'pseud': c['pseud'], 'turno': tn, 'secoes': {}}
+            for s in c['secoes']:
+                uf, mun, zona, sec = s['secao'].split('|')
+                fs = glob.glob(f'{TRAB}/site/{pasta}/{uf.lower()}/{int(mun):05d}/{int(zona):04d}/{int(sec):04d}/*-log.jez')
+                if not fs:
+                    item['secoes'][s['secao']] = 'log do site não baixado'
+                    continue
+                cnt = collections.Counter()
+                for txt in textos_do_log(open(fs[0], 'rb').read()):
+                    for ln in txt.split('\n'):
+                        p = ln.split('\t')
+                        if len(p) >= 5 and p[0].startswith(A.DIA[tn].decode()) and p[4].startswith('Eleitor impedido'):
+                            cnt[p[4]] += 1
+                item['secoes'][s['secao']] = dict(cnt)
+            out.append(item)
+    R['E11_mensagens_de_eleitor_impedido_nas_secoes_dos_casos'] = out
+    with open(TRAB + '/saida/casos.json', 'w') as f:
+        json.dump(R, f, ensure_ascii=False, indent=1)
+    for o in out:
+        print(json.dumps(o, ensure_ascii=False))
+    return out
+
+
+def operacao(d, X):
+    """Operação de tecla que leva d a X (12 dígitos): ('troca', ((i, x), ...)) ou ('tira_poe', i, j, v); None se não achar."""
+    d, X = d.zfill(12), X.zfill(12)
+    dif = [i for i in range(12) if d[i] != X[i]]
+    if 1 <= len(dif) <= 2:
+        return ('troca', tuple((i, X[i]) for i in dif))
+    for i in range(12):
+        s = d[:i] + d[i + 1:]
+        for j in range(12):
+            if s[:j] + X[j] + s[j:] == X:
+                return ('tira_poe', i, j, X[j])
+    return None
+
+
+def aplica(op, t):
+    t = t.zfill(12)
+    if op[0] == 'troca':
+        for i, x in op[1]:
+            t = t[:i] + x + t[i + 1:]
+        return t
+    _, i, j, v = op
+    s = t[:i] + t[i + 1:]
+    return s[:j] + v + s[j:]
+
+
+def e12b():
+    """E14: esperado pelo acaso casado com o tipo de erro de tecla."""
+    sys.path.insert(0, RAIZ + '/scripts')
+    import lib
+    rnd = random.Random(SEMENTE)
+    prontos = pacotes_prontos()
+    ambos = sorted({uf for t, uf in prontos if t == '1t'} & {uf for t, uf in prontos if t == '2t'})
+    mesa, onde, desc, outros = carrega([(t, uf) for t, uf in prontos if uf in ambos])
+    base = lib.carregar(RAIZ + '/dados/secoes2026.json.gz')
+    TN = {'1t': '1', '2t': '2'}
+    idx = {}
+    for tn in ('1t', '2t'):
+        d = collections.defaultdict(list)
+        for k, u in mesa[tn].items():
+            for tit in u:
+                d[tit.zfill(12)].append(k)
+        idx[tn] = d
+    por_uf = {tn: collections.defaultdict(list) for tn in idx}
+    for tn in idx:
+        for tit in sorted(idx[tn]):
+            if len(idx[tn][tit]) == 1:
+                por_uf[tn][tit[8:10]].append(tit)
+    erros = {'1t': [], '2t': []}
+    semop = 0; empate = 0; mascaras = collections.Counter(); fases_c = collections.Counter()
+    chaves = sorted(set(mesa['1t']) | set(mesa['2t']))
+    for k in chaves:
+        fd = collections.defaultdict(set)
+        for tn in ('1t', '2t'):
+            for tit, x in (mesa[tn].get(k) or {}).items():
+                for f in x[3]:
+                    fd[tit].add((tn, f))
+        ts = sorted(fd)
+        for i in range(len(ts)):
+            for j in range(i + 1, len(ts)):
+                a, b = ts[i], ts[j]
+                if fd[a] & fd[b] or lev(a, b, 2) > 2:
+                    continue
+                if len(fd[a]) == len(fd[b]):
+                    empate += 1
+                    continue
+                X, dd = (a, b) if len(fd[a]) < len(fd[b]) else (b, a)
+                op = operacao(dd, X)
+                if op is None:
+                    semop += 1
+                    continue
+                fases_c[(min(len(fd[X]), 4), min(len(fd[dd]), 4))] += 1
+                mascaras[''.join('.' if x == y else 'x' for x, y in zip(X.zfill(12), dd.zfill(12)))] += 1
+                for tn in ('1t', '2t'):
+                    if any(t_ == tn for t_, f in fd[X]):
+                        erros[tn].append((k, X.zfill(12), op))
+    R = json.load(open(TRAB + '/saida/casos.json'))
+    out = {'UFs': ambos, 'pares_sem_operacao_achada': semop, 'pares_em_empate_de_fases': empate,
+           'fases (lado errado, lado certo), 4 = 4 ou mais': {f'{a},{b}': v for (a, b), v in sorted(fases_c.items(), key=lambda x: -x[1])},
+           'mascaras_mais_comuns (x = posicao que muda)': dict(mascaras.most_common(15)),
+           'parcela_dos_erros_que_comecam_na_posicao_2': sum(v for m, v in mascaras.items() if m.startswith('.x')) / max(1, sum(mascaras.values()))}
+    ENTRE = ('municipios diferentes, mesma UF', 'UFs diferentes')
+    for tn in ('1t', '2t'):
+        esp = collections.Counter(); obs = collections.Counter(); sem_validos = 0
+        for k, X, op in erros[tn]:
+            outros_k = [k2 for k2 in idx[tn].get(X, []) if k2 != k]
+            if outros_k:
+                obs[classe_de([k, outros_k[0]], base, TN[tn])] += 1
+            lista = por_uf[tn].get(X[8:10]) or []
+            if len(lista) < 50:
+                sem_validos += 1
+                continue
+            val = 0; hit = collections.Counter()
+            for _ in range(300):
+                t0 = lista[rnd.randrange(len(lista))]
+                c = aplica(op, t0)
+                if c == t0 or not dv_ok(c):
+                    continue
+                val += 1
+                ks = idx[tn].get(c)
+                if ks:
+                    k0 = idx[tn][t0][0]
+                    if ks[0] != k0:
+                        hit[classe_de([k0, ks[0]], base, TN[tn])] += 1
+            if not val:
+                sem_validos += 1
+                continue
+            for c_, v in hit.items():
+                esp[c_] += v / val
+        out[tn] = {'erros_de_tecla_identificados': len(erros[tn]), 'erros_sem_conta_possivel': sem_validos,
+                   'esperado_pelo_acaso_por_classe': dict(esp), 'esperado_entre_municipios': sum(v for c_, v in esp.items() if c_ in ENTRE),
+                   'esperado_total': sum(esp.values()),
+                   'observado_por_classe': dict(obs), 'observado_entre_municipios': sum(v for c_, v in obs.items() if c_ in ENTRE),
+                   'observado_total': sum(obs.values())}
+        e, o = out[tn]['esperado_entre_municipios'], out[tn]['observado_entre_municipios']
+        # Poisson: P(X >= o) com média e
+        pm = 1.0 - sum(math.exp(-e + i * math.log(e) - math.lgamma(i + 1)) for i in range(o)) if e > 0 else None
+        out[tn]['poisson_P(X>=observado)'] = pm
+    R['E12b_esperado_casado_com_o_tipo_de_erro'] = out
+    with open(TRAB + '/saida/casos.json', 'w') as f:
+        json.dump(R, f, ensure_ascii=False, indent=1)
+    print(json.dumps(out, ensure_ascii=False, indent=1))
+    return out
+
+
 _CACHE_UF = {}
 
 
@@ -1011,5 +1431,11 @@ if __name__ == '__main__':
         mostra()
     elif cmd == 'fichas':
         fichas()
+    elif cmd == 'casos':
+        casos()
+    elif cmd == 'm5site':
+        m5site()
+    elif cmd == 'e12b':
+        e12b()
     else:
         raise SystemExit('comando desconhecido: ' + cmd)
