@@ -132,6 +132,11 @@ E18. ESCRITA DEPOIS DA OBSERVAÇÃO DO LÉO (30/11, 05:35 UTC) E ANTES DE ABRIR 
     certeza, um número que não é de quem digitou, de pelo menos um dos dois lados. É a contagem dura da tese de
     segurança e não é teste de fraude. Relato junto o piso de números aceitos sem ser do dono: casos impossíveis,
     erros de tecla identificados (E14) e números com a sequência em zeros (E15).
+E19. Escrita depois de ver, na saída parcial de E18, duas duplas de seções do mesmo município, em prédios a 12 km
+    e 23 km, com TRÊS números de mesário em comum. M4(a) só tinha contado títulos em comum entre municípios. Conto
+    agora todas as duplas de seções de locais diferentes (qualquer classe) pelo número de títulos em comum no
+    turno; para as que têm 2 ou mais, relato distância, menor diferença de hora, a medida S de log copiado (E4) e
+    a composição das duas mesas. Limiar de M4 mantido: S de 0,5 ou mais seria marca de log copiado.
 """
 import array, collections, glob, gzip, hashlib, io, json, math, os, random, sys, zipfile
 
@@ -1695,10 +1700,53 @@ def e18():
                  'distancia_km_por_classe': {c: quantis(v) for c, v in dist_km.items()},
                  'numeros_de_preenchimento': preench,
                  'linhas (entre municipios todas; mesmo municipio so as impossiveis)': linhas[:400]}
+    # ---------------- E19: duplas de seções de locais diferentes com 2 ou mais títulos em comum
+    e19 = {}
+    for tn in ('1t', '2t'):
+        idx = collections.defaultdict(list)
+        for k, u in mesa[tn].items():
+            for tit in u:
+                idx[tit].append(k)
+        duplas = collections.Counter()
+        for tit, ks in idx.items():
+            if len(ks) < 2 or len(ks) >= 5:
+                continue
+            for i in range(len(ks)):
+                for j in range(i + 1, len(ks)):
+                    a, b = sorted((ks[i], ks[j]))
+                    sa = base.get(a, {}).get(TN[tn]); sb = base.get(b, {}).get(TN[tn])
+                    if sa and sb and a.split('|')[:3] == b.split('|')[:3] and sa['loc'] == sb['loc']:
+                        continue
+                    duplas[(a, b)] += 1
+        lst = []
+        for (a, b), n in duplas.items():
+            if n < 2:
+                continue
+            ca, cb = co[tn].get(a), co[tn].get(b)
+            comuns = [tit for tit in mesa[tn][a] if tit in mesa[tn][b]]
+            s = min(min(abs(x - y) for x in presencas(tn, a, tit) for y in presencas(tn, b, tit)) for tit in comuns)
+            try:
+                S = S_par(votos_de(onde, tn, a), votos_de(onde, tn, b))
+            except Exception:
+                S = None
+            lst.append({'a': a, 'b': b, 'titulos_em_comum': n, 'mesa_a': len(mesa[tn][a]), 'mesa_b': len(mesa[tn][b]),
+                        'km': round(km(ca, cb), 1) if ca and cb else None, 'menor_diferenca_s': s, 'S_log_copiado': S,
+                        'classe': classe_de([a, b], base, TN[tn]), 'votos_a': onde[tn][a][2], 'votos_b': onde[tn][b][2],
+                        'eleitor_da_secao_em_a': sum(1 for tit in comuns if mesa[tn][a][tit][1] == 1),
+                        'eleitor_da_secao_em_b': sum(1 for tit in comuns if mesa[tn][b][tit][1] == 1),
+                        'fases_em_a': sorted({mesa[tn][a][tit][3] for tit in comuns}), 'fases_em_b': sorted({mesa[tn][b][tit][3] for tit in comuns})})
+        lst.sort(key=lambda l: (-l['titulos_em_comum'], -(l['km'] or 0)))
+        e19[tn] = {'duplas_de_locais_diferentes_por_titulos_em_comum': {str(k): v for k, v in sorted(collections.Counter(duplas.values()).items())},
+                   'duplas_com_2_ou_mais': lst, 'maior_S': max([l['S_log_copiado'] for l in lst if l['S_log_copiado'] is not None], default=None)}
     C = json.load(open(TRAB + '/saida/casos.json'))
     C['E18_distancia_e_velocidade'] = R
+    C['E19_duplas_com_titulos_em_comum'] = e19
     with open(TRAB + '/saida/casos.json', 'w') as f:
         json.dump(C, f, ensure_ascii=False, indent=1)
+    for tn in ('1t', '2t'):
+        print('===== E19', tn, e19[tn]['duplas_de_locais_diferentes_por_titulos_em_comum'], 'maior S', e19[tn]['maior_S'])
+        for l in e19[tn]['duplas_com_2_ou_mais']:
+            print('   ', json.dumps(l, ensure_ascii=False))
     for tn in ('1t', '2t'):
         print('=====', tn, json.dumps({k: v for k, v in R[tn].items() if not k.startswith('linhas')}, ensure_ascii=False, indent=1))
         for l in R[tn]['linhas (entre municipios todas; mesmo municipio so as impossiveis)']:
