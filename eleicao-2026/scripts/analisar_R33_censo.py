@@ -123,14 +123,16 @@ def unidades_de(r):
 
 
 def partes(turno, uf):
-    return sorted(glob.glob(f'{EXT}/{turno}_{uf}.p*.jsonl.gz'))
+    if A._estado_pacote(turno, uf).get('fim'):
+        return sorted(glob.glob(f'{EXT}/{turno}_{uf}.p*.jsonl.gz'))
+    return sorted(glob.glob(f'{EXT}/{turno}_{uf}.s*of*.p*.jsonl.gz'))
 
 
 def pacotes_prontos():
     out = []
     for turno in ('1t', '2t'):
         for uf in A.UFS:
-            if A._estado_pacote(turno, uf).get('fim'):
+            if A.pacote_pronto(turno, uf):
                 out.append((turno, uf))
     return out
 
@@ -198,9 +200,542 @@ def m1site():
             print('  ', json.dumps(p, ensure_ascii=False))
 
 
+# ---------------------------------------------------------------- censo
+def carrega(prontos):
+    """mesa[turno][chave] = {tit: (t, es, conf, fases, hb, nrg)}; onde[turno][chave] = (parte, vo, nv)."""
+    mesa = {'1t': {}, '2t': {}}
+    onde = {'1t': {}, '2t': {}}
+    desc = {'1t': collections.Counter(), '2t': collections.Counter()}
+    outros = collections.Counter()
+    for turno, uf in prontos:
+        for parte, r in ler_extrato(turno, uf):
+            k = r['k']
+            c = desc[turno]
+            c['logs'] += 1
+            if 'erro' in r:
+                c['logs_ilegiveis'] += 1
+                continue
+            u = unidades_de(r)
+            mesa[turno][k] = {tit: (x['t'], x['es'], x['conf'], x['fases'], x['hb'], x['rg']) for tit, x in u.items()}
+            onde[turno][k] = (parte, r['vo'], r['nv'])
+            c['unidades'] += len(u)
+            c['secoes_sem_mesario_registrado'] += (0 if u else 1)
+            c['linhas_registrado'] += sum(1 for g in r['reg'] if g[5] == 1)
+            c['linhas_ja_registrado'] += sum(1 for g in r['reg'] if g[5] == 2)
+            c['pedido_sem_registro'] += sum(1 for g in r['reg'] if g[5] == 0)
+            c['titulo_invalido_digitado'] += len(r['inv'])
+            c['registros_de_bloco_de_outra_secao'] += len(r['fora'])
+            c['blocos_aninhados'] += r['nb'] - 1
+            c['votos'] += r['nv']
+            for tit, x in u.items():
+                c['es_' + {1: 'sim', 0: 'nao', None: 'sem_linha'}[x['es']]] += 1
+                if x['es'] == 1:
+                    c['es_sim_conf_' + {1: 'bateu', 0: 'nao_bateu', None: 'sem_linha'}[x['conf']]] += 1
+                if not dv_ok(tit):
+                    c['dv_invalido'] += 1
+                if len(tit) != 12:
+                    c['titulo_fora_de_12_digitos'] += 1
+                c['liberacoes_por_mesario_registrado'] += x['hb']
+            c['liberacoes_total'] += sum(v[0] for v in r['hb'].values())
+            c['liberacoes_por_titulo_nao_registrado'] += sum(v[0] for tit, v in r['hb'].items() if tit not in u)
+            for kk, q in r.get('outros', {}).items():
+                outros[kk] += q
+    return mesa, onde, desc, outros
+
+
+def classe_de(chaves, base, tn):
+    ufs = {k.split('|')[0] for k in chaves}
+    if len(ufs) > 1:
+        return 'UFs diferentes'
+    muns = {tuple(k.split('|')[:2]) for k in chaves}
+    if len(muns) > 1:
+        return 'municipios diferentes, mesma UF'
+    locs = set()
+    for k in chaves:
+        s = base.get(k, {}).get(tn)
+        locs.add((k.split('|')[2], s['loc']) if s else ('?', k))
+    return 'mesmo municipio, locais diferentes' if len(locs) > 1 else 'mesmo local'
+
+
+def dist(a, b):
+    a, b = a.zfill(12), b.zfill(12)
+    return sum(1 for x, y in zip(a, b) if x != y)
+
+
+def vizinha(a, b):
+    """Troca de dois dígitos vizinhos."""
+    a, b = a.zfill(12), b.zfill(12)
+    d = [i for i in range(12) if a[i] != b[i]]
+    return len(d) == 2 and d[1] == d[0] + 1 and a[d[0]] == b[d[1]] and a[d[1]] == b[d[0]]
+
+
+def votos_de(onde, turno, k, cache={}):
+    parte, vo, nv = onde[turno][k]
+    f = parte.replace('.jsonl.gz', '.votos.bin')
+    a = array.array('I')
+    with open(f, 'rb') as g:
+        g.seek(vo * 4)
+        a.fromfile(g, nv)
+    return a
+
+
+def S_par(va, vb, desloc=0):
+    import numpy as np
+    a = np.unique(np.asarray(va, dtype=np.int64))
+    b = np.unique(np.asarray(vb, dtype=np.int64)) + desloc
+    if len(a) < 20 or len(b) < 20:
+        return None
+    d = (b[None, :] - a[:, None]).ravel()
+    d = d[(d >= -900) & (d <= 900)]
+    if len(d) == 0:
+        return 0.0
+    c = np.bincount(d + 900, minlength=1801)
+    return float(c.max()) / min(len(a), len(b))
+
+
+def binom_cauda(x, n, p):
+    """P(X >= x) para Binomial(n, p)."""
+    if x <= 0:
+        return 1.0
+    if p <= 0:
+        return 0.0
+    tot = 0.0
+    for i in range(x, n + 1):
+        tot += math.exp(math.lgamma(n + 1) - math.lgamma(i + 1) - math.lgamma(n - i + 1) + i * math.log(p) + (n - i) * math.log1p(-p))
+    return min(1.0, tot)
+
+
+def censo():
+    import numpy as np
+    sys.path.insert(0, RAIZ + '/scripts')
+    import lib
+    rnd = random.Random(SEMENTE)
+    prontos = pacotes_prontos()
+    cob = {tn: sorted(uf for t, uf in prontos if t == tn) for tn in ('1t', '2t')}
+    A.P('pacotes prontos:', cob)
+    mesa, onde, desc, outros = carrega(prontos)
+    base = lib.carregar(RAIZ + '/dados/secoes2026.json.gz')
+    TN = {'1t': '1', '2t': '2'}
+    R = {'cobertura': cob, 'descritivo_M7': {tn: dict(desc[tn]) for tn in desc}, 'modelos_de_mensagem_nao_previstos': dict(outros)}
+    # secoes da base nas UFs lidas
+    for tn in ('1t', '2t'):
+        nb = sum(1 for k, s in base.items() if k.split('|')[0] in cob[tn] and TN[tn] in s)
+        R['descritivo_M7'][tn]['secoes_na_base_nas_UFs_lidas'] = nb
+        R['descritivo_M7'][tn]['secoes_lidas'] = len(mesa[tn])
+        R['descritivo_M7'][tn]['secoes_lidas_fora_da_base'] = sum(1 for k in mesa[tn] if TN[tn] not in base.get(k, {}))
+    # indice
+    idx = {}
+    for tn in ('1t', '2t'):
+        d = collections.defaultdict(list)
+        for k, u in mesa[tn].items():
+            for tit in u:
+                d[tit].append(k)
+        idx[tn] = d
+    # ---------------- M2
+    M2 = {}
+    rep = {}
+    for tn in ('1t', '2t'):
+        r = {t: ks for t, ks in idx[tn].items() if len(ks) >= 2}
+        rep[tn] = r
+        cl = collections.Counter(); mult = collections.Counter(); sec_env = collections.defaultdict(set)
+        cl_sem_preench = collections.Counter()
+        for tit, ks in r.items():
+            c = classe_de(ks, base, TN[tn])
+            cl[c] += 1
+            mult[min(len(ks), 20)] += 1
+            if len(ks) < 5:
+                cl_sem_preench[c] += 1
+            for k in ks:
+                sec_env[c].add(k)
+        preench = sorted(((len(ks), tit) for tit, ks in r.items() if len(ks) >= 5), reverse=True)
+        entre = set(); entre_sp = set()
+        for tit, ks in r.items():
+            c = classe_de(ks, base, TN[tn])
+            if c in ('UFs diferentes', 'municipios diferentes, mesma UF'):
+                entre.update(ks)
+                if len(ks) < 5:
+                    entre_sp.update(ks)
+        M2[tn] = {'unidades': desc[tn]['unidades'], 'titulos_distintos': len(idx[tn]), 'titulos_repetidos': len(r),
+                  'por_classe': dict(cl), 'por_classe_sem_numeros_de_preenchimento': dict(cl_sem_preench),
+                  'por_numero_de_secoes (20 = 20 ou mais)': {str(k): v for k, v in sorted(mult.items())},
+                  'secoes_envolvidas_por_classe': {c: len(s) for c, s in sec_env.items()},
+                  'secoes_com_repeticao_entre_municipios': len(entre),
+                  'secoes_com_repeticao_entre_municipios_sem_preenchimento': len(entre_sp),
+                  'numeros_de_preenchimento (5 ou mais secoes)': [
+                      {'pseud': pseud(tit), 'secoes': n, 'ufs': len({k.split('|')[0] for k in r[tit]}),
+                       'municipios': len({tuple(k.split('|')[:2]) for k in r[tit]}), 'dv_ok': dv_ok(tit),
+                       'digitos_distintos': len(set(tit)), 'uf_do_numero': tit.zfill(12)[8:10],
+                       'eleitor_da_secao_em': sum(1 for k in r[tit] if mesa[tn][k][tit][1] == 1)} for n, tit in preench[:60]]}
+        M2[tn]['_entre'] = entre; M2[tn]['_entre_sp'] = entre_sp
+    R['M2'] = {tn: {k: v for k, v in M2[tn].items() if not k.startswith('_')} for tn in M2}
+    # ---------------- M1
+    mc = json.load(open(TRAB + '/municipios_citados.json'))
+    casos = [('PA|BRAGANCA', 'PA|RIO MARIA', 2), ('SP|LIMEIRA', 'SP|SAO PAULO', 23), ('BA|PORTO SEGURO', 'BA|CASA NOVA', 22),
+             ('BA|RIBEIRA DO POMBAL', 'RJ|RIO DE JANEIRO', 120)]
+    M1 = []
+    for a, b, citado in casos:
+        for tn in ('1t', '2t'):
+            ua, ub = a.split('|')[0], b.split('|')[0]
+            if ua not in cob[tn] or ub not in cob[tn]:
+                M1.append({'caso': f'{a} x {b}', 'turno': tn, 'estado': 'pacote ainda não lido'})
+                continue
+            pa = f'{ua}|{mc[a]["cd"]}|'; pb = f'{ub}|{mc[b]["cd"]}|'
+            ma = {k: {t: {'t': x[0], 'es': x[1], 'conf': x[2], 'fases': x[3], 'hb': x[4]} for t, x in u.items()} for k, u in mesa[tn].items() if k.startswith(pa)}
+            mb = {k: {t: {'t': x[0], 'es': x[1], 'conf': x[2], 'fases': x[3], 'hb': x[4]} for t, x in u.items()} for k, u in mesa[tn].items() if k.startswith(pb)}
+            ps = pares_entre(ma, mb)
+            for p_ in ps:
+                tit = None
+            if not ps:
+                leitura = 'NÃO ACHADO'
+            elif any(abs(abs(p_['dif_s']) - citado) <= 5 for p_ in ps):
+                leitura = 'CONFIRMADO'
+            else:
+                leitura = 'PARCIAL'
+            M1.append({'caso': f'{a} x {b}', 'turno': tn, 'diferenca_citada_s': citado, 'secoes_a': len(ma), 'secoes_b': len(mb),
+                       'leitura': leitura, 'pares': ps})
+    R['M1'] = M1
+    # ---------------- M3
+    M3 = {}
+    for tn in ('1t', '2t'):
+        obs = []
+        for tit, ks in rep[tn].items():
+            if len(ks) == 2 and classe_de(ks, base, TN[tn]) == 'municipios diferentes, mesma UF':
+                ta = mesa[tn][ks[0]][tit][0]; tb = mesa[tn][ks[1]][tit][0]
+                obs.append((ks[0].split('|')[0], abs(tb - ta)))
+        # regua
+        por_uf = collections.defaultdict(list)
+        for k, u in mesa[tn].items():
+            uf, mun = k.split('|')[:2]
+            for tit, x in u.items():
+                por_uf[uf].append((x[0], mun))
+        p0 = {}
+        faixas = (5, 30, 120, 600)
+        for uf in {o[0] for o in obs}:
+            L = por_uf[uf]
+            cont = collections.Counter(); n = 0
+            alvo = 200000
+            tent = 0
+            while n < alvo and tent < alvo * 20:
+                tent += 1
+                a = L[rnd.randrange(len(L))]; b = L[rnd.randrange(len(L))]
+                if a[1] == b[1]:
+                    continue
+                n += 1
+                d = abs(a[0] - b[0])
+                for f in faixas:
+                    if d <= f:
+                        cont[f] += 1
+            p0[uf] = {f: cont[f] / n for f in faixas} if n else None
+        n = len(obs)
+        res = {'pares_observados (titulo em exatamente 2 secoes, municipios diferentes, mesma UF)': n}
+        if n:
+            for f in faixas:
+                x = sum(1 for o in obs if o[1] <= f)
+                pe = sum(p0[o[0]][f] for o in obs) / n
+                res[f'ate_{f}s'] = {'observado': x, 'parcela_observada': x / n, 'parcela_do_sorteio': pe, 'esperado': pe * n,
+                                    'binomial_P(X>=x)': binom_cauda(x, n, pe)}
+            x30 = res['ate_30s']
+            if x30['parcela_do_sorteio'] > 0 and x30['parcela_observada'] >= 3 * x30['parcela_do_sorteio'] and x30['binomial_P(X>=x)'] < 0.001:
+                res['leitura'] = 'SINAL'
+            elif x30['binomial_P(X>=x)'] >= 0.05:
+                res['leitura'] = 'SEM SINAL'
+            else:
+                res['leitura'] = 'INCONCLUSIVO'
+            ds = sorted(o[1] for o in obs)
+            res['diferencas_observadas_quantis_s'] = {q: ds[min(n - 1, int(q * n))] for q in (0.05, 0.25, 0.5, 0.75, 0.95)}
+            res['menores_diferencas_s'] = ds[:15]
+        M3[tn] = res
+    R['M3'] = M3
+    # ---------------- pares de secoes entre municipios (sem preenchimento) para M4, M5, M9
+    pares = {}
+    for tn in ('1t', '2t'):
+        ps = collections.defaultdict(list)
+        for tit, ks in rep[tn].items():
+            if len(ks) >= 5:
+                continue
+            for i in range(len(ks)):
+                for j in range(i + 1, len(ks)):
+                    a, b = sorted((ks[i], ks[j]))
+                    if a.split('|')[:2] != b.split('|')[:2]:
+                        ps[(a, b)].append(tit)
+        pares[tn] = ps
+    # ---------------- M4
+    M4 = {}
+    preench = {tn: {t for t, ks in rep[tn].items() if len(ks) >= 5} for tn in rep}
+    for tn in ('1t', '2t'):
+        ps = pares[tn]
+        em_comum = collections.Counter()
+        dois_ou_mais = []
+        for (a, b), tits in ps.items():
+            com = set(mesa[tn][a]) & set(mesa[tn][b])
+            sp = com - preench[tn]
+            em_comum[min(len(sp), 5)] += 1
+            if len(sp) >= 2:
+                dois_ou_mais.append({'a': a, 'b': b, 'titulos_em_comum': len(sp), 'mesa_a': len(mesa[tn][a]), 'mesa_b': len(mesa[tn][b]),
+                                     'horas': [[hms(mesa[tn][a][t][0]), hms(mesa[tn][b][t][0])] for t in sorted(sp)]})
+        lista = sorted(ps)
+        sorteou = False
+        if len(lista) > 2000:
+            lista = rnd.sample(lista, 2000); sorteou = True
+        Ss = []
+        for a, b in lista:
+            fa = FUSO.get(a.split('|')[0], 0); fb = FUSO.get(b.split('|')[0], 0)
+            s = S_par(votos_de(onde, tn, a), votos_de(onde, tn, b), desloc=(fa - fb) * 3600)
+            if s is not None:
+                Ss.append((s, a, b))
+        # regua: pares sorteados na mesma UF e turno, na proporcao das UFs dos pares observados
+        ufs_obs = [a.split('|')[0] for a, b in lista]
+        por_uf = collections.defaultdict(list)
+        for k in mesa[tn]:
+            por_uf[k.split('|')[0]].append(k)
+        nulos = []
+        if ufs_obs:
+            while len(nulos) < 5000:
+                uf = ufs_obs[rnd.randrange(len(ufs_obs))]
+                a = por_uf[uf][rnd.randrange(len(por_uf[uf]))]; b = por_uf[uf][rnd.randrange(len(por_uf[uf]))]
+                if a == b:
+                    continue
+                s = S_par(votos_de(onde, tn, a), votos_de(onde, tn, b))
+                if s is not None:
+                    nulos.append(s)
+        res = {'pares_de_secoes_entre_municipios': len(ps), 'sorteou_2000': sorteou,
+               'titulos_em_comum_sem_preenchimento (5 = 5 ou mais)': {str(k): v for k, v in sorted(em_comum.items())},
+               'pares_com_2_ou_mais_titulos_em_comum': dois_ou_mais[:200], 'n_pares_com_2_ou_mais': len(dois_ou_mais)}
+        if Ss and nulos:
+            nulos.sort()
+            p99 = nulos[int(0.99 * len(nulos))]
+            acima = sum(1 for s, a, b in Ss if s > p99)
+            res['S'] = {'pares_medidos': len(Ss), 'maximo_observado': max(Ss)[0], 'mediana_observada': sorted(s for s, a, b in Ss)[len(Ss) // 2],
+                        'regua_mediana': nulos[len(nulos) // 2], 'regua_p99': p99, 'regua_maximo': nulos[-1],
+                        'pares_acima_do_p99_da_regua': acima, 'binomial_P(X>=x) com 1%': binom_cauda(acima, len(Ss), 0.01),
+                        'pares_com_S_0,5_ou_mais': [{'a': a, 'b': b, 'S': s} for s, a, b in sorted(Ss, reverse=True) if s >= 0.5],
+                        'cinco_maiores': [{'a': a, 'b': b, 'S': round(s, 4)} for s, a, b in sorted(Ss, reverse=True)[:5]]}
+            sinal = bool(res['S']['pares_com_S_0,5_ou_mais']) or len(dois_ou_mais) > 0
+            if sinal:
+                res['leitura'] = 'SINAL (examinar os pares listados)'
+            elif res['S']['binomial_P(X>=x) com 1%'] >= 0.05:
+                res['leitura'] = 'SEM SINAL'
+            else:
+                res['leitura'] = 'INCONCLUSIVO'
+        M4[tn] = res
+    R['M4'] = M4
+    # ---------------- M5
+    M5 = {}
+    for tn in ('1t', '2t'):
+        duro = []
+        tab = collections.Counter(); lib_ = collections.Counter()
+        for tit, ks in rep[tn].items():
+            es = [k for k in ks if mesa[tn][k][tit][1] == 1]
+            if len(es) >= 2:
+                duro.append({'pseud': pseud(tit), 'secoes_em_que_e_eleitor': es, 'conferida': [mesa[tn][k][tit][2] for k in es],
+                             'classe': classe_de(ks, base, TN[tn])})
+            if len(ks) == 2 and classe_de(ks, base, TN[tn]) in ('municipios diferentes, mesma UF', 'UFs diferentes'):
+                xa, xb = mesa[tn][ks[0]][tit], mesa[tn][ks[1]][tit]
+                e = sorted([{1: 'eleitor', 0: 'nao eleitor', None: 'sem linha'}[xa[1]], {1: 'eleitor', 0: 'nao eleitor', None: 'sem linha'}[xb[1]]])
+                tab[' + '.join(e)] += 1
+                lib_['pares'] += 1
+                lib_['liberou_nos_dois_lados'] += (1 if xa[4] and xb[4] else 0)
+                lib_['liberou_em_um_lado'] += (1 if bool(xa[4]) != bool(xb[4]) else 0)
+                lib_['liberacoes'] += xa[4] + xb[4]
+                for x in (xa, xb):
+                    if x[1] == 1:
+                        lib_['lado_eleitor_conf_' + {1: 'bateu', 0: 'nao_bateu', None: 'sem_linha'}[x[2]]] += 1
+        M5[tn] = {'mesmo_titulo_eleitor_da_secao_em_2_ou_mais_secoes': duro[:100], 'n_sinal_duro': len(duro),
+                  'pares_entre_municipios_por_condicao': dict(tab), 'liberacoes_nos_pares': dict(lib_),
+                  'leitura': 'SINAL DURO' if duro else 'SEM SINAL'}
+    R['M5'] = M5
+    # ---------------- M8
+    M8 = {}
+    for tn in ('1t', '2t'):
+        def soma(secs):
+            return sum(base.get(k, {}).get(TN[tn], {}).get('comp', 0) for k in secs)
+        lib_rep = 0; lib_rep_sp = 0
+        for tit, ks in rep[tn].items():
+            if classe_de(ks, base, TN[tn]) in ('municipios diferentes, mesma UF', 'UFs diferentes'):
+                h = sum(mesa[tn][k][tit][4] for k in ks)
+                lib_rep += h
+                if len(ks) < 5:
+                    lib_rep_sp += h
+        c1 = soma(M2[tn]['_entre']); c2 = soma(M2[tn]['_entre_sp'])
+        M8[tn] = {'comparecimento_das_secoes_com_repeticao_entre_municipios': c1, 'pct_da_margem': 100 * c1 / MARGEM,
+                  'idem_sem_numeros_de_preenchimento': c2, 'pct_da_margem_sem_preenchimento': 100 * c2 / MARGEM,
+                  'eleitores_liberados_por_titulo_repetido_entre_municipios': lib_rep, 'pct_da_margem_liberados': 100 * lib_rep / MARGEM,
+                  'idem_sem_preenchimento': lib_rep_sp, 'pct_da_margem_liberados_sem_preenchimento': 100 * lib_rep_sp / MARGEM}
+    R['M8'] = M8
+    # ---------------- M6
+    ambos = sorted(set(cob['1t']) & set(cob['2t']))
+    trat = (M2['1t']['_entre'] | M2['2t']['_entre'])
+    trat_sp = (M2['1t']['_entre_sp'] | M2['2t']['_entre_sp'])
+    M6 = {'UFs_com_os_dois_turnos_lidos': ambos}
+    if ambos:
+        linhas = []
+        for k, s in base.items():
+            if k.split('|')[0] not in ambos or '1' not in s or '2' not in s:
+                continue
+            a, b = s['1'], s['2']
+            if a['L'] + a['R'] < 20 or b['L'] + b['R'] < 20 or not a.get('apt') or not b.get('apt'):
+                continue
+            sw = 100 * (b['L'] / (b['L'] + b['R']) - a['L'] / (a['L'] + a['R']))
+            dc = 100 * (b['comp'] / b['apt'] - a['comp'] / a['apt'])
+            linhas.append((lib.chave_local(k, b), k in trat, k in trat_sp, sw, dc))
+        for nome, col in (('todas', 1), ('sem_numeros_de_preenchimento', 2)):
+            locs_t = {l[0] for l in linhas if l[col]}
+            sub = [l for l in linhas if l[0] in locs_t]
+            cnt = collections.Counter(l[0] for l in sub)
+            cnt_t = collections.Counter(l[0] for l in sub if l[col])
+            sub = [l for l in sub if cnt[l[0]] > cnt_t[l[0]]]
+            res = {'secoes_tratadas': sum(1 for l in sub if l[col]), 'secoes_de_controle': sum(1 for l in sub if not l[col]),
+                   'locais': len({l[0] for l in sub})}
+            if res['secoes_tratadas'] >= 5:
+                for nm, ci in (('mudanca_da_fatia_de_Lula_pontos', 3), ('mudanca_do_comparecimento_pontos', 4)):
+                    f = lib.fe_ols([l[ci] for l in sub], [1.0 if l[col] else 0.0 for l in sub], [l[0] for l in sub], nomes=['tratada'])
+                    b_, ep = f['coef']['tratada'], f['ep']['tratada']
+                    res[nm] = {'diferenca': b_, 'ep': ep, 'emd_2,8ep': 2.8 * ep}
+                x = res['mudanca_da_fatia_de_Lula_pontos']
+                if x['diferenca'] >= 1.0 and x['diferenca'] >= 3 * x['ep']:
+                    res['leitura'] = 'SINAL'
+                elif x['emd_2,8ep'] > 1.0:
+                    res['leitura'] = 'SEM PODER'
+                elif abs(x['diferenca']) < 0.5:
+                    res['leitura'] = 'SEM SINAL'
+                else:
+                    res['leitura'] = 'INCONCLUSIVO'
+            M6[nome] = res
+    R['M6'] = M6
+    # ---------------- M9
+    M9 = {'UFs_com_os_dois_turnos_lidos': ambos}
+    if ambos:
+        outro = {'1t': '2t', '2t': '1t'}
+
+        def categoria(tn, k, tit):
+            mo = mesa[outro[tn]].get(k)
+            if mo is None or not mo:
+                return ('sem_mesa_no_outro_turno', None)
+            if tit in mo:
+                return ('da_casa', None)
+            cand = [d for d in mo if d not in mesa[tn][k]]
+            if cand:
+                best = min(cand, key=lambda d: dist(tit, d))
+                dd = dist(tit, best)
+                if dd <= 2:
+                    return ('erro_identificado', 'troca_de_vizinhos' if vizinha(tit, best) else f'distancia_{dd}')
+                if dd == 3:
+                    return ('distancia_3', None)
+            return ('nada', None)
+        # regua: persistencia e taxa de erro identificado em todas as unidades
+        pers = collections.Counter(); tipos = collections.Counter()
+        erros_id = {'1t': [], '2t': []}
+        for tn in ('1t', '2t'):
+            for k, u in mesa[tn].items():
+                if k.split('|')[0] not in ambos or not mesa[outro[tn]].get(k):
+                    continue
+                for tit in u:
+                    c, det = categoria(tn, k, tit)
+                    pers[(tn, c)] += 1
+                    if c == 'erro_identificado':
+                        tipos[det] += 1
+                        erros_id[tn].append((k, tit))
+        M9['regua_todas_as_unidades'] = {tn: {c: v for (t, c), v in pers.items() if t == tn} for tn in ('1t', '2t')}
+        for tn in ('1t', '2t'):
+            tot = sum(M9['regua_todas_as_unidades'][tn].values())
+            M9['regua_todas_as_unidades'][tn]['persistencia'] = M9['regua_todas_as_unidades'][tn].get('da_casa', 0) / tot if tot else None
+            M9['regua_todas_as_unidades'][tn]['taxa_de_erro_identificado'] = M9['regua_todas_as_unidades'][tn].get('erro_identificado', 0) / tot if tot else None
+        M9['tipos_de_erro_identificado'] = dict(tipos)
+        # pares
+        for tn in ('1t', '2t'):
+            tab = collections.Counter(); n_pos = 0; n_exp = 0; exemplos = []
+            n_rep_com_erro = 0
+            for tit, ks in rep[tn].items():
+                if len(ks) != 2:
+                    continue
+                c0 = classe_de(ks, base, TN[tn])
+                if c0 not in ('municipios diferentes, mesma UF', 'UFs diferentes'):
+                    continue
+                if any(k.split('|')[0] not in ambos for k in ks):
+                    tab['fora das UFs com dois turnos'] += 1
+                    continue
+                ca = categoria(tn, ks[0], tit); cb = categoria(tn, ks[1], tit)
+                ea = mesa[tn][ks[0]][tit][1] == 1; eb = mesa[tn][ks[1]][tit][1] == 1
+                la = 'dono' if (ca[0] == 'da_casa' or ea) else ca[0]
+                lb = 'dono' if (cb[0] == 'da_casa' or eb) else cb[0]
+                tab[' + '.join(sorted([la, lb]))] += 1
+                if 'sem_mesa_no_outro_turno' in (ca[0], cb[0]) and 'dono' not in (la, lb):
+                    continue
+                n_pos += 1
+                expl = (la == 'dono' and lb == 'erro_identificado') or (lb == 'dono' and la == 'erro_identificado')
+                n_exp += 1 if expl else 0
+                if 'erro_identificado' in (la, lb):
+                    n_rep_com_erro += 1
+                if len(exemplos) < 40:
+                    exemplos.append({'pseud': pseud(tit), 'a': ks[0], 'b': ks[1], 'lado_a': la, 'lado_b': lb, 'detalhe_a': ca[1], 'detalhe_b': cb[1],
+                                     'dif_s': abs(mesa[tn][ks[0]][tit][0] - mesa[tn][ks[1]][tit][0])})
+            pe = M9['regua_todas_as_unidades'][tn]['persistencia']
+            res = {'pares_por_condicao': dict(tab), 'pares_em_que_a_conta_e_possivel': n_pos, 'pares_explicados (dono + erro identificado)': n_exp,
+                   'parcela_explicada': n_exp / n_pos if n_pos else None, 'persistencia_das_mesas': pe, 'limiar_metade_da_persistencia': pe / 2 if pe else None,
+                   'titulos_repetidos_com_um_lado_erro_identificado': n_rep_com_erro, 'exemplos': exemplos}
+            if n_pos and pe:
+                f = n_exp / n_pos
+                res['leitura'] = 'SE SUSTENTA' if f >= pe / 2 else ('NÃO SE SUSTENTA' if (f < 0.10 and n_pos >= 20) else 'PARCIAL')
+            M9[tn] = res
+        # M9b (E8)
+        for tn in ('1t', '2t'):
+            reg_set = set(idx[tn])
+            tits = [t for t in idx[tn] if len(idx[tn][t]) == 1]
+            am = rnd.sample(tits, min(5000, len(tits)))
+            hits = 0; validos = 0
+            for n_, tit in enumerate(am):
+                tt = tit.zfill(12)
+                for i in range(12):
+                    for j in range(i + 1, 12):
+                        for x in '0123456789':
+                            if x == tt[i]:
+                                continue
+                            pre = tt[:i] + x + tt[i + 1:j]
+                            for y in '0123456789':
+                                if y == tt[j]:
+                                    continue
+                                c = pre + y + tt[j + 1:]
+                                if c in reg_set:
+                                    hits += 1
+                                if n_ < 300 and dv_ok(c):
+                                    validos += 1
+            viz_validos = validos / min(300, len(am)) if am else 0
+            q = hits / (len(am) * viz_validos) if am and viz_validos else None
+            T = M9['regua_todas_as_unidades'][tn].get('erro_identificado', 0)
+            M9[tn]['M9b_exploratorio'] = {'titulos_sorteados': len(am), 'vizinhos_validos_por_titulo': viz_validos, 'vizinhos_registrados_achados': hits,
+                                          'q': q, 'T_erros_identificados': T, 'esperado_pelo_acaso': T * q if q is not None else None,
+                                          'observado_titulos_repetidos_com_erro_identificado': M9[tn]['titulos_repetidos_com_um_lado_erro_identificado']}
+    R['M9'] = M9
+    os.makedirs(TRAB + '/saida', exist_ok=True)
+    with open(TRAB + '/saida/censo.json', 'w') as f:
+        json.dump(R, f, ensure_ascii=False, indent=1)
+    A.P('gravado', TRAB + '/saida/censo.json')
+    return R
+
+
+def mostra(R=None):
+    R = R or json.load(open(TRAB + '/saida/censo.json'))
+    def corta(o, n=1800):
+        s = json.dumps(o, ensure_ascii=False)
+        return s[:n] + (' ...' if len(s) > n else '')
+    for k in ('cobertura', 'descritivo_M7', 'modelos_de_mensagem_nao_previstos', 'M2', 'M1', 'M3', 'M4', 'M5', 'M8', 'M6', 'M9'):
+        print('=====', k)
+        v = R.get(k)
+        if isinstance(v, dict):
+            for kk, vv in v.items():
+                print(' --', kk, corta(vv))
+        else:
+            for x in v:
+                print(' --', corta(x))
+
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     if cmd == 'm1site':
         m1site()
+    elif cmd == 'censo':
+        mostra(censo())
+    elif cmd == 'mostra':
+        mostra()
     else:
-        raise SystemExit('comando ainda não escrito: ' + cmd)
+        raise SystemExit('comando desconhecido: ' + cmd)

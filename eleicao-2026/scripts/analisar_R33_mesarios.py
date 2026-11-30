@@ -38,8 +38,9 @@ D3. Título repetido = o mesmo N registrado em duas ou mais seções (chave UF|m
 D4. Fuso para comparar horas entre UFs: AC -2; AM, RR, RO, MT e MS -1; demais 0 (horas de Brasília). O oeste do AM
     usa a hora do AC; pares que cruzem esse limite ficam marcados. Dentro da mesma UF não há correção.
 D5. Fluxos: o registro diz "um por vez". A velocidade medida no cdn em 30/11 foi de 1,8 MB/s; um fluxo só levaria
-    mais de 30 horas para os 56 pacotes. Uso 3 fluxos ao mesmo tempo, em pacotes diferentes. É DESVIO do registro e
-    sai como tal no resultado. Ordem: primeiro os pacotes dos casos citados (PA, SP, BA e RJ no 1º turno; BA no 2º).
+    mais de 30 horas para os 56 pacotes. Uso 3 fluxos ao mesmo tempo, em pacotes diferentes (até 12: a velocidade medida foi de
+    0,9 MB/s por fluxo, sem cair com mais fluxos; os pacotes de SP e MG são lidos em fatias). É DESVIO do registro e sai como tal no resultado. Ordem: primeiro os
+    pacotes dos casos citados (PA, SP, BA e RJ no 1º turno; BA no 2º).
 D6. Dígito verificador do título (para M7): os 8 primeiros dígitos com pesos 2 a 9, módulo 11; o segundo com os dois
     dígitos da UF e o primeiro verificador, pesos 7, 8 e 9. Resto 10 vira 0; nas UFs 01 (SP) e 02 (MG), resto 0 vira 1.
 D7. Pseudônimo de título nos arquivos do repositório: os 10 primeiros caracteres hexadecimais de SHA-256 de um sal
@@ -244,16 +245,61 @@ def _estado_pacote(turno, uf):
     return {'feitos': 0, 'partes': 0, 'fim': False}
 
 
-def ler(turno, uf):
+def pacote_pronto(turno, uf):
+    """Pronto = lido inteiro, de uma vez ou em fatias (todas as fatias de um mesmo n terminadas)."""
+    if _estado_pacote(turno, uf).get('fim'):
+        return True
+    import glob
+    por_n = collections.defaultdict(set)
+    for f in glob.glob(f'{EXT}/{turno}_{uf}.s*of*.estado.json'):
+        r = f.split('/')[-1].split('.')[1]
+        i, n = r[1:].split('of')
+        if json.load(open(f)).get('fim'):
+            por_n[int(n)].add(int(i))
+    return any(len(s) == n for n, s in por_n.items())
+
+
+def _item_pronto(x):
+    p = x.split(':')
+    if len(p) == 3:
+        return _estado_pacote(p[0], f'{p[1]}.s{p[2].replace("/", "of")}').get('fim')
+    return pacote_pronto(p[0], p[1])
+
+
+def ler(turno, uf, seg=None):
+    """seg = (i, n): só a i-ésima de n fatias iguais dos logs do pacote (para pacotes grandes, em fluxos paralelos)."""
     os.makedirs(EXT, exist_ok=True)
+    import fcntl
+    rot = uf if seg is None else f'{uf}.s{seg[0]}of{seg[1]}'
+    if seg is None and os.path.exists(f'{EXT}/{turno}_{uf}.SEGMENTADO'):
+        P(f'{turno} {uf}: pacote lido em fatias por outra fila; saio')
+        sys.exit(4)
+    uf_pacote = uf
+    uf = rot  # daqui em diante "uf" é o rótulo dos arquivos de estado e das partes
+    tranca = open(f'{EXT}/{turno}_{uf}.tranca', 'w')
+    try:
+        fcntl.flock(tranca, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        P(f'{turno} {uf}: outro processo está lendo este pacote; saio')
+        sys.exit(3)
     est = _estado_pacote(turno, uf)
     if est.get('fim'):
         P(f'{turno} {uf}: já lido ({est["feitos"]} logs)')
         return
-    url = F.URL.format(ano=2026, turno=turno, uf=uf)
+    url = F.URL.format(ano=2026, turno=turno, uf=uf_pacote)
     dia = DIA[turno]
     rx = _rx(dia)
     t0 = time.time()
+    ini_seg, fim_seg = 0, None
+    if seg is not None:
+        n_logs = est.get('n_logs_pacote')
+        if n_logs is None:
+            _, _, ents = F.indice(url)
+            n_logs = sum(1 for e in ents if e['nome'].endswith('-log.jez'))
+            est['n_logs_pacote'] = n_logs
+            time.sleep(1)
+        ini_seg = n_logs * seg[0] // seg[1]
+        fim_seg = n_logs * (seg[0] + 1) // seg[1]
     feitos = est['feitos']
     parte = est['partes']
     linhas, votos_parte, off = [], array.array('I'), 0
@@ -281,11 +327,16 @@ def ler(turno, uf):
 
     t_parte = [time.time()]
     fl = None
-    for it in F.membros(url, lambda nm: nm.endswith('-log.jez'), a_partir=feitos):
+    for it in F.membros(url, lambda nm: nm.endswith('-log.jez'), a_partir=ini_seg + feitos):
         if it[0] == 'INDICE':
             info = it[1]
+            if fim_seg is not None:
+                info['fatia'] = [ini_seg, fim_seg]
+                info['n_alvo'] = fim_seg - ini_seg
             P(f'{turno} {uf}: {info["tam"] / 1e6:.0f} MB, {info["n_alvo"]} logs; retomo em {feitos}')
             continue
+        if fim_seg is not None and ini_seg + feitos >= fim_seg:
+            break
         e, dado, fl = it
         ufn, mun, zona, sec = chave_do_nome(e['nome'])
         chave = f'{ufn}|{mun}|{zona}|{sec}'
@@ -316,22 +367,32 @@ def ler(turno, uf):
 
 def fila(n, itens):
     """Roda os pacotes da lista com n processos ao mesmo tempo (cada um um fluxo). Retoma o que estiver pela metade."""
-    pend = [x for x in itens if not _estado_pacote(*x.split(':')).get('fim')]
+    pend = [x for x in itens if not _item_pronto(x)]
     P(f'fila: {len(pend)} pacotes pendentes de {len(itens)}, {n} fluxos')
     vivos = {}
     tent = collections.Counter()
+    ocup = collections.Counter()
     while pend or vivos:
         while pend and len(vivos) < n:
             x = pend.pop(0)
-            turno, uf = x.split(':')
-            log = open(f'{TRAB}/log_{turno}_{uf}.txt', 'a')
-            vivos[x] = subprocess.Popen([sys.executable, '-I', os.path.abspath(__file__), 'ler', turno, uf], stdout=log, stderr=log)
+            if _item_pronto(x):
+                continue
+            px = x.split(':')
+            log = open(f'{TRAB}/log_{"_".join(px).replace("/", "of")}.txt', 'a')
+            vivos[x] = subprocess.Popen([sys.executable, '-I', os.path.abspath(__file__), 'ler'] + px, stdout=log, stderr=log)
             time.sleep(3)
         time.sleep(20)
         for x, p in list(vivos.items()):
             if p.poll() is not None:
                 del vivos[x]
-                if not _estado_pacote(*x.split(':')).get('fim'):
+                if p.returncode == 4:  # pacote entregue a uma fila de fatias: não é mais desta fila
+                    P(f'fila: {x} fica com a fila de fatias')
+                elif p.returncode == 3:  # outro processo está neste pacote: volta para o fim da fila, sem contar tentativa
+                    ocup[x] += 1
+                    if ocup[x] < 2000:
+                        time.sleep(10)
+                        pend.append(x)
+                elif not _item_pronto(x):
                     tent[x] += 1
                     if tent[x] < 8:
                         P(f'fila: {x} saiu sem terminar (código {p.returncode}); recoloco (tentativa {tent[x]})')
@@ -349,18 +410,21 @@ def estado():
     tot = 0
     for turno in ('1t', '2t'):
         for uf in UFS:
-            e = _estado_pacote(turno, uf)
-            if e['feitos']:
-                n = (e.get('info') or {}).get('n_alvo')
-                print(turno, uf, e['feitos'], 'de', n, 'FIM' if e.get('fim') else '', 'erros', e.get('erros', 0))
-                tot += e['feitos']
+            import glob
+            rots = [uf] + sorted('.'.join(f.split('/')[-1].split('.')[:2])[len(turno) + 1:] for f in glob.glob(f'{EXT}/{turno}_{uf}.s*of*.estado.json'))
+            for rot in rots:
+                e = _estado_pacote(turno, rot)
+                if e['feitos']:
+                    n = (e.get('info') or {}).get('n_alvo')
+                    print(turno, rot, e['feitos'], 'de', n, 'FIM' if e.get('fim') else '', 'erros', e.get('erros', 0))
+                    tot += e['feitos']
     print('logs lidos:', tot)
 
 
 if __name__ == '__main__':
     cmd = sys.argv[1]
     if cmd == 'ler':
-        ler(sys.argv[2], sys.argv[3])
+        ler(sys.argv[2], sys.argv[3], tuple(int(v) for v in sys.argv[4].split('/')) if len(sys.argv) > 4 else None)
     elif cmd == 'fila':
         fila(int(sys.argv[2]), sys.argv[3:])
     elif cmd == 'estado':
