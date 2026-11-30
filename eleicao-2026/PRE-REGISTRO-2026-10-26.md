@@ -907,3 +907,29 @@ S9. Falhas inferidas pelo mesmo desenho (a urna, sem rede, confere a forma do da
 
 Conferência: um agente só. As contagens da amostra por canal são comparadas com as do Adendo 24, que teve conferente
 com código próprio; diferença relativa acima de 20% numa classe é relatada como divergência.
+
+## Adendo 35 (30/11/2026, antes de rodar): mapa dos controles da urna pelos logs, o que barra e o que só registra
+
+Origem: pergunta do Léo depois do Adendo 34 ("se existe essa falha, quais mais podem haver?"). É levantamento
+descritivo, não teste de fraude. Não descrevo modo de explorar nada. Já vi, antes de escrever, listas filtradas de
+mensagens da amostra (Adendo 34); por isso tudo aqui vale como descritivo e exploratório.
+
+Dados: os logs inteiros das 400 seções da amostra aleatória do Adendo 34 (todos os dias gravados no arquivo, não só o
+da eleição) e os instantes de voto do extrato nacional do Adendo 33.
+
+V1. O que a urna recusa. Todo modelo de mensagem do dia 25/10 que contenha "só pode", "não pode", "inválid",
+    "impedid", "não confere", "diferente do cadastro", "já votou", "incompleto", "não permit", "recus", "bloque",
+    "excedid", "não autoriz" ou "negad", com número de ocorrências e de seções.
+V2. O que a urna confere em si mesma. Modelos com "assinatura", "hash", "resumo", "integridade", "lacre",
+    "certificad" ou "verifica" em qualquer dia, com o resultado escrito na mensagem (sucesso ou outro).
+V3. O que o operador pode fazer. Todo modelo que comece por "Operador " ou contenha "selecionou", em qualquer dia.
+V4. Relógio. Modelos com "data e hora", "data/hora", "relógio", "ajust" ou "horário" em qualquer dia; em quantas
+    seções a data ou a hora foi alterada e em que dia.
+V5. Encerramento. Por seção, em 25/10: votos computados depois de "Procedimento de encerramento confirmado";
+    encerramentos cancelados e votos depois deles. No país (extrato): votos com hora da urna de 17:00 em diante, de
+    17:30 em diante e de 18:00 em diante, e seções com 20 votos ou mais depois das 17:30.
+V6. Outros dias. Votos computados por data nos logs da amostra (datas fora de 04/10 e 25/10 indicam uso da urna em
+    outro modo antes da eleição) e os modelos de "Modo de carga".
+
+Leitura: para cada item digo se o log mostra um controle que BARRA, um que só REGISTRA, ou se o log não permite
+saber. Nada aqui recebe rótulo de sinal ou sem sinal.
