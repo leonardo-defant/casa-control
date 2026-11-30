@@ -280,6 +280,7 @@ Aprovado pelo Léo: texto como está, dois Reels (9:16), "um procurador de Mato 
 - Parte 1: 3 min 38 s. Parte 2: 2 min 16 s. Sem trilha (o arquivo de música do vídeo 1 não está no repositório).
 - Os testes da cena 8 foram refeitos por um terceiro conferente, sem divergência (`resultados/conferencia_R33_R35/CONFERENCIA.txt`).
 - Os MP4 não ficam no repositório.
+- Versão acelerada a 1,5×, pedida pelo Léo depois de ver a primeira: parte 1 com 2 min 25 s, parte 2 com 1 min 31 s. Feita com `--velocidade 1.5` no `render.js` e no `montar_video.py` (cada quadro é redesenhado no tempo novo, sem pular quadros; a voz acelera sem mudar o tom). Volume final -16,4 e -16,5 LUFS.
 
 Como refazer: `python3 -I motor/narracao_seguranca.py`; gerar as falas; `montar_plano.py <narracao> <audios> <saida> --eq motor/eq_voz_estudio.txt`; `alinhar_legendas.py`; `node motor/render.js <plano> dados/seguranca.json <cenas> --telas telas_seguranca.html`; `montar_video.py`.
 
