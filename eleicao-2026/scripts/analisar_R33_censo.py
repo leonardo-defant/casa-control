@@ -112,6 +112,25 @@ E17. Escrita antes de rodar. Pergunta do vídeo: "o que mais o sistema aceita se
     o comparecimento for 1,0 ponto ou mais maior nas tratadas, com 3 erros-padrão; SEM SINAL se a diferença for
     menor que 0,5 em módulo com efeito mínimo detectável até 1,0. Relato também as liberações por mesário por 100
     votos nos dois grupos. Exploratório.
+E18. ESCRITA DEPOIS DA OBSERVAÇÃO DO LÉO (30/11, 05:35 UTC) E ANTES DE ABRIR AS COORDENADAS. A tese do vídeo é
+    também de segurança: mesma hora e centenas de km provam que pelo menos um dos dois registros não é do dono do
+    número, logo a urna aceita como mesário quem digita um número que não é seu. M3 (os segundos são anormais?)
+    responde a outra pergunta; fica como rodou, com essa ressalva. Medida nova, para cada título registrado em
+    seções de LOCAIS diferentes no mesmo turno (mesmo município em locais diferentes, entre municípios e entre UFs;
+    números de preenchimento à parte):
+    - distância em linha reta entre os dois locais, pelas coordenadas do arquivo de locais de votação do TSE
+      (eleitorado_local_votacao_2026). Local sem coordenada: uso a mediana das coordenadas dos locais do município
+      e marco o par como aproximado;
+    - presença do título numa seção = cada linha de pedido de leitura e a primeira e a última liberação de eleitor
+      atribuída ao título, em hora de Brasília (D4);
+    - velocidade necessária = distância / menor diferença entre presenças nas duas seções.
+    Classes: IMPOSSÍVEL PARA UMA PESSOA se a distância é de 2 km ou mais e a velocidade passa de 150 km/h (ou a
+    diferença é zero); dentro dela, IMPOSSÍVEL ATÉ DE AVIÃO acima de 900 km/h; POSSÍVEL até 60 km/h ou distância
+    menor que 2 km; DUVIDOSO entre 60 e 150. Relógio de urna pode estar errado: refaço somando 10 minutos à menor
+    diferença e relato as duas contas. Leitura: cada caso impossível é um registro em que a urna aceitou, com
+    certeza, um número que não é de quem digitou, de pelo menos um dos dois lados. É a contagem dura da tese de
+    segurança e não é teste de fraude. Relato junto o piso de números aceitos sem ser do dono: casos impossíveis,
+    erros de tecla identificados (E14) e números com a sequência em zeros (E15).
 """
 import array, collections, glob, gzip, hashlib, io, json, math, os, random, sys, zipfile
 
