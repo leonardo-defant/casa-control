@@ -1555,6 +1555,22 @@ def relatorio():
     with open(dest, 'w') as f:
         f.write(txt)
     A.P('gravado', dest, len(txt) // 1024, 'kB;', len(tits), 'títulos conferidos, nenhum no arquivo')
+    # o mesmo para o json do Adendo 34 (os títulos dos logs da amostra entram na conferência)
+    if os.path.exists(TRAB + '/saida/r34.json'):
+        for f in glob.glob(TRAB + '/amostra34/*/*/*/*/*-log.jez'):
+            for bloco_ in textos_do_log(open(f, 'rb').read()):
+                for mm in re.finditer(r'[Mm]esário (\d{6,})|encerramento: (\d{6,})', bloco_):
+                    tits.add((mm.group(1) or mm.group(2)).zfill(12))
+        R34 = {'registro': 'Adendo 34, commit 0b861db (30/11/2026 05:45:35 UTC)',
+               'nota': 'Nenhum número de título neste arquivo.', **json.load(open(TRAB + '/saida/r34.json'))}
+        txt = json.dumps(R34, ensure_ascii=False, indent=1)
+        achou = [s for s in set(re.findall(r'(?<!\d)\d{8,13}(?!\d)', txt)) if s.zfill(12) in tits]
+        if achou:
+            raise SystemExit(f'ERRO: {len(achou)} sequências do relatório R34 coincidem com títulos lidos; nada gravado')
+        dest = RAIZ + '/resultados/R34_seguranca.json'
+        with open(dest, 'w') as f:
+            f.write(txt)
+        A.P('gravado', dest, len(txt) // 1024, 'kB')
 
 
 def coordenadas():
