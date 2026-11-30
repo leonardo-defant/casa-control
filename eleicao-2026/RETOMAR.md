@@ -149,8 +149,8 @@ Leitura de todos os logs de urna dos dois turnos (1.004.354) e de uma amostra al
 - **Tamanho da porta:** 12,8% dos votos do 2º turno (16,4 milhões) entram sem a biometria do eleitor; só 1,55 ponto foi autorizado por mesário que a urna conferiu.
 - **Marca de abuso:** nenhuma. Liberação por mesário não conferido não traz mais voto nem mais comparecimento que a conferida (S8); seções com mesa sem nenhum conferido não têm mais comparecimento nem mais Lula (E17).
 - **O que decide e não é público:** lista de convocados, cadernos de votação, atas e os arquivos de digitais gravados pelas urnas.
-- **Conferência:** os adendos 33 a 35 foram rodados por um agente só; dois conferentes refizeram depois os números principais, sem divergência (`resultados/conferencia_R33_R35/CONFERENCIA.txt`). Os testes de efeito no voto não foram refeitos.
-- **Vídeo 2:** roteiro em `video/roteiro_seguranca_v1.md`, aguardando validação do Léo.
+- **Conferência:** os adendos 33 a 35 foram rodados por um agente só; dois conferentes refizeram depois os números principais, sem divergência (`resultados/conferencia_R33_R35/CONFERENCIA.txt`). Os testes de efeito no voto (E17, V7 e S8) foram refeitos por um terceiro conferente, também sem divergência.
+- **Vídeo 2 ("A urna não sabe quem está na mesa"):** produzido em 30/11 em duas partes (3 min 38 s e 2 min 16 s), roteiro `video/roteiro_seguranca_v4.md`, telas `video/motor/telas_seguranca.html`. Os testes de efeito no voto citados nele foram refeitos por um terceiro conferente.
 - **Como refazer:** `scripts/analisar_R33_mesarios.py` (leitura dos 56 pacotes em fluxo, umas 7 horas com 12 conexões), `analisar_R33_censo.py`, `analisar_R34_seguranca.py` e `escrever_R33_R34.py`. Os números de título ficam só no disco de trabalho; o repositório leva pseudônimos.
 
 ## 5. Como rodar de novo com um modelo novo

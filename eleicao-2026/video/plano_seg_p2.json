@@ -1,0 +1,355 @@
+{
+ "fps": 30,
+ "cenas": [
+  {
+   "tipo": "s8a_abertura",
+   "duracao": 12.033333333333333,
+   "audio": "/home/user/trabalho-eleicao/video2/p2/plano_tmp/cena00.wav",
+   "velocidade": 1.0,
+   "legenda": [
+    [
+     0.0,
+     1.68,
+     "Na parte 1 eu mostrei"
+    ],
+    [
+     1.68,
+     4.25,
+     "que a urna não confere quem a opera,"
+    ],
+    [
+     4.25,
+     7.12,
+     "e que cerca de 14 milhões de votos"
+    ],
+    [
+     7.12,
+     9.47,
+     "entraram pela palavra da mesa."
+    ],
+    [
+     9.47,
+     12.033,
+     "Agora, a pergunta que importa."
+    ]
+   ]
+  },
+  {
+   "tipo": "s8_prova",
+   "duracao": 31.066666666666666,
+   "audio": "/home/user/trabalho-eleicao/video2/p2/plano_tmp/cena01.wav",
+   "velocidade": 1.032,
+   "legenda": [
+    [
+     0.0,
+     1.94,
+     "Isso prova que houve fraude?"
+    ],
+    [
+     1.94,
+     2.56,
+     "Não."
+    ],
+    [
+     2.56,
+     4.45,
+     "E eu preciso ser honesto."
+    ],
+    [
+     4.45,
+     6.39,
+     "Se alguém tivesse usado essa porta"
+    ],
+    [
+     6.39,
+     8.72,
+     "para votar no lugar de quem faltou,"
+    ],
+    [
+     8.72,
+     12.44,
+     "as seções mais expostas teriam mais gente votando"
+    ],
+    [
+     12.44,
+     14.63,
+     "e mais voto para um lado."
+    ],
+    [
+     14.63,
+     15.81,
+     "Eu medi."
+    ],
+    [
+     15.81,
+     18.52,
+     "Elas não tiveram mais comparecimento"
+    ],
+    [
+     18.52,
+     20.51,
+     "nem mais voto para um lado"
+    ],
+    [
+     20.51,
+     22.68,
+     "que as vizinhas do mesmo prédio."
+    ],
+    [
+     22.68,
+     24.41,
+     "E da urna para fora,"
+    ],
+    [
+     24.41,
+     27.78,
+     "o boletim impresso e a soma oficial batem."
+    ],
+    [
+     27.78,
+     29.0,
+     "Eu não achei sinal"
+    ],
+    [
+     29.0,
+     31.067,
+     "de que essa porta foi usada."
+    ]
+   ]
+  },
+  {
+   "tipo": "s9_gravidade",
+   "duracao": 27.633333333333333,
+   "audio": "/home/user/trabalho-eleicao/video2/p2/plano_tmp/cena02.wav",
+   "velocidade": 1.14,
+   "legenda": [
+    [
+     0.0,
+     1.54,
+     "Então qual é a gravidade?"
+    ],
+    [
+     1.54,
+     4.76,
+     "É que ninguém de fora consegue provar"
+    ],
+    [
+     4.76,
+     6.65,
+     "que ela não foi usada."
+    ],
+    [
+     6.65,
+     9.09,
+     "A urna não sabe quem a operou."
+    ],
+    [
+     9.09,
+     11.62,
+     "O que garante esses 14 milhões de votos"
+    ],
+    [
+     11.62,
+     12.99,
+     "está fora dela:"
+    ],
+    [
+     12.99,
+     15.08,
+     "o caderno que o eleitor assina,"
+    ],
+    [
+     15.08,
+     17.24,
+     "a lista dos mesários convocados"
+    ],
+    [
+     17.24,
+     19.96,
+     "e as digitais que a urna guardou."
+    ],
+    [
+     19.96,
+     21.96,
+     "Nada disso é público."
+    ],
+    [
+     21.96,
+     25.18,
+     "A urna foi feita para desconfiar do eleitor"
+    ],
+    [
+     25.18,
+     27.633,
+     "e confiar em quem a opera."
+    ]
+   ]
+  },
+  {
+   "tipo": "s10_possib",
+   "duracao": 46.833333333333336,
+   "audio": "/home/user/trabalho-eleicao/video2/p2/plano_tmp/cena03.wav",
+   "velocidade": 1.11,
+   "legenda": [
+    [
+     0.0,
+     1.41,
+     "E fica uma pergunta."
+    ],
+    [
+     1.41,
+     4.25,
+     "Se a urna confia assim em quem a opera,"
+    ],
+    [
+     4.25,
+     6.42,
+     "onde mais ela confia?"
+    ],
+    [
+     6.42,
+     8.0,
+     "Uma coisa eu já achei:"
+    ],
+    [
+     8.0,
+     10.54,
+     "o relógio da urna é digitado à mão"
+    ],
+    [
+     10.54,
+     11.91,
+     "por quem a prepara,"
+    ],
+    [
+     11.91,
+     14.85,
+     "em todas as 400 que eu sorteei."
+    ],
+    [
+     14.85,
+     17.17,
+     "O resto eu digo como possibilidade,"
+    ],
+    [
+     17.17,
+     18.8,
+     "não como afirmação."
+    ],
+    [
+     18.8,
+     20.74,
+     "Pode ser que ninguém confira depois"
+    ],
+    [
+     20.74,
+     23.24,
+     "as digitais que a urna guarda."
+    ],
+    [
+     23.24,
+     24.27,
+     "Se conferisse,"
+    ],
+    [
+     24.27,
+     26.44,
+     "esses milhares de números errados"
+    ],
+    [
+     26.44,
+     27.76,
+     "já seriam conhecidos."
+    ],
+    [
+     27.76,
+     30.81,
+     "Pode ser que o cadastro tenha falhas,"
+    ],
+    [
+     30.81,
+     33.19,
+     "e a urna obedece ao cadastro."
+    ],
+    [
+     33.19,
+     35.73,
+     "E pode haver erro no próprio programa:"
+    ],
+    [
+     35.73,
+     37.62,
+     "a urna confere que o programa"
+    ],
+    [
+     37.62,
+     39.46,
+     "é o que o TSE assinou,"
+    ],
+    [
+     39.46,
+     41.46,
+     "não que ele conta certo."
+    ],
+    [
+     41.46,
+     43.54,
+     "Eu não tenho nenhum indício disso."
+    ],
+    [
+     43.54,
+     46.833,
+     "Mas nenhum dado público permite descartar."
+    ]
+   ]
+  },
+  {
+   "tipo": "s11_pedido",
+   "duracao": 18.666666666666668,
+   "audio": "/home/user/trabalho-eleicao/video2/p2/plano_tmp/cena04.wav",
+   "velocidade": 1.2,
+   "legenda": [
+    [
+     0.0,
+     1.93,
+     "O TSE tem tudo isso."
+    ],
+    [
+     1.93,
+     4.11,
+     "Pode mostrar, seção por seção,"
+    ],
+    [
+     4.11,
+     5.66,
+     "quem estava em cada mesa"
+    ],
+    [
+     5.66,
+     8.26,
+     "e quem autorizou cada liberação."
+    ],
+    [
+     8.26,
+     10.28,
+     "Em vez de chamar a pergunta de boato,"
+    ],
+    [
+     10.28,
+     11.67,
+     "é só publicar."
+    ],
+    [
+     11.67,
+     14.53,
+     "Eleição não se garante pedindo confiança."
+    ],
+    [
+     14.53,
+     18.667,
+     "Se garante deixando conferir."
+    ]
+   ]
+  }
+ ]
+}

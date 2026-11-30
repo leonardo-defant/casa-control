@@ -1,0 +1,564 @@
+{
+ "fps": 30,
+ "cenas": [
+  {
+   "tipo": "s1_fato",
+   "duracao": 19.933333333333334,
+   "audio": "/home/user/trabalho-eleicao/video2/p1/plano/cena00.wav",
+   "velocidade": 1.048,
+   "legenda": [
+    [
+     0.0,
+     1.08,
+     "Dia da eleição,"
+    ],
+    [
+     1.08,
+     3.06,
+     "17h07."
+    ],
+    [
+     3.06,
+     4.52,
+     "Em Bragança, no Pará,"
+    ],
+    [
+     4.52,
+     7.92,
+     "um mesário digita o número do título dele na urna."
+    ],
+    [
+     7.92,
+     9.62,
+     "2 segundos depois,"
+    ],
+    [
+     9.62,
+     12.08,
+     "o mesmo número é digitado em outra urna,"
+    ],
+    [
+     12.08,
+     13.77,
+     "em Rio Maria."
+    ],
+    [
+     13.77,
+     16.66,
+     "786 quilômetros dali."
+    ],
+    [
+     16.66,
+     18.32,
+     "Ninguém está em dois lugares"
+    ],
+    [
+     18.32,
+     19.933,
+     "em 2 segundos."
+    ]
+   ]
+  },
+  {
+   "tipo": "s2_origem",
+   "duracao": 22.133333333333333,
+   "audio": "/home/user/trabalho-eleicao/video2/p1/plano/cena01.wav",
+   "velocidade": 1.0,
+   "legenda": [
+    [
+     0.0,
+     1.21,
+     "Quem viu isso primeiro"
+    ],
+    [
+     1.21,
+     3.42,
+     "foi um procurador de Mato Grosso do Sul."
+    ],
+    [
+     3.42,
+     5.96,
+     "Ele achou no diário que cada urna grava"
+    ],
+    [
+     5.96,
+     7.52,
+     "de tudo o que acontece nela,"
+    ],
+    [
+     7.52,
+     9.69,
+     "e que o TSE publica."
+    ],
+    [
+     9.69,
+     12.32,
+     "O TSE respondeu que era erro de digitação"
+    ],
+    [
+     12.32,
+     14.17,
+     "e chamou de boato."
+    ],
+    [
+     14.17,
+     15.61,
+     "Eu fui conferir."
+    ],
+    [
+     15.61,
+     18.26,
+     "Li o diário de todas as urnas do país,"
+    ],
+    [
+     18.26,
+     19.77,
+     "dos 2 turnos."
+    ],
+    [
+     19.77,
+     22.133,
+     "Mais de 1 milhão de arquivos."
+    ]
+   ]
+  },
+  {
+   "tipo": "s3_erro",
+   "duracao": 32.63333333333333,
+   "audio": "/home/user/trabalho-eleicao/video2/p1/plano/cena02.wav",
+   "velocidade": 1.04,
+   "legenda": [
+    [
+     0.0,
+     2.28,
+     "E o TSE tem razão numa coisa:"
+    ],
+    [
+     2.28,
+     4.42,
+     "é erro de digitação."
+    ],
+    [
+     4.42,
+     6.86,
+     "Não é uma pessoa em dois lugares."
+    ],
+    [
+     6.86,
+     9.02,
+     "É alguém, na segunda urna,"
+    ],
+    [
+     9.02,
+     11.43,
+     "que digitou o próprio número errado,"
+    ],
+    [
+     11.43,
+     14.83,
+     "e o erro caiu no número de outro mesário."
+    ],
+    [
+     14.83,
+     17.14,
+     "Mas olha o que essa explicação revela:"
+    ],
+    [
+     17.14,
+     19.03,
+     "a urna aceitou."
+    ],
+    [
+     19.03,
+     20.36,
+     "Aceitou um número"
+    ],
+    [
+     20.36,
+     22.98,
+     "que não era de quem estava ali."
+    ],
+    [
+     22.98,
+     26.02,
+     "Casos assim, do mesmo número em dois lugares"
+    ],
+    [
+     26.02,
+     28.1,
+     "que ninguém alcança a tempo,"
+    ],
+    [
+     28.1,
+     30.6,
+     "foram 27 no 1º turno"
+    ],
+    [
+     30.6,
+     32.633,
+     "e 26 no 2º."
+    ]
+   ]
+  },
+  {
+   "tipo": "s4_confere",
+   "duracao": 39.1,
+   "audio": "/home/user/trabalho-eleicao/video2/p1/plano/cena03.wav",
+   "velocidade": 1.0,
+   "legenda": [
+    [
+     0.0,
+     1.15,
+     "Para você votar,"
+    ],
+    [
+     1.15,
+     4.18,
+     "a urna confere a sua digital com o cadastro."
+    ],
+    [
+     4.18,
+     6.9,
+     "Com o mesário, que é quem opera a urna,"
+    ],
+    [
+     6.9,
+     8.14,
+     "é diferente."
+    ],
+    [
+     8.14,
+     10.56,
+     "Ela só confere se o número digitado"
+    ],
+    [
+     10.56,
+     11.96,
+     "é um número possível,"
+    ],
+    [
+     11.96,
+     14.91,
+     "por uma conta parecida com a do CPF."
+    ],
+    [
+     14.91,
+     17.04,
+     "Não confere se é dele."
+    ],
+    [
+     17.04,
+     18.68,
+     "Ela aceitou até número"
+    ],
+    [
+     18.68,
+     21.07,
+     "com a sequência toda em zeros."
+    ],
+    [
+     21.07,
+     23.58,
+     "Em 2 de cada 3 registros,"
+    ],
+    [
+     23.58,
+     26.16,
+     "o mesário não vota naquela seção,"
+    ],
+    [
+     26.16,
+     29.38,
+     "e aí a digital dele fica só guardada,"
+    ],
+    [
+     29.38,
+     31.31,
+     "sem comparar com nada."
+    ],
+    [
+     31.31,
+     34.99,
+     "Em 38% das seções do 2º turno,"
+    ],
+    [
+     34.99,
+     37.32,
+     "ninguém da mesa teve a identidade"
+    ],
+    [
+     37.32,
+     39.1,
+     "conferida pela urna."
+    ]
+   ]
+  },
+  {
+   "tipo": "s5_opcional",
+   "duracao": 24.133333333333333,
+   "audio": "/home/user/trabalho-eleicao/video2/p1/plano/cena04.wav",
+   "velocidade": 1.121,
+   "legenda": [
+    [
+     0.0,
+     1.05,
+     "E tem mais:"
+    ],
+    [
+     1.05,
+     4.31,
+     "registrar o mesário nem é obrigatório."
+    ],
+    [
+     4.31,
+     5.38,
+     "Antes de abrir,"
+    ],
+    [
+     5.38,
+     8.45,
+     "a urna pergunta se vai haver registro de mesários."
+    ],
+    [
+     8.45,
+     10.52,
+     "O operador pode responder que não."
+    ],
+    [
+     10.52,
+     13.52,
+     "E ela abre a votação do mesmo jeito."
+    ],
+    [
+     13.52,
+     15.36,
+     "No 2º turno,"
+    ],
+    [
+     15.36,
+     17.2,
+     "4.183 seções"
+    ],
+    [
+     17.2,
+     21.0,
+     "receberam voto antes de qualquer mesário registrado."
+    ],
+    [
+     21.0,
+     23.16,
+     "89 passaram o dia inteiro"
+    ],
+    [
+     23.16,
+     24.133,
+     "sem nenhum."
+    ]
+   ]
+  },
+  {
+   "tipo": "s6_poder",
+   "duracao": 31.833333333333332,
+   "audio": "/home/user/trabalho-eleicao/video2/p1/plano/cena05.wav",
+   "velocidade": 1.03,
+   "legenda": [
+    [
+     0.0,
+     1.38,
+     "Por que isso importa?"
+    ],
+    [
+     1.38,
+     4.05,
+     "Porque quem opera a urna tem um poder:"
+    ],
+    [
+     4.05,
+     5.39,
+     "liberar o eleitor"
+    ],
+    [
+     5.39,
+     8.37,
+     "quando a digital do eleitor não é reconhecida."
+    ],
+    [
+     8.37,
+     11.44,
+     "Nessa hora a urna pede a digital do mesário,"
+    ],
+    [
+     11.44,
+     13.81,
+     "para registrar quem autorizou."
+    ],
+    [
+     13.81,
+     15.08,
+     "Só que ela não exige"
+    ],
+    [
+     15.08,
+     17.4,
+     "que seja de um mesário registrado."
+    ],
+    [
+     17.4,
+     19.2,
+     "Se o dedo não for de ninguém,"
+    ],
+    [
+     19.2,
+     21.04,
+     "ela guarda a digital nova"
+    ],
+    [
+     21.04,
+     23.64,
+     "e libera o eleitor do mesmo jeito."
+    ],
+    [
+     23.64,
+     25.92,
+     "Eu sorteei 400 urnas."
+    ],
+    [
+     25.92,
+     29.77,
+     "Isso aconteceu 1.268 vezes."
+    ],
+    [
+     29.77,
+     31.833,
+     "Liberou em todas."
+    ]
+   ]
+  },
+  {
+   "tipo": "s7_tamanho",
+   "duracao": 36.1,
+   "audio": "/home/user/trabalho-eleicao/video2/p1/plano/cena06.wav",
+   "velocidade": 1.2,
+   "legenda": [
+    [
+     0.0,
+     1.17,
+     "Agora o tamanho."
+    ],
+    [
+     1.17,
+     3.56,
+     "De cada 100 votos do 2º turno,"
+    ],
+    [
+     3.56,
+     5.22,
+     "87 entraram"
+    ],
+    [
+     5.22,
+     7.19,
+     "pela digital do próprio eleitor."
+    ],
+    [
+     7.19,
+     9.39,
+     "Nesses, a urna é rigorosa."
+    ],
+    [
+     9.39,
+     10.74,
+     "Os outros 13,"
+    ],
+    [
+     10.74,
+     13.03,
+     "mais de 16 milhões de votos,"
+    ],
+    [
+     13.03,
+     15.17,
+     "entraram sem a digital do eleitor:"
+    ],
+    [
+     15.17,
+     17.56,
+     "ou porque ele não tem digital cadastrada,"
+    ],
+    [
+     17.56,
+     19.68,
+     "ou porque foi liberado pela mesa."
+    ],
+    [
+     19.68,
+     21.59,
+     "Desses 16 milhões,"
+    ],
+    [
+     21.59,
+     23.96,
+     "só 2 milhões foram autorizados"
+    ],
+    [
+     23.96,
+     26.28,
+     "por um mesário que a urna conferiu."
+    ],
+    [
+     26.28,
+     29.04,
+     "Sobram cerca de 14 milhões de votos"
+    ],
+    [
+     29.04,
+     31.92,
+     "que entraram pela palavra de quem estava na mesa."
+    ],
+    [
+     31.92,
+     33.38,
+     "A eleição foi decidida"
+    ],
+    [
+     33.38,
+     36.1,
+     "por 4,4 milhões."
+    ]
+   ]
+  },
+  {
+   "tipo": "s7b_gancho",
+   "duracao": 12.133333333333333,
+   "audio": "/home/user/trabalho-eleicao/video2/p1/plano/cena07.wav",
+   "velocidade": 1.2,
+   "legenda": [
+    [
+     0.0,
+     2.08,
+     "14 milhões de votos"
+    ],
+    [
+     2.08,
+     3.63,
+     "pela palavra da mesa."
+    ],
+    [
+     3.63,
+     5.76,
+     "Isso prova que houve fraude?"
+    ],
+    [
+     5.76,
+     7.56,
+     "Na parte 2 eu respondo,"
+    ],
+    [
+     7.56,
+     12.133,
+     "e mostro o que mais pode estar errado."
+    ]
+   ]
+  }
+ ]
+}

@@ -271,7 +271,19 @@ Três jeitos de resolver, todos saindo das mesmas cenas:
 
 Eu gero as partes 1 e 2 inteiras de qualquer jeito. Como as telas são feitas por código, sair também em 4:5 e em cartões custa pouco.
 
-## Pendências antes de produzir
+## Produzido em 30/11/2026
+
+Aprovado pelo Léo: texto como está, dois Reels (9:16), "um procurador de Mato Grosso do Sul" sem nome, voz do Léo com o ajuste de estúdio do vídeo 1.
+- Narração: Higgsfield, text2speech_v2 com ElevenLabs, voz "Léo"; 13 falas; texto conferido por reconhecimento de fala nas falas e no áudio final.
+- Ajuste de estúdio: `motor/eq_voz_estudio.txt` (o mesmo do vídeo 1), -16 LUFS.
+- Telas: `motor/telas_seguranca.html`, dados em `dados/seguranca.json`, planos alinhados em `plano_seg_p1.json` e `plano_seg_p2.json`.
+- Parte 1: 3 min 38 s. Parte 2: 2 min 16 s. Sem trilha (o arquivo de música do vídeo 1 não está no repositório).
+- Os testes da cena 8 foram refeitos por um terceiro conferente, sem divergência (`resultados/conferencia_R33_R35/CONFERENCIA.txt`).
+- Os MP4 não ficam no repositório.
+
+Como refazer: `python3 -I motor/narracao_seguranca.py`; gerar as falas; `montar_plano.py <narracao> <audios> <saida> --eq motor/eq_voz_estudio.txt`; `alinhar_legendas.py`; `node motor/render.js <plano> dados/seguranca.json <cenas> --telas telas_seguranca.html`; `montar_video.py`.
+
+## Pendências antes de produzir (histórico)
 
 1. Sua validação do texto, cena por cena.
 2. Suas decisões: onde e como vai postar (ver "Formato de postagem" abaixo); citar o procurador pelo nome ou não; endereço do repositório no rodapé ou não.
