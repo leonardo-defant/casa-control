@@ -942,3 +942,37 @@ do primeiro registro (inclui A). Controle: as outras seções do mesmo local. Ef
 local, sem peso. Medidas: fatia de Lula e comparecimento no 2º turno e as mudanças entre os turnos. SINAL se a fatia
 de Lula ou o comparecimento for 1,0 ponto ou mais maior nas tratadas, com 3 erros-padrão; SEM SINAL se a diferença
 for menor que 0,5 em módulo com efeito mínimo detectável até 1,0; fora disso, INCONCLUSIVO ou SEM PODER.
+
+## Adendo 36 (30/11/2026, antes de rodar): como votaram as urnas onde estão os votos que entraram pela palavra da mesa
+
+Origem: pergunta do Léo depois do vídeo 2 ("qual foi o resultado da eleição nessas urnas dos 14 milhões de votos?").
+Aviso que vale para tudo aqui: o voto é secreto. O log diz por qual canal cada eleitor foi liberado; o registro dos
+votos fica embaralhado; nada público liga um ao outro. Não existe "o resultado dos 14 milhões". Existe o resultado
+das urnas onde eles estão, pesado pela quantidade deles em cada urna. É descritivo e exploratório: já conheço o
+Adendo 24 (as seções com mais eleitor sem biometria já davam mais Lula no 1º turno e viraram menos), S8, E17 e V7.
+Nada aqui recebe rótulo de sinal ou sem sinal.
+
+Dados: os logs das 400 seções da amostra aleatória do Adendo 34 (2º turno, já em disco) e o resultado oficial por
+seção (dados/secoes2026.json.gz).
+
+W1. Canal de cada voto como em F2 e F5 do R34. "Palavra da mesa" = votos do log menos B (biometria do eleitor) menos
+    MI por mesário conferido. É a mesma conta dos 11,25% (14,4 milhões).
+W2. Onde estão: quantas das 400 seções têm ao menos um voto desses; mínimo, quartis e máximo da parcela por seção;
+    quanto do total fica nos 10% de seções com mais.
+W3. Resultado pesado. Cada voto de um canal recebe o resultado da própria urna: Lula do canal = soma de (votos do
+    canal na seção vezes Lula sobre comparecimento da seção); o mesmo para Flávio, brancos e nulos. Fatia de Lula =
+    Lula sobre (Lula mais Flávio). Para a palavra da mesa e para cada canal (S, MI não conferido, DG, OR, MI
+    conferido, B). Ao lado: a amostra inteira e o resultado oficial do país na mesma base.
+W4. Nível contra mudança. Com os mesmos pesos: fatia de Lula entre os dois finalistas no 1º turno nas mesmas seções
+    e a virada (2º menos 1º). Diferença contra o peso B.
+W5. Conta de "se": a projeção de W1 (parcela da amostra vezes o comparecimento do país) vezes as parcelas de W3 dá
+    os votos de Lula, Flávio, brancos e nulos e a margem entre os dois caso esses eleitores tenham votado como a urna
+    em que estavam. A hipótese não pode ser conferida.
+W6. Faixas: as 400 seções em três terços pela parcela de palavra da mesa. Em cada terço: seções, votos, fatia de
+    Lula no 2º turno, no 1º turno e a virada.
+W7. Intervalos: reamostragem por seção (2.000 vezes, semente 20261130), percentis 2,5 e 97,5.
+
+Leitura fixada antes: resultado pesado diferente do nacional não é marca de que a porta foi usada. A parcela de
+eleitor sem biometria cadastrada depende de onde o cadastro biométrico não chegou, e isso anda junto com o voto. A
+marca de uso seria mudança, não nível, e foi medida com poder em C1 e C2 (Adendo 24), S8, E17 e V7. O número de W5
+é uma conta condicional, não estimativa do que esses eleitores votaram.
