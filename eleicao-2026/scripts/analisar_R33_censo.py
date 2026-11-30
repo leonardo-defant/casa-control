@@ -92,6 +92,13 @@ E15. Escrita depois de abrir as fichas dos pares (parcial): um dos pares entre U
     toda em zeros, que passa no dígito verificador sem ser título de ninguém. Conto, por turno, as unidades cujo
     número tem os 8 dígitos da sequência iguais a zero ou no máximo 2 dígitos distintos nos 12, com seções, fases e
     liberações. Descritivo.
+E16. Escrita antes de rodar. M6 (registrado) mede a mudança entre os turnos nas seções com repetição entre
+    municípios. Uma seção fantasma nos dois turnos não apareceria na mudança, e a repetição dentro do mesmo
+    município (locais diferentes) ficou fora. Por isso repito a comparação, com efeito fixo de local e erro agrupado
+    por local, para dois tratamentos (repetição entre municípios; repetição no mesmo município em locais
+    diferentes; números de preenchimento fora) e quatro medidas: mudança da fatia de Lula, mudança do
+    comparecimento, fatia de Lula no 2º turno e comparecimento no 2º turno (níveis). Mesmos limiares de M6.
+    Exploratório.
 """
 import array, collections, glob, gzip, hashlib, io, json, math, os, random, sys, zipfile
 
@@ -1122,6 +1129,45 @@ def casos():
         deg[tn] = {'unidades': len(lst), 'numeros_distintos': len({(l['tipo'], l['uf_do_numero'], l['secoes_com_este_numero_no_turno']) for l in lst}),
                    'liberacoes': sum(l['liberou'] for l in lst), 'linhas': sorted(lst, key=lambda l: l['secao'])[:200]}
     R['E15_numeros_degenerados'] = deg
+    # ---------------- E16: efeito no voto, tratamentos mais largos e níveis
+    ambos = sorted(set(cob['1t']) & set(cob['2t']))
+    tr = {'entre municipios': set(), 'mesmo municipio, locais diferentes': set()}
+    for tn in ('1t', '2t'):
+        for tit, ks in idx[tn].items():
+            if len(ks) < 2 or len(ks) >= 5:
+                continue
+            cl = classe_de(ks, base, TN[tn])
+            if cl in ENTRE:
+                tr['entre municipios'].update(ks)
+            elif cl == 'mesmo municipio, locais diferentes':
+                tr['mesmo municipio, locais diferentes'].update(ks)
+    linhas = []
+    for k, s in base.items():
+        if k.split('|')[0] not in ambos or '1' not in s or '2' not in s:
+            continue
+        a, b = s['1'], s['2']
+        if a['L'] + a['R'] < 20 or b['L'] + b['R'] < 20 or not a.get('apt') or not b.get('apt'):
+            continue
+        f2 = 100 * b['L'] / (b['L'] + b['R']); f1 = 100 * a['L'] / (a['L'] + a['R'])
+        c2 = 100 * b['comp'] / b['apt']; c1 = 100 * a['comp'] / a['apt']
+        linhas.append((lib.chave_local(k, b), k, f2 - f1, c2 - c1, f2, c2))
+    e16 = {}
+    for nome, conj in tr.items():
+        locs_t = {l[0] for l in linhas if l[1] in conj}
+        sub = [l for l in linhas if l[0] in locs_t]
+        cnt = collections.Counter(l[0] for l in sub); cnt_t = collections.Counter(l[0] for l in sub if l[1] in conj)
+        sub = [l for l in sub if cnt[l[0]] > cnt_t[l[0]]]
+        res = {'secoes_tratadas': sum(1 for l in sub if l[1] in conj), 'secoes_de_controle': sum(1 for l in sub if l[1] not in conj), 'locais': len({l[0] for l in sub}),
+               'votos_validos_2t_nas_tratadas': sum(base[l[1]]['2']['L'] + base[l[1]]['2']['R'] for l in sub if l[1] in conj),
+               'secoes_tratadas_no_total': len(conj)}
+        if res['secoes_tratadas'] >= 5:
+            for nm, ci in (('mudanca_da_fatia_de_Lula_pontos', 2), ('mudanca_do_comparecimento_pontos', 3), ('fatia_de_Lula_no_2t_pontos', 4), ('comparecimento_no_2t_pontos', 5)):
+                f = lib.fe_ols([l[ci] for l in sub], [1.0 if l[1] in conj else 0.0 for l in sub], [l[0] for l in sub], nomes=['tratada'])
+                b_, ep = f['coef']['tratada'], f['ep']['tratada']
+                lei = 'SINAL' if (b_ >= 1.0 and b_ >= 3 * ep) else ('SEM PODER' if 2.8 * ep > 1.0 else ('SEM SINAL' if abs(b_) < 0.5 else 'INCONCLUSIVO'))
+                res[nm] = {'diferenca': b_, 'ep': ep, 'emd_2,8ep': 2.8 * ep, 'leitura': lei}
+        e16[nome] = res
+    R['E16_efeito_no_voto'] = e16
     # ---------------- E11: casos de M5
     m5 = {}
     for tn in ('1t', '2t'):
