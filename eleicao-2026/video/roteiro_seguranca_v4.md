@@ -281,6 +281,7 @@ Aprovado pelo Léo: texto como está, dois Reels (9:16), "um procurador de Mato 
 - Os testes da cena 8 foram refeitos por um terceiro conferente, sem divergência (`resultados/conferencia_R33_R35/CONFERENCIA.txt`).
 - Os MP4 não ficam no repositório.
 - Versão acelerada a 1,5×, pedida pelo Léo depois de ver a primeira: parte 1 com 2 min 25 s, parte 2 com 1 min 31 s. Feita com `--velocidade 1.5` no `render.js` e no `montar_video.py` (cada quadro é redesenhado no tempo novo, sem pular quadros; a voz acelera sem mudar o tom). Volume final -16,4 e -16,5 LUFS.
+- Trilha, pedida pelo Léo sobre a versão 1,5×: a mesma do vídeo 1, "Intervention", de Scott Buckley (CC BY 4.0, baixada de www.scottbuckley.com.au; o arquivo não fica no repositório). Mesmo nível do vídeo 1: `--musica sb_intervention.mp3 --musica-inicio 2.0`, com o padrão de -20 LUFS e a voz em -16. A música não acelera. Medido: música a -26 dB RMS nas pausas, volume final -16,1 e -16,2 LUFS, fala reconhecida igual à versão sem trilha. A licença exige crédito na legenda da postagem: Música: "Intervention", de Scott Buckley, CC BY 4.0, www.scottbuckley.com.au.
 
 Como refazer: `python3 -I motor/narracao_seguranca.py`; gerar as falas; `montar_plano.py <narracao> <audios> <saida> --eq motor/eq_voz_estudio.txt`; `alinhar_legendas.py`; `node motor/render.js <plano> dados/seguranca.json <cenas> --telas telas_seguranca.html`; `montar_video.py`.
 
