@@ -286,6 +286,21 @@ def vizinha(a, b):
     return len(d) == 2 and d[1] == d[0] + 1 and a[d[0]] == b[d[1]] and a[d[1]] == b[d[0]]
 
 
+def lev(a, b, teto=3):
+    """Distância de edição (inserir, tirar ou trocar um dígito). Para cedo se passar do teto."""
+    if abs(len(a) - len(b)) > teto:
+        return teto + 1
+    p = list(range(len(b) + 1))
+    for i, x in enumerate(a, 1):
+        c = [i]
+        for j, y in enumerate(b, 1):
+            c.append(min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (x != y)))
+        if min(c) > teto:
+            return teto + 1
+        p = c
+    return p[-1]
+
+
 def votos_de(onde, turno, k, cache={}):
     parte, vo, nv = onde[turno][k]
     f = parte.replace('.jsonl.gz', '.votos.bin')
@@ -661,8 +676,70 @@ def censo():
                 if dd == 3:
                     return ('distancia_3', None)
             return ('nada', None)
+        def fases_de(tn, k):
+            """{titulo: conjunto de (turno, fase)} da seção, nos dois turnos."""
+            d = collections.defaultdict(set)
+            for t2 in ('1t', '2t'):
+                for tit2, x in (mesa[t2].get(k) or {}).items():
+                    for f in x[3]:
+                        d[tit2].add((t2, f))
+            return d
+
+        def ajustada(tn, k, tit, fd=None):
+            """Regra ajustada (E10): há na mesa da seção, em qualquer fase dos dois turnos, um d a até 2 erros de tecla
+            de tit, nunca registrado na mesma fase do mesmo turno que tit. Devolve None ou (distância de edição, posições)."""
+            fd = fd or fases_de(tn, k)
+            meu = fd.get(tit) or {(tn, f) for f in mesa[tn][k][tit][3]} if tit in mesa[tn].get(k, {}) else fd.get(tit, set())
+            best = None
+            for d, fs in fd.items():
+                if d == tit or (meu & fs):
+                    continue
+                e = lev(tit, d, 2)
+                if e <= 2 and (best is None or e < best[0]):
+                    best = (e, dist(tit, d))
+            return best
+
         # regua: persistencia e taxa de erro identificado em todas as unidades
         pers = collections.Counter(); tipos = collections.Counter()
+        aj_tot = collections.Counter(); aj_n = collections.Counter(); aj_tipos = collections.Counter()
+        aj_set = {'1t': set(), '2t': set()}
+        for tn in ('1t', '2t'):
+            for k, u in mesa[tn].items():
+                if k.split('|')[0] not in ambos:
+                    continue
+                fd = fases_de(tn, k)
+                for tit in u:
+                    aj_n[tn] += 1
+                    r_ = ajustada(tn, k, tit, fd)
+                    if r_ is not None:
+                        # o erro é o lado com menos aparições; no empate contam os dois
+                        aj_tot[tn] += 1
+                        aj_tipos[f'edicao_{r_[0]}_posicoes_{min(r_[1], 6)}'] += 1
+                        aj_set[tn].add((k, tit))
+        # placebo da regra ajustada: titulo de outra secao da mesma UF no lugar de X
+        chaves_uf = collections.defaultdict(list)
+        for k in mesa['1t']:
+            if k.split('|')[0] in ambos and mesa['1t'][k]:
+                chaves_uf[k.split('|')[0]].append(k)
+        plac = 0; plac_n = 0
+        ufs_l = [u_ for u_ in chaves_uf if len(chaves_uf[u_]) > 10]
+        while plac_n < 200000 and ufs_l:
+            uf_ = ufs_l[rnd.randrange(len(ufs_l))]
+            k1 = chaves_uf[uf_][rnd.randrange(len(chaves_uf[uf_]))]; k2 = chaves_uf[uf_][rnd.randrange(len(chaves_uf[uf_]))]
+            if k1 == k2:
+                continue
+            tit = rnd.choice(list(mesa['1t'][k2]))
+            if tit in mesa['1t'][k1] or tit in (mesa['2t'].get(k1) or {}):
+                continue
+            plac_n += 1
+            fd = fases_de('1t', k1)
+            for d in fd:
+                if lev(tit, d, 2) <= 2:
+                    plac += 1
+                    break
+        M9['regra_ajustada_E10_exploratoria'] = {'unidades_com_par_a_ate_2_erros_de_tecla': dict(aj_tot), 'unidades': dict(aj_n),
+                                                'tipos': dict(aj_tipos), 'placebo_sorteios': plac_n, 'placebo_achou': plac,
+                                                'falso_positivo_do_placebo': plac / plac_n if plac_n else None}
         erros_id = {'1t': [], '2t': []}
         for tn in ('1t', '2t'):
             for k, u in mesa[tn].items():
@@ -684,6 +761,7 @@ def censo():
         for tn in ('1t', '2t'):
             tab = collections.Counter(); n_pos = 0; n_exp = 0; exemplos = []
             n_rep_com_erro = 0
+            aj_tab = collections.Counter(); n_aj = 0; n_aj_exp = 0; n_aj_dois = 0; aj_fases = collections.Counter()
             for tit, ks in rep[tn].items():
                 if len(ks) != 2:
                     continue
@@ -697,6 +775,25 @@ def censo():
                 ea = mesa[tn][ks[0]][tit][1] == 1; eb = mesa[tn][ks[1]][tit][1] == 1
                 la = 'dono' if (ca[0] == 'da_casa' or ea) else ca[0]
                 lb = 'dono' if (cb[0] == 'da_casa' or eb) else cb[0]
+                ja = ajustada(tn, ks[0], tit); jb = ajustada(tn, ks[1], tit)
+                # regra ajustada: dono = eleitor da seção, ou registrado ali em mais fases (dos dois turnos) que do outro lado
+                na = sum(len(mesa[t2].get(ks[0], {}).get(tit, (0, 0, 0, ''))[3]) for t2 in ('1t', '2t'))
+                nb_ = sum(len(mesa[t2].get(ks[1], {}).get(tit, (0, 0, 0, ''))[3]) for t2 in ('1t', '2t'))
+                aj_tab[('erro' if ja else 'sem par') + (' eleitor' if ea else '') + ' | ' + ('erro' if jb else 'sem par') + (' eleitor' if eb else '')] += 1
+                n_aj += 1
+                if (ja is not None) != (jb is not None):
+                    n_aj_exp += 1
+                    lado_erro = 0 if ja else 1
+                    fases_erro = sum(len(mesa[t2].get(ks[lado_erro], {}).get(tit, (0, 0, 0, ''))[3]) for t2 in ('1t', '2t'))
+                    fases_dono = sum(len(mesa[t2].get(ks[1 - lado_erro], {}).get(tit, (0, 0, 0, ''))[3]) for t2 in ('1t', '2t'))
+                    aj_fases[(min(fases_erro, 4), min(fases_dono, 4))] += 1
+                elif ja is not None and jb is not None:
+                    n_aj_dois += 1
+                if len(exemplos) < 40:
+                    exemplos.append({'pseud': pseud(tit), 'a': ks[0], 'b': ks[1], 'lado_a': la, 'lado_b': lb, 'detalhe_a': ca[1], 'detalhe_b': cb[1],
+                                     'ajustada_a': ja, 'ajustada_b': jb, 'fases_a': na, 'fases_b': nb_,
+                                     'dif_s': abs(mesa[tn][ks[0]][tit][0] - mesa[tn][ks[1]][tit][0]),
+                                     'menor_dif_s': min(abs(p_[0] - q_[0]) for p_ in mesa[tn][ks[0]][tit][6] for q_ in mesa[tn][ks[1]][tit][6])})
                 tab[' + '.join(sorted([la, lb]))] += 1
                 if 'sem_mesa_no_outro_turno' in (ca[0], cb[0]) and 'dono' not in (la, lb):
                     continue
@@ -705,13 +802,15 @@ def censo():
                 n_exp += 1 if expl else 0
                 if 'erro_identificado' in (la, lb):
                     n_rep_com_erro += 1
-                if len(exemplos) < 40:
-                    exemplos.append({'pseud': pseud(tit), 'a': ks[0], 'b': ks[1], 'lado_a': la, 'lado_b': lb, 'detalhe_a': ca[1], 'detalhe_b': cb[1],
-                                     'dif_s': abs(mesa[tn][ks[0]][tit][0] - mesa[tn][ks[1]][tit][0])})
             pe = M9['regua_todas_as_unidades'][tn]['persistencia']
             res = {'pares_por_condicao': dict(tab), 'pares_em_que_a_conta_e_possivel': n_pos, 'pares_explicados (dono + erro identificado)': n_exp,
                    'parcela_explicada': n_exp / n_pos if n_pos else None, 'persistencia_das_mesas': pe, 'limiar_metade_da_persistencia': pe / 2 if pe else None,
-                   'titulos_repetidos_com_um_lado_erro_identificado': n_rep_com_erro, 'exemplos': exemplos}
+                   'titulos_repetidos_com_um_lado_erro_identificado': n_rep_com_erro, 'exemplos': exemplos,
+                   'regra_ajustada_E10_exploratoria': {
+                       'pares': n_aj, 'pares_com_erro_de_tecla_identificado_em_um_lado': n_aj_exp, 'pares_com_erro_nos_dois_lados': n_aj_dois,
+                       'parcela_com_erro_identificado': (n_aj_exp + n_aj_dois) / n_aj if n_aj else None,
+                       'por_condicao (lado a | lado b)': dict(aj_tab),
+                       'fases_registradas (lado do erro, lado do dono), de 1 a 4': {f'{a_},{b_}': v for (a_, b_), v in sorted(aj_fases.items())}}}
             if n_pos and pe:
                 f = n_exp / n_pos
                 res['leitura'] = 'SE SUSTENTA' if f >= pe / 2 else ('NÃO SE SUSTENTA' if (f < 0.10 and n_pos >= 20) else 'PARCIAL')
@@ -740,16 +839,122 @@ def censo():
                                     validos += 1
             viz_validos = validos / min(300, len(am)) if am else 0
             q = hits / (len(am) * viz_validos) if am and viz_validos else None
+            # segundo tipo de vizinho (E10): tira um dos 8 primeiros dígitos e põe outro em outra posição
+            hits2 = 0; validos2 = 0; cand2 = 0
+            for n_, tit in enumerate(am[:2000]):
+                tt = tit.zfill(12)
+                seq, resto = tt[:8], tt[8:]
+                vistos = set()
+                for i in range(8):
+                    s7 = seq[:i] + seq[i + 1:]
+                    for j in range(8):
+                        for x in '0123456789':
+                            c = s7[:j] + x + s7[j:] + resto
+                            if c == tt or c in vistos:
+                                continue
+                            vistos.add(c)
+                            if c in reg_set:
+                                hits2 += 1
+                            if dv_ok(c):
+                                validos2 += 1
+            n2 = min(2000, len(am))
+            q2 = hits2 / validos2 if validos2 else None
             T = M9['regua_todas_as_unidades'][tn].get('erro_identificado', 0)
+            T2 = M9['regra_ajustada_E10_exploratoria']['unidades_com_par_a_ate_2_erros_de_tecla'].get(tn, 0)
+            # T2 conta os dois lados de cada par (o número certo e o errado); o número de erros é a metade
+            esp2 = (T2 / 2) * q2 if q2 is not None else None
+            obs2 = M9[tn]['regra_ajustada_E10_exploratoria']['pares_com_erro_de_tecla_identificado_em_um_lado'] + M9[tn]['regra_ajustada_E10_exploratoria']['pares_com_erro_nos_dois_lados']
             M9[tn]['M9b_exploratorio'] = {'titulos_sorteados': len(am), 'vizinhos_validos_por_titulo': viz_validos, 'vizinhos_registrados_achados': hits,
                                           'q': q, 'T_erros_identificados': T, 'esperado_pelo_acaso': T * q if q is not None else None,
-                                          'observado_titulos_repetidos_com_erro_identificado': M9[tn]['titulos_repetidos_com_um_lado_erro_identificado']}
+                                          'observado_titulos_repetidos_com_erro_identificado': M9[tn]['titulos_repetidos_com_um_lado_erro_identificado'],
+                                          'regra_ajustada': {'vizinhos_validos_por_titulo': validos2 / n2 if n2 else None, 'vizinhos_registrados_achados': hits2,
+                                                             'q': q2, 'erros_de_tecla_identificados (T2/2)': T2 / 2, 'esperado_pelo_acaso': esp2,
+                                                             'observado_pares_entre_municipios_com_erro_identificado': obs2}}
     R['M9'] = M9
     os.makedirs(TRAB + '/saida', exist_ok=True)
     with open(TRAB + '/saida/censo.json', 'w') as f:
         json.dump(R, f, ensure_ascii=False, indent=1)
     A.P('gravado', TRAB + '/saida/censo.json')
     return R
+
+
+def extrato_de(turno, chave):
+    """Extrato de uma seção pelo pacote (se já lido); senão None."""
+    uf = chave.split('|')[0]
+    for p in partes(turno, uf):
+        with gzip.open(p, 'rt', encoding='utf-8') as f:
+            for ln in f:
+                if f'"k":"{chave}"' in ln:
+                    return json.loads(ln)
+    return None
+
+
+def ficha(r, X, ordem=None):
+    """Linhas de registro de uma seção com os números trocados por rótulos (X = o número repetido)."""
+    ordem = ordem if ordem is not None else []
+    for g in r['reg']:
+        if g[1] not in ordem:
+            ordem.append(g[1])
+    rot = {t: ('X' if t == X else f'm{i}') for i, t in enumerate(ordem)}
+    linhas = [{'hora': hms(g[0]), 'fase': {'A': 'antes da votação', 'D': 'durante', 'P': 'depois da votação'}.get(g[2], '?'), 'quem': rot[g[1]],
+               'eleitor_da_secao': {1: 'sim', 0: 'não', None: 'sem linha'}[g[3]], 'digital': {1: 'bateu com o cadastro', 0: 'não bateu', None: 'sem comparação'}[g[4]],
+               'registro': {1: 'registrado', 2: 'já registrado', 0: 'sem registro'}[g[5]]} for g in r['reg']]
+    comp = [{'quem': rot[t], 'uf_do_numero': t.zfill(12)[8:10], 'posicoes_diferentes_de_X': dist(t, X), 'erros_de_tecla_ate_X': lev(t, X, 12)} for t in ordem if t != X]
+    return {'votos': r['nv'], 'titulo_invalido_digitado': [hms(a[0]) for a in r['inv']], 'linhas': linhas, 'comparacao_com_X': comp,
+            'liberacoes': {rot.get(t, '?'): v[0] for t, v in r['hb'].items()}}, ordem
+
+
+def fichas():
+    """Fichas dos casos citados (pelo pacote; se o pacote não foi lido, pelo log do site) e conferência site x pacote."""
+    R = json.load(open(TRAB + '/saida/censo.json'))
+    out = []
+    for c in R['M1']:
+        for p_ in c.get('pares', []):
+            tn = c['turno']; ot = '2t' if tn == '1t' else '1t'
+            item = {'caso': c['caso'], 'turno': tn, 'pseud': p_['pseud'], 'menor_dif_s': p_['menor_dif_s'], 'secoes': {}}
+            # acha X
+            ra = extrato_de(tn, p_['a']); rb = extrato_de(tn, p_['b'])
+            X = [t for t in unidades_de(ra) if t in unidades_de(rb) and pseud(t) == p_['pseud']][0]
+            for lado, k in (('a', p_['a']), ('b', p_['b'])):
+                r1 = extrato_de(tn, k); r2 = extrato_de(ot, k)
+                f1, ordem = ficha(r1, X)
+                item['secoes'][k] = {tn: f1}
+                if r2 is not None:
+                    item['secoes'][k][ot] = ficha(r2, X, ordem)[0]
+            out.append(item)
+    # conferência site x pacote
+    conf = collections.Counter(); dif = []
+    for tn, pasta in (('1t', 't1'), ('2t', 't2')):
+        for f in sorted(glob.glob(f'{TRAB}/site/{pasta}/*/*/*/*/*-log.jez')):
+            uf, mun, zona, sec = f.split('/')[-5].upper(), int(f.split('/')[-4]), int(f.split('/')[-3]), int(f.split('/')[-2])
+            k = f'{uf}|{mun}|{zona}|{sec}'
+            if not A.pacote_pronto(tn, uf):
+                conf['pacote_nao_lido'] += 1
+                continue
+            rs, vs = A.ler_log(open(f, 'rb').read(), A.DIA[tn], A._rx(A.DIA[tn]), (mun, zona, sec))
+            rp = extrato_de_rapido(tn, k)
+            if rp is None:
+                conf['secao_ausente_no_pacote'] += 1; dif.append(k); continue
+            igual = (rs['reg'] == rp['reg'] and rs['hb'] == rp['hb'] and rs['nv'] == rp['nv'] and rs['inv'] == rp['inv'])
+            conf['iguais' if igual else 'diferentes'] += 1
+            if not igual:
+                dif.append(k)
+    res = {'fichas': out, 'conferencia_site_x_pacote': dict(conf), 'secoes_diferentes': dif[:50]}
+    with open(TRAB + '/saida/fichas.json', 'w') as f:
+        json.dump(res, f, ensure_ascii=False, indent=1)
+    print(json.dumps(res['conferencia_site_x_pacote']), len(out), 'fichas')
+    return res
+
+
+_CACHE_UF = {}
+
+
+def extrato_de_rapido(turno, chave):
+    uf = chave.split('|')[0]
+    if (turno, uf) not in _CACHE_UF:
+        _CACHE_UF.clear()
+        _CACHE_UF[(turno, uf)] = {r['k']: r for p, r in ler_extrato(turno, uf)}
+    return _CACHE_UF[(turno, uf)].get(chave)
 
 
 def mostra(R=None):
@@ -776,5 +981,7 @@ if __name__ == '__main__':
         mostra(censo())
     elif cmd == 'mostra':
         mostra()
+    elif cmd == 'fichas':
+        fichas()
     else:
         raise SystemExit('comando desconhecido: ' + cmd)
