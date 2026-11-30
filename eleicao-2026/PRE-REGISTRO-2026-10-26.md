@@ -844,3 +844,66 @@ O que já foi visto antes deste registro: só os textos acima. De trabalhos ante
 - **M9, teste direto da explicação do TSE.** Os mesários costumam ser os mesmos nos dois turnos. Para cada título repetido X na seção Y no turno t, olho a mesa de Y no outro turno: (i) X está lá (X é da casa); (ii) X não está, e há um título d que só aparece no outro turno e difere de X em até 2 dígitos (X era d mal digitado); (iii) nenhum dos dois. Régua: a persistência das mesas entre os turnos (parcela dos títulos de um turno que reaparece na mesma seção no outro) e a taxa de (ii) em títulos não repetidos. A explicação SE SUSTENTA se, nos pares em que a conta é possível, pelo menos metade da persistência tiver um lado da casa (ou eleitor da seção) e o outro com erro identificado; NÃO SE SUSTENTA se isso ficar abaixo de 10% com 20 pares ou mais; entre os dois, PARCIAL.
 - **O que este teste não decide.** O log sai do mesmo programa que conta os votos; um programa adulterado na origem escreveria o log que quisesse. E quem esteve na mesa só os cadernos, as atas e as digitais guardadas pelo TSE dizem. O que dá para medir aqui é se a repetição tem forma de erro humano ou de cópia, e quanto voto ela alcança.
 - **Conferência.** O censo é feito por um agente só. Os casos citados são conferidos por um segundo caminho de dados (o log da seção baixado do site de resultados, contra o pacote).
+
+## Adendo 34 (30/11/2026, antes de rodar): falhas de controle em volta da mesa, consequências e falhas inferidas
+
+Origem: pedido do Léo depois do parcial do Adendo 33. O vídeo checado ali sustenta também uma tese de segurança: se o
+mesmo número de mesário é aceito em seções a centenas de km, a urna não confere quem opera. Este adendo trata disso
+como auditoria de controles: o que a urna deveria conferir, o que o log mostra que ela aceita, o que isso permite
+passar sem registro confiável, e que marca um abuso deixaria nos dados públicos. É detecção. Não descrevo modo de
+explorar nada.
+
+O que já se sabia antes de escrever (não é resultado deste adendo): Adendo 24 (digitais órfãs: 87,6% dos votos do 2º
+turno entram pela biometria do eleitor, 6,8% por liberação manual e 5,1% por eleitor sem biometria cadastrada; a
+digital que autoriza a liberação manual é de mesário identificado em 67,5%, "gravada no dia" em 17,5% e nova em 15,0%)
+e o parcial do Adendo 33 (a urna só confere o dígito verificador do número do mesário; 70% dos registros são de quem
+não é eleitor da seção; 42% das seções do 2º turno sem nenhum mesário conferido). Vi também, em logs inteiros de três
+municípios, a sequência da liberação manual, antes de fixar S3: nela "Eleitor foi habilitado" aparece depois de
+digital que não é de mesário registrado.
+
+Dados: o extrato nacional do Adendo 33 (56 pacotes) e uma amostra aleatória nova de 400 seções do 2º turno (sorteio
+simples na base secoes2026, semente 20261130), com o log inteiro baixado do site a 1 requisição por segundo.
+
+Itens e leituras:
+
+S1. Identidade do mesário. Medidas do Adendo 33 no país inteiro: registros sem conferência, digital que não bate e
+    registro segue, números fisicamente impossíveis (E18), erros de tecla aceitos (E14), sequência em zeros (E15).
+
+S2. A urna vota sem mesário registrado? Conto seções com 20 votos ou mais no dia e nenhum registro de mesário, e
+    seções em que o primeiro voto vem antes do primeiro registro. CONFIRMADA se houver pelo menos uma de cada tipo,
+    conferida no log inteiro (até 10 casos pelo site). Relato quantas e os votos.
+
+S3. Quem autoriza a liberação manual.
+    (a) País, pelo extrato: liberações atribuídas a mesário, repartidas pela situação do número no turno: conferido
+        (eleitor da seção com digital conferida), eleitor da seção com digital que não bateu, não eleitor da seção,
+        e número comprovadamente errado (erro de tecla identificado, lado avulso de par impossível, sequência zero).
+    (b) Amostra: desfecho de cada pedido de digital do mesário (mesário identificado, digital gravada no dia, digital
+        nova, cancelado) e a linha seguinte. FALHA CONFIRMADA (a digital do mesário não barra a liberação) se, nas
+        classes "digital gravada" e "digital nova", o eleitor for habilitado em 95% ou mais dos casos.
+
+S4. Dado pessoal na liberação manual. Na amostra, tentativas erradas ("não confere", "ano diferente do cadastro",
+    "incompleto") antes do "confere", por liberação. SEM LIMITE VISÍVEL se houver liberação concluída depois de 5 ou
+    mais tentativas erradas. Relato a distribuição.
+
+S5. Eleitor sem biometria cadastrada: que conferência o log mostra antes de habilitar. Descritivo, pela amostra.
+
+S6. Suspensão do eleitor pelo mesário com voto nulo atribuído: contagem por cargo na amostra e projeção. Descritivo.
+
+S7. Quadro: parcela dos votos do 2º turno por canal de entrada e por situação de quem autorizou (junta S3 e a amostra).
+
+S8. Marca de abuso da falha. Se a liberação por mesário NÃO conferido fosse usada para lançar voto em nome de quem
+    faltou, cada liberação a mais desse tipo traria mais voto para Lula do que uma liberação a mais por mesário
+    conferido (que serve de controle). Por seção, entre os turnos: variação dos votos de Lula por 100 aptos contra a
+    variação das liberações por 100 aptos, separadas em conferido e não conferido, com efeito fixo de local e erro
+    agrupado por local. Medida: diferença entre os dois coeficientes (votos de Lula por liberação). O mesmo com o
+    comparecimento. SINAL se a diferença for 0,20 ou mais com 3 erros-padrão; SEM SINAL se for menor que 0,10 em
+    módulo com efeito mínimo detectável (2,8 erros-padrão) até 0,20; fora disso, INCONCLUSIVO ou SEM PODER.
+
+S9. Falhas inferidas pelo mesmo desenho (a urna, sem rede, confere a forma do dado e deixa a identidade para uma
+    auditoria posterior que não é pública). Para cada uma digo: confirmada no log, testada sem achado, ou não
+    testável com dado público e quem guarda a prova. Lista inicial: eleitor em dois cadastros (transferência
+    temporária e voto em trânsito), conferência posterior das digitais gravadas, cadernos de votação, lista de
+    convocados, integridade do próprio log.
+
+Conferência: um agente só. As contagens da amostra por canal são comparadas com as do Adendo 24, que teve conferente
+com código próprio; diferença relativa acima de 20% numa classe é relatada como divergência.
