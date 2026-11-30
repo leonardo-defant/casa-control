@@ -1337,6 +1337,11 @@ def casos():
                    'observado_com_erro_identificado_por_classe': dict(obs), 'observado_entre_municipios': sum(v for c, v in obs.items() if c in ENTRE),
                    'titulos_em_2_secoes_por_classe': dict(tot_cl)}
     R['E12_M9b_por_classe'] = e12
+    # as contas rodadas depois (m5site, e12b, e18) gravam no mesmo arquivo; não apago o que já estiver lá
+    if os.path.exists(TRAB + '/saida/casos.json'):
+        velho = json.load(open(TRAB + '/saida/casos.json'))
+        for kk, vv in velho.items():
+            R.setdefault(kk, vv)
     with open(TRAB + '/saida/casos.json', 'w') as f:
         json.dump(R, f, ensure_ascii=False, indent=1)
     # lista para baixar do site os logs inteiros dos casos de M5 e dos pares entre municípios

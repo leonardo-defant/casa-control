@@ -6,6 +6,7 @@ deixaria. É detecção; não há aqui modo de explorar nada.
 Uso:
   python3 -I scripts/analisar_R34_seguranca.py amostra   S3(b), S4, S5, S6 e S7 na amostra aleatória de 400 seções (2º turno)
   python3 -I scripts/analisar_R34_seguranca.py pais      S2, S3(a) e S8 no extrato nacional do Adendo 33
+  python3 -I scripts/analisar_R34_seguranca.py s2site    conferência de S2 no log inteiro de 10 seções (site)
 
 DECISÕES QUE O REGISTRO NÃO FIXA (escritas antes de rodar)
 F1. Amostra: reproducao/R34_amostra_400_secoes_2t.txt (sorteio simples entre as 499.205 seções com 2º turno na base,
@@ -38,6 +39,12 @@ G4. Acrescentada depois da rodada parcial de S2, S3(a) e S8 (22 UFs no 1º turno
     10 seções do 2º turno para conferir S2 no log inteiro do site: as 5 maiores sem mesário registrado e as 5 com
     mais votos antes do primeiro registro (TRAB/l7_s2.txt). (c) Fase em que aparecem os números comprovadamente
     errados (manhã, durante, encerramento). Descritivo.
+G5. Escrita depois de rodar a amostra. Na varredura das mensagens da amostra apareceu "Título digitado para
+    encerramento: N" em todas as seções: para encerrar, a urna pede um número de título. Rodei à mão, antes de
+    escrever esta linha, a conta de quem é esse número (mesário conferido, eleitor da seção sem conferência, não
+    eleitor da seção, ou nem registrado como mesário no dia); ela entra aqui como descritivo de S9. A conferência
+    de S2 no log inteiro (comando s2site) conta, nas 10 seções da lista G4(b), os votos do dia e os mesários
+    registrados antes do primeiro voto.
 """
 import array, collections, glob, gzip, io, json, math, os, re, statistics, sys, zipfile
 
@@ -228,6 +235,7 @@ def amostra():
          'S6_suspensao': dict(susp), 'S6_votos_nulos_atribuidos_por_suspensao': dict(nulos),
          'cancelamentos': {k_: v for k_, v in tot.items() if k_.startswith('cancelamentos')},
          'secoes_com_mesa_sem_nenhum_conferido': tot['mesa_sem_conferido']}
+    R['S9_encerramento'] = encerramento(lista)
     for a, lim in (('DG', None), ('OR', None)):
         s = grav_nova[(a, True)]; f = grav_nova[(a, False)]
         R[f'S3b_{a}_parcela_habilitada'] = s / (s + f) if s + f else None
@@ -240,6 +248,76 @@ def amostra():
                                            'diferenca_relativa': quadro[cl]['parcela_dos_votos_pct'] / v - 1} for cl, v in ref.items()}
     grava('amostra', R)
     print(json.dumps(R, ensure_ascii=False, indent=1))
+
+
+def _log_da_secao(pasta, k):
+    uf, mun, zona, sec = k.split('|')
+    fs = glob.glob(f'{pasta}/{uf.lower()}/{int(mun):05d}/{int(zona):04d}/{int(sec):04d}/*-log.jez')
+    return open(fs[0], 'rb').read() if fs else None
+
+
+def _linhas_do_dia(b, dia=DIA2):
+    out = []
+    for txt in C.textos_do_log(b):
+        for ln in txt.split('\n'):
+            p = ln.split('\t')
+            if len(p) >= 5 and p[0].startswith(dia):
+                out.append((p[0][11:], p[4]))
+    return out
+
+
+def encerramento(lista):
+    """G5: de quem é o título digitado para encerrar a votação (amostra)."""
+    rx = A._rx(A.DIA['2t'])
+    rxt = re.compile(r'^Título digitado para encerramento: (\d+)')
+    tab = collections.Counter()
+    for k in lista:
+        b = _log_da_secao(TRAB + '/amostra34', k)
+        if b is None:
+            continue
+        uf, mun, zona, sec = k.split('|')
+        r, _ = A.ler_log(b, A.DIA['2t'], rx, (int(mun), int(zona), int(sec)))
+        u = {t.zfill(12): x for t, x in C.unidades_de(r).items()}
+        for h, m in _linhas_do_dia(b):
+            mm = rxt.match(m)
+            if not mm:
+                continue
+            x = u.get(mm.group(1).zfill(12))
+            tab['total'] += 1
+            if x is None:
+                tab['nao_registrado'] += 1
+            elif x['es'] == 1 and x['conf'] == 1:
+                tab['por_mesario_conferido'] += 1
+            elif x['es'] == 1:
+                tab['por_eleitor_da_secao_sem_conferencia'] += 1
+            else:
+                tab['por_numero_que_nao_e_de_eleitor_da_secao'] += 1
+            tab['dv_valido' if C.dv_ok(mm.group(1)) else 'dv_invalido'] += 1
+    return dict(tab)
+
+
+def s2site():
+    """Conferência de S2 no log inteiro (site) das seções da lista G4(b)."""
+    out = []
+    for k in [l.strip() for l in open(TRAB + '/l7_s2.txt') if l.strip()]:
+        b = _log_da_secao(TRAB + '/site/t2', k)
+        if b is None:
+            out.append({'secao': k, 'log': 'não baixado'})
+            continue
+        L = _linhas_do_dia(b)
+        iv = next((i for i, (h, m) in enumerate(L) if m == MSG_VOTO), None)
+        reg = [i for i, (h, m) in enumerate(L) if re.match(r'^Mesário \d+ registrado', m)]
+        perg = [re.sub(r'\d{6,}', 'N', m) for h, m in (L[:iv] if iv is not None else L) if 'registro de mesários' in m or 'Registrando mesários' in m]
+        out.append({'secao': k, 'votos_no_dia': sum(1 for h, m in L if m == MSG_VOTO), 'primeiro_voto': L[iv][0] if iv is not None else None,
+                    'mesarios_registrados_antes_do_primeiro_voto': sum(1 for i in reg if iv is not None and i < iv),
+                    'mesarios_registrados_no_dia': len(reg), 'primeiro_registro': L[reg[0]][0] if reg else None,
+                    'liberacoes_manuais_no_dia': sum(1 for h, m in L if m == MSG_MAN),
+                    'perguntas_antes_do_primeiro_voto': list(dict.fromkeys(perg))})
+    conf = sum(1 for o in out if o.get('votos_no_dia', 0) >= 20 and o.get('mesarios_registrados_antes_do_primeiro_voto') == 0)
+    res = {'secoes': out, 'conferidas_com_voto_e_sem_registro_antes': conf,
+           'sem_nenhum_registro_no_dia': sum(1 for o in out if o.get('votos_no_dia', 0) >= 20 and o.get('mesarios_registrados_no_dia') == 0)}
+    grava('s2site', res)
+    print(json.dumps(res, ensure_ascii=False, indent=1))
 
 
 def pais():
@@ -376,4 +454,4 @@ def pais():
 
 
 if __name__ == '__main__':
-    {'amostra': amostra, 'pais': pais}[sys.argv[1]]()
+    {'amostra': amostra, 'pais': pais, 's2site': s2site}[sys.argv[1]]()

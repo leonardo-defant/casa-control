@@ -38,7 +38,7 @@ D3. Título repetido = o mesmo N registrado em duas ou mais seções (chave UF|m
 D4. Fuso para comparar horas entre UFs: AC -2; AM, RR, RO, MT e MS -1; demais 0 (horas de Brasília). O oeste do AM
     usa a hora do AC; pares que cruzem esse limite ficam marcados. Dentro da mesma UF não há correção.
 D5. Fluxos: o registro diz "um por vez". A velocidade medida no cdn em 30/11 foi de 1,8 MB/s; um fluxo só levaria
-    mais de 30 horas para os 56 pacotes. Uso 3 fluxos ao mesmo tempo, em pacotes diferentes (até 12: a velocidade medida foi de
+    mais de 30 horas para os 56 pacotes. Uso 3 fluxos ao mesmo tempo, em pacotes diferentes (até 12, e 13 na última hora, com GO e SC do 2º turno em duas fatias: a velocidade medida foi de
     0,9 MB/s por fluxo, sem cair com mais fluxos; os pacotes de SP e MG são lidos em fatias). É DESVIO do registro e sai como tal no resultado. Ordem: primeiro os
     pacotes dos casos citados (PA, SP, BA e RJ no 1º turno; BA no 2º).
 D6. Dígito verificador do título (para M7): os 8 primeiros dígitos com pesos 2 a 9, módulo 11; o segundo com os dois
