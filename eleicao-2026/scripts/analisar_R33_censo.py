@@ -48,6 +48,34 @@ E10. ESCRITO DEPOIS DE VER O PRIMEIRO CASO (Bragança e Rio Maria, pelos logs do
     dígito tirado e outro posto entre os 8 primeiros).
 E9. Cobertura: enquanto nem todos os pacotes foram lidos, toda contagem vale para as UFs e turnos lidos e isso é
     dito no resultado. Repetição entre UFs só é contada entre UFs lidas no mesmo turno.
+
+DECISÕES E11 A E13: ESCRITAS DEPOIS DO CENSO PARCIAL (14 UFs nos dois turnos, 30/11 04:50 UTC) E ANTES DE ABRIR OS
+LOGS DOS CASOS DE M5 E DE RODAR AS CONTAS NOVAS. São pós-resultado e saem marcadas como exploratórias.
+E11. M5 pela letra deu SINAL DURO no parcial: 6 títulos aparecem como "eleitor da seção" em duas seções no mesmo
+    turno, todos dentro de um município. O critério supunha que um título só está no cadastro de uma urna. As
+    mensagens da própria urna põem a suposição em dúvida: existem "Eleitor impedido - eleitor convocado pela Justiça
+    Eleitoral" e "Eleitor impedido - solicitou voto em trânsito", ou seja, a urna de origem continua com o eleitor
+    que foi deslocado. M5 continua relatado pela letra. À parte, cada caso é aberto (log inteiro das duas seções nos
+    dois turnos, pelo site) e classificado pelo que o log mostra:
+    (a) mesma pessoa nas duas, pela digital: "Realizada a conferência da biometria" nas duas seções;
+    (b) compatível com uma pessoa só: não é (a), as duas seções são do mesmo município e os registros não coincidem
+        no tempo (menor diferença entre linhas de registro de 60 s ou mais no mesmo local; 600 s ou mais em locais
+        diferentes);
+    (c) não explicado: o resto.
+    Relato também as fases em cada seção, se o título volta no outro turno e se a mensagem "Eleitor impedido -
+    eleitor convocado pela Justiça Eleitoral" aparece no log de alguma das duas seções no dia.
+E12. M9b por classe. O q (parcela dos vizinhos válidos de um título real que são título de mesário registrado no
+    mesmo turno) é separado por onde está o vizinho achado em relação à seção do título sorteado: mesmo local, mesmo
+    município, outro município da mesma UF, outra UF. Esperado entre municípios = erros de tecla identificados
+    (T2/2) x q entre municípios; comparo com os pares entre municípios em que um lado é erro identificado. Conto
+    também, em todas as classes, os títulos repetidos em que um lado é erro identificado.
+E13. Tabela dos pares entre municípios (todos, um por linha, sem número de título): mesma zona eleitoral ou não;
+    de cada lado, fases registradas nos dois turnos, eleitor da seção, digital, liberações, e a distância de edição
+    até o título mais próximo da mesa da seção que nunca foi registrado na mesma fase (até 4). Tipos:
+    (1) mesma zona eleitoral; (2) erro de tecla identificado (regra ajustada, distância até 2) em um lado;
+    (3) um lado da casa (eleitor da seção ou 3 fases ou mais) e o outro avulso (1 ou 2 fases, sem par);
+    (4) os dois avulsos; (5) os dois da casa. Um par entra no primeiro tipo que servir, nesta ordem: 2, 1, 5, 3, 4.
+    Números de preenchimento (E7): descrevo um a um por seção, fase e hora, sem o número.
 """
 import array, collections, glob, gzip, hashlib, io, json, math, os, random, sys, zipfile
 
