@@ -103,6 +103,15 @@ E16. Escrita antes de rodar. M6 (registrado) mede a mudança entre os turnos nas
     diferentes; números de preenchimento fora) e quatro medidas: mudança da fatia de Lula, mudança do
     comparecimento, fatia de Lula no 2º turno e comparecimento no 2º turno (níveis). Mesmos limiares de M6.
     Exploratório.
+E17. Escrita antes de rodar. Pergunta do vídeo: "o que mais o sistema aceita sem conferir?". Hipótese: se houvesse
+    voto lançado pela mesa onde ninguém da mesa foi conferido, as seções com mesa sem nenhum membro conferido
+    teriam mais comparecimento e mais voto em Lula que as vizinhas de prédio. Tratada = seção do 2º turno em que
+    nenhum mesário registrado é eleitor da seção com a digital conferida ("Realizada a conferência"). Controle =
+    seções do mesmo local com pelo menos um membro conferido. Efeito fixo de local, erro agrupado por local.
+    Medidas: fatia de Lula e comparecimento no 2º turno e as mudanças entre os turnos. SINAL se a fatia de Lula ou
+    o comparecimento for 1,0 ponto ou mais maior nas tratadas, com 3 erros-padrão; SEM SINAL se a diferença for
+    menor que 0,5 em módulo com efeito mínimo detectável até 1,0. Relato também as liberações por mesário por 100
+    votos nos dois grupos. Exploratório.
 """
 import array, collections, glob, gzip, hashlib, io, json, math, os, random, sys, zipfile
 
@@ -1172,6 +1181,34 @@ def casos():
                 res[nm] = {'diferenca': b_, 'ep': ep, 'emd_2,8ep': 2.8 * ep, 'leitura': lei}
         e16[nome] = res
     R['E16_efeito_no_voto'] = e16
+    # ---------------- E17: mesa sem nenhum membro conferido x voto
+    lin17 = []
+    for k, s in base.items():
+        if k.split('|')[0] not in ambos or '1' not in s or '2' not in s or k not in mesa['2t'] or not mesa['2t'][k]:
+            continue
+        a, b = s['1'], s['2']
+        if a['L'] + a['R'] < 20 or b['L'] + b['R'] < 20 or not a.get('apt') or not b.get('apt'):
+            continue
+        u = mesa['2t'][k]
+        semconf = not any(x[1] == 1 and x[2] == 1 for x in u.values())
+        f2 = 100 * b['L'] / (b['L'] + b['R']); f1 = 100 * a['L'] / (a['L'] + a['R'])
+        c2 = 100 * b['comp'] / b['apt']; c1 = 100 * a['comp'] / a['apt']
+        libs = 100 * sum(x[4] for x in u.values()) / max(1, onde['2t'][k][2])
+        lin17.append((lib.chave_local(k, b), semconf, f2, c2, f2 - f1, c2 - c1, libs))
+    cnt = collections.Counter(l[0] for l in lin17); cnt_t = collections.Counter(l[0] for l in lin17 if l[1])
+    sub = [l for l in lin17 if 0 < cnt_t[l[0]] < cnt[l[0]]]
+    e17 = {'secoes_no_total': len(lin17), 'sem_nenhum_membro_conferido_no_total': sum(1 for l in lin17 if l[1]),
+           'secoes_tratadas': sum(1 for l in sub if l[1]), 'secoes_de_controle': sum(1 for l in sub if not l[1]), 'locais': len({l[0] for l in sub})}
+    if e17['secoes_tratadas'] >= 5:
+        for nm, ci in (('fatia_de_Lula_no_2t_pontos', 2), ('comparecimento_no_2t_pontos', 3), ('mudanca_da_fatia_de_Lula_pontos', 4),
+                       ('mudanca_do_comparecimento_pontos', 5), ('liberacoes_por_mesario_por_100_votos', 6)):
+            f = lib.fe_ols([l[ci] for l in sub], [1.0 if l[1] else 0.0 for l in sub], [l[0] for l in sub], nomes=['tratada'])
+            b_, ep = f['coef']['tratada'], f['ep']['tratada']
+            lei = 'SINAL' if (b_ >= 1.0 and b_ >= 3 * ep) else ('SEM PODER' if 2.8 * ep > 1.0 else ('SEM SINAL' if abs(b_) < 0.5 else 'INCONCLUSIVO'))
+            e17[nm] = {'diferenca': b_, 'ep': ep, 'emd_2,8ep': 2.8 * ep, 'leitura': lei if 'liberacoes' not in nm else 'descritivo'}
+        e17['media_de_liberacoes_por_100_votos'] = {'tratadas': sum(l[6] for l in sub if l[1]) / max(1, e17['secoes_tratadas']),
+                                                    'controle': sum(l[6] for l in sub if not l[1]) / max(1, e17['secoes_de_controle'])}
+    R['E17_mesa_sem_conferencia_x_voto'] = e17
     # ---------------- E11: casos de M5
     m5 = {}
     for tn in ('1t', '2t'):
