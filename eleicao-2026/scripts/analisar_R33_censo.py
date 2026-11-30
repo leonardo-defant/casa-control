@@ -6,7 +6,11 @@ Este arquivo foi escrito enquanto os pacotes eram lidos, ANTES de qualquer conta
 Uso:
   python3 -I scripts/analisar_R33_censo.py m1site      casos citados pelos logs baixados do site (segundo caminho)
   python3 -I scripts/analisar_R33_censo.py censo        tudo o que já foi lido dos pacotes; grava o json de trabalho
-  python3 -I scripts/analisar_R33_censo.py relatorio    grava resultados/R33_mesarios_repetidos.json
+  python3 -I scripts/analisar_R33_censo.py fichas       fichas dos casos citados e conferência site x pacote
+  python3 -I scripts/analisar_R33_censo.py casos        E11, E12, E13, E15 e E16 (exploratório); grava a lista de seções a baixar do site
+  python3 -I scripts/analisar_R33_censo.py m5site       E11: mensagens de eleitor impedido nos logs inteiros dos casos de M5
+  python3 -I scripts/analisar_R33_censo.py e12b         E14: esperado pelo acaso casado com o tipo de erro
+  python3 -I scripts/analisar_R33_censo.py relatorio    grava resultados/R33_mesarios_repetidos.json (sem números de título)
 
 DECISÕES ACRESCENTADAS AQUI (antes de contar)
 E1. Unidade = (turno, seção, título) com pelo menos uma linha "registrado" ou "já registrado" no dia (D2). Hora = o
@@ -1459,6 +1463,33 @@ def e12b():
     return out
 
 
+def relatorio():
+    """Junta censo, casos e fichas em resultados/R33_mesarios_repetidos.json. Confere que nenhum número de título vai junto."""
+    import re
+    R = {'registro': 'Adendo 33, commit 26e8b09 (30/11/2026 00:35:06 UTC)',
+         'nota': 'Nenhum número de título neste arquivo: seção, hora, contagens e pseudônimo (10 hex de SHA-256 com sal local).',
+         'censo': json.load(open(TRAB + '/saida/censo.json')), 'casos_exploratorio': json.load(open(TRAB + '/saida/casos.json'))}
+    if os.path.exists(TRAB + '/saida/fichas.json'):
+        R['fichas_dos_casos_citados'] = json.load(open(TRAB + '/saida/fichas.json'))
+    # exemplos longos de M9 ficam em 40 por turno; nada mais é cortado
+    txt = json.dumps(R, ensure_ascii=False, indent=1)
+    # conferência: nenhuma sequência de 8 a 13 dígitos do arquivo pode ser um título lido dos logs
+    tits = set()
+    for turno, uf in pacotes_prontos():
+        for parte, r in ler_extrato(turno, uf):
+            for g in r.get('reg', []):
+                tits.add(g[1].zfill(12))
+            for tit in r.get('hb', {}):
+                tits.add(tit.zfill(12))
+    achou = [s for s in set(re.findall(r'(?<!\d)\d{8,13}(?!\d)', txt)) if s.zfill(12) in tits]
+    if achou:
+        raise SystemExit(f'ERRO: {len(achou)} sequências do relatório coincidem com títulos lidos; nada gravado')
+    dest = RAIZ + '/resultados/R33_mesarios_repetidos.json'
+    with open(dest, 'w') as f:
+        f.write(txt)
+    A.P('gravado', dest, len(txt) // 1024, 'kB;', len(tits), 'títulos conferidos, nenhum no arquivo')
+
+
 _CACHE_UF = {}
 
 
@@ -1502,5 +1533,7 @@ if __name__ == '__main__':
         m5site()
     elif cmd == 'e12b':
         e12b()
+    elif cmd == 'relatorio':
+        relatorio()
     else:
         raise SystemExit('comando desconhecido: ' + cmd)
