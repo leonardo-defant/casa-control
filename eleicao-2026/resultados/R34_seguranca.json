@@ -1,0 +1,939 @@
+{
+ "registro": "Adendo 34, commit 0b861db (30/11/2026 05:45:35 UTC)",
+ "nota": "Nenhum número de título neste arquivo.",
+ "pais": {
+  "cobertura": {
+   "1t": [
+    "AC",
+    "AL",
+    "AM",
+    "AP",
+    "BA",
+    "CE",
+    "DF",
+    "ES",
+    "GO",
+    "MA",
+    "MG",
+    "MS",
+    "MT",
+    "PA",
+    "PB",
+    "PE",
+    "PI",
+    "PR",
+    "RJ",
+    "RN",
+    "RO",
+    "RR",
+    "RS",
+    "SC",
+    "SE",
+    "SP",
+    "TO",
+    "ZZ"
+   ],
+   "2t": [
+    "AC",
+    "AL",
+    "AM",
+    "AP",
+    "BA",
+    "CE",
+    "DF",
+    "ES",
+    "GO",
+    "MA",
+    "MG",
+    "MS",
+    "MT",
+    "PA",
+    "PB",
+    "PE",
+    "PI",
+    "PR",
+    "RJ",
+    "RN",
+    "RO",
+    "RR",
+    "RS",
+    "SC",
+    "SE",
+    "SP",
+    "TO",
+    "ZZ"
+   ]
+  },
+  "S2_urna_vota_sem_mesario_registrado": {
+   "1t": {
+    "secoes_com_20_votos_ou_mais_sem_mesario_registrado": 204,
+    "votos_nessas_secoes": 44784,
+    "exemplos_sem_mesario": [
+     [
+      "PE|25992|51|57",
+      356
+     ],
+     [
+      "PE|26271|18|259",
+      333
+     ],
+     [
+      "RS|87408|94|245",
+      333
+     ],
+     [
+      "RS|87602|29|145",
+      318
+     ],
+     [
+      "PA|4650|6|91",
+      314
+     ],
+     [
+      "PA|4014|7|121",
+      310
+     ],
+     [
+      "PE|24570|118|288",
+      310
+     ],
+     [
+      "MG|41238|333|144",
+      306
+     ],
+     [
+      "PE|25836|26|130",
+      306
+     ],
+     [
+      "AM|2259|8|65",
+      304
+     ],
+     [
+      "MT|98892|40|44",
+      304
+     ],
+     [
+      "BA|35939|95|116",
+      302
+     ],
+     [
+      "SP|71838|407|475",
+      302
+     ],
+     [
+      "PE|23531|23|3",
+      301
+     ],
+     [
+      "RJ|58335|200|105",
+      301
+     ]
+    ],
+    "secoes_com_voto_antes_do_primeiro_registro": 9608,
+    "votos_antes_do_primeiro_registro": 1649173,
+    "secoes_com_10_votos_ou_mais_antes": 8709,
+    "exemplos_voto_antes (secao, votos, votos antes, primeiro voto, primeiro registro)": [
+     [
+      "PA|4855|31|87",
+      434,
+      434,
+      "08:04:09",
+      "22:27:32"
+     ],
+     [
+      "AM|2917|22|72",
+      389,
+      389,
+      "06:11:59",
+      "20:27:44"
+     ],
+     [
+      "AL|27855|54|373",
+      382,
+      382,
+      "08:03:16",
+      "19:15:33"
+     ],
+     [
+      "AL|27855|54|358",
+      378,
+      378,
+      "08:06:50",
+      "20:27:07"
+     ],
+     [
+      "BA|38490|19|353",
+      377,
+      377,
+      "08:02:42",
+      "17:30:11"
+     ],
+     [
+      "RJ|60011|24|739",
+      375,
+      375,
+      "08:03:02",
+      "18:41:15"
+     ],
+     [
+      "AL|27855|33|316",
+      365,
+      365,
+      "08:04:52",
+      "18:36:53"
+     ],
+     [
+      "BA|38490|12|389",
+      365,
+      365,
+      "08:08:28",
+      "18:23:04"
+     ],
+     [
+      "BA|38490|12|283",
+      365,
+      365,
+      "08:01:46",
+      "17:55:52"
+     ],
+     [
+      "RJ|60011|230|128",
+      364,
+      364,
+      "08:04:45",
+      "19:03:31"
+     ],
+     [
+      "BA|38490|17|380",
+      362,
+      362,
+      "08:04:43",
+      "18:08:42"
+     ],
+     [
+      "PR|74446|156|201",
+      362,
+      362,
+      "08:01:44",
+      "18:14:10"
+     ],
+     [
+      "BA|38490|18|199",
+      361,
+      361,
+      "08:02:04",
+      "17:18:36"
+     ],
+     [
+      "PA|4553|86|82",
+      359,
+      359,
+      "08:03:17",
+      "19:07:19"
+     ],
+     [
+      "MG|41238|333|255",
+      358,
+      358,
+      "08:02:12",
+      "18:08:26"
+     ]
+    ],
+    "secoes_com_20_votos_ou_mais": 499139,
+    "leitura": "CONFIRMADA (falta conferir no log inteiro)"
+   },
+   "2t": {
+    "secoes_com_20_votos_ou_mais_sem_mesario_registrado": 89,
+    "votos_nessas_secoes": 20688,
+    "exemplos_sem_mesario": [
+     [
+      "BA|38490|17|416",
+      369
+     ],
+     [
+      "AM|2755|22|81",
+      362
+     ],
+     [
+      "BA|33065|52|115",
+      357
+     ],
+     [
+      "MG|41238|333|144",
+      340
+     ],
+     [
+      "BA|37818|181|277",
+      321
+     ],
+     [
+      "BA|38113|112|308",
+      315
+     ],
+     [
+      "PA|5819|87|10",
+      314
+     ],
+     [
+      "RS|86673|94|121",
+      314
+     ],
+     [
+      "RN|18236|16|78",
+      312
+     ],
+     [
+      "BA|36510|46|104",
+      303
+     ],
+     [
+      "PB|20516|70|444",
+      302
+     ],
+     [
+      "RS|88153|163|1",
+      302
+     ],
+     [
+      "PA|5754|79|122",
+      301
+     ],
+     [
+      "PE|25992|51|68",
+      300
+     ],
+     [
+      "BA|33731|59|193",
+      299
+     ]
+    ],
+    "secoes_com_voto_antes_do_primeiro_registro": 4183,
+    "votos_antes_do_primeiro_registro": 607439,
+    "secoes_com_10_votos_ou_mais_antes": 3629,
+    "exemplos_voto_antes (secao, votos, votos antes, primeiro voto, primeiro registro)": [
+     [
+      "MG|41238|37|349",
+      402,
+      402,
+      "08:02:22",
+      "17:01:40"
+     ],
+     [
+      "AL|27855|2|64",
+      394,
+      394,
+      "08:06:55",
+      "17:10:59"
+     ],
+     [
+      "BA|38490|2|430",
+      385,
+      385,
+      "08:01:00",
+      "17:11:35"
+     ],
+     [
+      "MG|41238|28|208",
+      385,
+      385,
+      "08:00:46",
+      "17:01:26"
+     ],
+     [
+      "RJ|60011|122|401",
+      385,
+      385,
+      "08:01:21",
+      "19:02:47"
+     ],
+     [
+      "BA|38490|13|284",
+      384,
+      384,
+      "08:04:55",
+      "17:05:46"
+     ],
+     [
+      "RJ|60011|204|238",
+      382,
+      382,
+      "08:06:08",
+      "19:07:05"
+     ],
+     [
+      "AL|27855|33|233",
+      380,
+      380,
+      "08:00:49",
+      "17:04:37"
+     ],
+     [
+      "BA|38490|7|406",
+      376,
+      376,
+      "08:03:01",
+      "17:08:38"
+     ],
+     [
+      "MG|41238|39|363",
+      372,
+      372,
+      "08:00:54",
+      "17:02:10"
+     ],
+     [
+      "RS|88013|161|150",
+      371,
+      371,
+      "08:01:52",
+      "17:02:32"
+     ],
+     [
+      "BA|33898|94|126",
+      370,
+      370,
+      "08:00:54",
+      "17:00:46"
+     ],
+     [
+      "BA|38490|9|337",
+      369,
+      369,
+      "08:06:40",
+      "17:06:24"
+     ],
+     [
+      "RJ|60011|122|332",
+      369,
+      369,
+      "08:03:37",
+      "19:02:44"
+     ],
+     [
+      "BA|38490|13|290",
+      368,
+      368,
+      "08:04:50",
+      "17:07:08"
+     ]
+    ],
+    "secoes_com_20_votos_ou_mais": 499118,
+    "leitura": "CONFIRMADA (falta conferir no log inteiro)"
+   }
+  },
+  "S3a_quem_autoriza_a_liberacao_manual": {
+   "1t": {
+    "liberacoes_atribuidas_a_mesario": 5124672,
+    "votos_nos_logs": 125275244,
+    "liberacoes_por_100_votos": 4.0907300088754965,
+    "por_situacao_do_numero": {
+     "não é eleitor da seção (sem conferência nenhuma)": {
+      "liberacoes": 2945884,
+      "pct": 57.48434241254855,
+      "registros": 1331624
+     },
+     "mesário conferido (eleitor da seção, digital conferida)": {
+      "liberacoes": 1879918,
+      "pct": 36.6836745844417,
+      "registros": 531245
+     },
+     "eleitor da seção, digital não bateu": {
+      "liberacoes": 266727,
+      "pct": 5.20476237308456,
+      "registros": 104689
+     },
+     "eleitor da seção, sem linha de conferência": {
+      "liberacoes": 26148,
+      "pct": 0.5102375332509086,
+      "registros": 17661
+     },
+     "número comprovadamente errado": {
+      "liberacoes": 5995,
+      "pct": 0.11698309667428472,
+      "registros": 4320
+     },
+     "sem linha de eleitor da seção": {
+      "liberacoes": 0,
+      "pct": 0.0,
+      "registros": 4728
+     }
+    },
+    "liberacoes_por_titulo_nao_registrado": 7
+   },
+   "2t": {
+    "liberacoes_atribuidas_a_mesario": 5841991,
+    "votos_nos_logs": 128235724,
+    "liberacoes_por_100_votos": 4.555665783116724,
+    "por_situacao_do_numero": {
+     "não é eleitor da seção (sem conferência nenhuma)": {
+      "liberacoes": 3362044,
+      "pct": 57.549626488640605,
+      "registros": 1341308
+     },
+     "mesário conferido (eleitor da seção, digital conferida)": {
+      "liberacoes": 2144333,
+      "pct": 36.70551700610289,
+      "registros": 526659
+     },
+     "eleitor da seção, digital não bateu": {
+      "liberacoes": 298332,
+      "pct": 5.106683663155249,
+      "registros": 99525
+     },
+     "eleitor da seção, sem linha de conferência": {
+      "liberacoes": 31600,
+      "pct": 0.5409114803497643,
+      "registros": 17273
+     },
+     "número comprovadamente errado": {
+      "liberacoes": 5682,
+      "pct": 0.09726136175149876,
+      "registros": 3837
+     },
+     "sem linha de eleitor da seção": {
+      "liberacoes": 0,
+      "pct": 0.0,
+      "registros": 4722
+     }
+    },
+    "liberacoes_por_titulo_nao_registrado": 22
+   }
+  },
+  "G4a_digital_do_mesario_eleitor_da_secao_nos_dois_turnos": {
+   "bateu_nos_dois": 462334,
+   "bateu_no_1t_nao_no_2t": 43652,
+   "nao_no_1t_bateu_no_2t": 46706,
+   "nao_bateu_em_nenhum": 49612,
+   "taxa_de_nao_bater_no_2t": 0.15484539368823716,
+   "taxa_de_nao_bater_no_2t_entre_os_que_nao_bateram_no_1t": 0.5150854461263731,
+   "taxa_de_nao_bater_no_2t_entre_os_que_bateram_no_1t": 0.08627116165269395
+  },
+  "G4c_fases_dos_numeros_errados": {
+   "1t": {
+    "P": 1811,
+    "A": 2286,
+    "AP": 8,
+    "D": 194,
+    "DP": 11,
+    "AD": 2
+   },
+   "2t": {
+    "A": 2032,
+    "P": 1619,
+    "D": 159,
+    "AD": 2,
+    "DP": 15,
+    "AP": 6
+   }
+  },
+  "S8_marca_de_abuso": {
+   "secoes": 499099,
+   "UFs": [
+    "AC",
+    "AL",
+    "AM",
+    "AP",
+    "BA",
+    "CE",
+    "DF",
+    "ES",
+    "GO",
+    "MA",
+    "MG",
+    "MS",
+    "MT",
+    "PA",
+    "PB",
+    "PE",
+    "PI",
+    "PR",
+    "RJ",
+    "RN",
+    "RO",
+    "RR",
+    "RS",
+    "SC",
+    "SE",
+    "SP",
+    "TO",
+    "ZZ"
+   ],
+   "dp_da_variacao_das_liberacoes_nao_conferidas_por_100_aptos": 2.601906698884107,
+   "votos_de_Lula_por_100_aptos": {
+    "por_liberacao_conferida": 0.01856133559037557,
+    "ep_conferida": 0.0017308587028267187,
+    "diferenca_da_nao_conferida": -0.0020582844676341836,
+    "ep": 0.0017102882779634738,
+    "emd_2,8ep": 0.004788807178297726,
+    "leitura": "SEM SINAL",
+    "n": 477027,
+    "locais": 72536
+   },
+   "comparecimento_por_100_aptos": {
+    "por_liberacao_conferida": 0.03927038605209566,
+    "ep_conferida": 0.0017001359446798157,
+    "diferenca_da_nao_conferida": 0.0013690665115428805,
+    "ep": 0.0017008381639164122,
+    "emd_2,8ep": 0.004762346858965954,
+    "leitura": "SEM SINAL",
+    "n": 477027,
+    "locais": 72536
+   },
+   "votos_de_Flavio_por_100_aptos": {
+    "por_liberacao_conferida": 0.014719139597457234,
+    "ep_conferida": 0.001518581047690934,
+    "diferenca_da_nao_conferida": -0.00020669644898648281,
+    "ep": 0.0015117692821573182,
+    "emd_2,8ep": 0.004232953990040491,
+    "leitura": "espelho",
+    "n": 477027,
+    "locais": 72536
+   }
+  }
+ },
+ "amostra": {
+  "secoes_sorteadas": 400,
+  "logs_lidos": 400,
+  "sem_log": [],
+  "votos_no_log": 103075,
+  "comparecimento_na_base": 103075,
+  "votos_sem_atendimento_antes": 0,
+  "comparecimento_do_2t_no_pais": 128236074,
+  "S7_quadro_por_canal": {
+   "B": {
+    "votos_na_amostra": 89883,
+    "parcela_dos_votos_pct": 87.20155226776619,
+    "ep_pct": 0.45636806876295694,
+    "projecao_no_pais": 111823847,
+    "intervalo_95": [
+     110676799,
+     112970895
+    ]
+   },
+   "S": {
+    "votos_na_amostra": 6275,
+    "parcela_dos_votos_pct": 6.087800145525104,
+    "ep_pct": 0.43192265627693177,
+    "projecao_no_pais": 7806756,
+    "intervalo_95": [
+     6721150,
+     8892362
+    ]
+   },
+   "MI": {
+    "votos_na_amostra": 4655,
+    "parcela_dos_votos_pct": 4.516129032258064,
+    "ep_pct": 0.16497594703595622,
+    "projecao_no_pais": 5791307,
+    "intervalo_95": [
+     5376652,
+     6205962
+    ]
+   },
+   "DG": {
+    "votos_na_amostra": 994,
+    "parcela_dos_votos_pct": 0.9643463497453311,
+    "ep_pct": 0.09019081595533208,
+    "projecao_no_pais": 1236640,
+    "intervalo_95": [
+     1009952,
+     1463328
+    ]
+   },
+   "OR": {
+    "votos_na_amostra": 1268,
+    "parcela_dos_votos_pct": 1.2301722047053116,
+    "ep_pct": 0.12397784717881166,
+    "projecao_no_pais": 1577525,
+    "intervalo_95": [
+     1265915,
+     1889134
+    ]
+   },
+   "MX": {
+    "votos_na_amostra": 0,
+    "parcela_dos_votos_pct": 0.0,
+    "ep_pct": 0.0,
+    "projecao_no_pais": 0,
+    "intervalo_95": [
+     0,
+     0
+    ]
+   },
+   "X": {
+    "votos_na_amostra": 0,
+    "parcela_dos_votos_pct": 0.0,
+    "ep_pct": 0.0,
+    "projecao_no_pais": 0,
+    "intervalo_95": [
+     0,
+     0
+    ]
+   },
+   "MI por mesário conferido": {
+    "votos_na_amostra": 1595,
+    "parcela_dos_votos_pct": 1.547416929420325,
+    "ep_pct": 0.1293841010388607,
+    "projecao_no_pais": 1984347,
+    "intervalo_95": [
+     1659149,
+     2309544
+    ]
+   },
+   "MI por eleitor da seção com digital não conferida": {
+    "votos_na_amostra": 346,
+    "parcela_dos_votos_pct": 0.33567790443851564,
+    "ep_pct": 0.07543987814589269,
+    "projecao_no_pais": 430460,
+    "intervalo_95": [
+     240848,
+     620073
+    ]
+   },
+   "MI por número que não é de eleitor da seção": {
+    "votos_na_amostra": 2714,
+    "parcela_dos_votos_pct": 2.633034198399224,
+    "ep_pct": 0.16191036541112747,
+    "projecao_no_pais": 3376500,
+    "intervalo_95": [
+     2969550,
+     3783450
+    ]
+   },
+   "MI por número não registrado": {
+    "votos_na_amostra": 0,
+    "parcela_dos_votos_pct": 0.0,
+    "ep_pct": 0.0,
+    "projecao_no_pais": 0,
+    "intervalo_95": [
+     0,
+     0
+    ]
+   }
+  },
+  "S3b_digital_gravada_ou_nova_termina_em_habilitacao": {
+   "DG habilitado=True": 994,
+   "OR habilitado=True": 1268
+  },
+  "S4_tentativas_erradas_antes_da_habilitacao (6 = 6 ou mais)": {
+   "manual": {
+    "0": 6720,
+    "1": 174,
+    "2": 20,
+    "3": 2,
+    "4": 1,
+    "6": 1
+   },
+   "S": {
+    "0": 6193,
+    "1": 82
+   }
+  },
+  "S4_maximo_de_tentativas_erradas_com_habilitacao": 7,
+  "S4_habilitacoes_depois_de_5_ou_mais_erradas": 1,
+  "S5_pedidos_de_digital_de_mesario_em_atendimentos_S": 0,
+  "S6_suspensao": {
+   "atendimentos com suspensão": 4,
+   "com voto computado": 1
+  },
+  "S6_votos_nulos_atribuidos_por_suspensao": {
+   "Presidente": 1
+  },
+  "cancelamentos": {
+   "cancelamentos: Habilitação cancelada durante confirmação de dado do eleitor": 385,
+   "cancelamentos: Habilitação cancelada durante reconhecimento biométrico": 106,
+   "cancelamentos: Habilitação cancelada durante a captura de digital do mesário": 49
+  },
+  "secoes_com_mesa_sem_nenhum_conferido": 147,
+  "S9_encerramento": {
+   "total": 402,
+   "por_numero_que_nao_e_de_eleitor_da_secao": 258,
+   "dv_valido": 402,
+   "por_mesario_conferido": 103,
+   "por_eleitor_da_secao_sem_conferencia": 39,
+   "nao_registrado": 2
+  },
+  "S3b_DG_parcela_habilitada": 1.0,
+  "S3b_OR_parcela_habilitada": 1.0,
+  "S3b_leitura": "FALHA CONFIRMADA: a digital do mesário não barra a liberação",
+  "S4_leitura": "SEM LIMITE VISÍVEL",
+  "comparacao_com_o_Adendo_24": {
+   "B": {
+    "adendo24_pct": 87.56,
+    "amostra_pct": 87.20155226776619,
+    "diferenca_relativa": -0.004093738376356959
+   },
+   "MI": {
+    "adendo24_pct": 4.97,
+    "amostra_pct": 4.516129032258064,
+    "diferenca_relativa": -0.0913221263062245
+   },
+   "DG": {
+    "adendo24_pct": 1.29,
+    "amostra_pct": 0.9643463497453311,
+    "diferenca_relativa": -0.25244469011989845
+   },
+   "OR": {
+    "adendo24_pct": 1.1,
+    "amostra_pct": 1.2301722047053116,
+    "diferenca_relativa": 0.1183383679139196
+   },
+   "S": {
+    "adendo24_pct": 5.08,
+    "amostra_pct": 6.087800145525104,
+    "diferenca_relativa": 0.19838585541832754
+   }
+  }
+ },
+ "s2site": {
+  "secoes": [
+   {
+    "secao": "BA|38490|17|416",
+    "votos_no_dia": 369,
+    "primeiro_voto": "08:01:12",
+    "mesarios_registrados_antes_do_primeiro_voto": 0,
+    "mesarios_registrados_no_dia": 0,
+    "primeiro_registro": null,
+    "liberacoes_manuais_no_dia": 25,
+    "perguntas_antes_do_primeiro_voto": [
+     "Operador indagado se ocorrerá registro de mesários",
+     "Operador cancelou o registro de mesários",
+     "Operador encerrou ciclo de registro de mesários"
+    ]
+   },
+   {
+    "secao": "AM|2755|22|81",
+    "votos_no_dia": 362,
+    "primeiro_voto": "06:01:26",
+    "mesarios_registrados_antes_do_primeiro_voto": 0,
+    "mesarios_registrados_no_dia": 0,
+    "primeiro_registro": null,
+    "liberacoes_manuais_no_dia": 15,
+    "perguntas_antes_do_primeiro_voto": [
+     "Operador indagado se ocorrerá registro de mesários",
+     "Operador cancelou o registro de mesários",
+     "Operador encerrou ciclo de registro de mesários"
+    ]
+   },
+   {
+    "secao": "BA|33065|52|115",
+    "votos_no_dia": 357,
+    "primeiro_voto": "08:01:11",
+    "mesarios_registrados_antes_do_primeiro_voto": 0,
+    "mesarios_registrados_no_dia": 0,
+    "primeiro_registro": null,
+    "liberacoes_manuais_no_dia": 54,
+    "perguntas_antes_do_primeiro_voto": [
+     "Operador indagado se ocorrerá registro de mesários",
+     "Operador confirmou o registro de mesários",
+     "Registrando mesários antes da votação",
+     "Operador encerrou ciclo de registro de mesários"
+    ]
+   },
+   {
+    "secao": "MG|41238|333|144",
+    "votos_no_dia": 340,
+    "primeiro_voto": "08:01:48",
+    "mesarios_registrados_antes_do_primeiro_voto": 0,
+    "mesarios_registrados_no_dia": 0,
+    "primeiro_registro": null,
+    "liberacoes_manuais_no_dia": 18,
+    "perguntas_antes_do_primeiro_voto": [
+     "Operador indagado se ocorrerá registro de mesários",
+     "Operador cancelou o registro de mesários",
+     "Operador encerrou ciclo de registro de mesários"
+    ]
+   },
+   {
+    "secao": "BA|37818|181|277",
+    "votos_no_dia": 321,
+    "primeiro_voto": "08:05:55",
+    "mesarios_registrados_antes_do_primeiro_voto": 0,
+    "mesarios_registrados_no_dia": 0,
+    "primeiro_registro": null,
+    "liberacoes_manuais_no_dia": 52,
+    "perguntas_antes_do_primeiro_voto": [
+     "Operador indagado se ocorrerá registro de mesários",
+     "Operador cancelou o registro de mesários",
+     "Operador encerrou ciclo de registro de mesários"
+    ]
+   },
+   {
+    "secao": "MG|41238|37|349",
+    "votos_no_dia": 402,
+    "primeiro_voto": "08:02:22",
+    "mesarios_registrados_antes_do_primeiro_voto": 0,
+    "mesarios_registrados_no_dia": 4,
+    "primeiro_registro": "17:01:46",
+    "liberacoes_manuais_no_dia": 13,
+    "perguntas_antes_do_primeiro_voto": [
+     "Operador indagado se ocorrerá registro de mesários",
+     "Operador confirmou o registro de mesários",
+     "Registrando mesários antes da votação",
+     "Operador encerrou ciclo de registro de mesários"
+    ]
+   },
+   {
+    "secao": "AL|27855|2|64",
+    "votos_no_dia": 394,
+    "primeiro_voto": "08:06:55",
+    "mesarios_registrados_antes_do_primeiro_voto": 0,
+    "mesarios_registrados_no_dia": 1,
+    "primeiro_registro": "17:11:15",
+    "liberacoes_manuais_no_dia": 22,
+    "perguntas_antes_do_primeiro_voto": [
+     "Operador indagado se ocorrerá registro de mesários",
+     "Operador cancelou o registro de mesários",
+     "Operador encerrou ciclo de registro de mesários"
+    ]
+   },
+   {
+    "secao": "BA|38490|2|430",
+    "votos_no_dia": 385,
+    "primeiro_voto": "08:01:00",
+    "mesarios_registrados_antes_do_primeiro_voto": 0,
+    "mesarios_registrados_no_dia": 4,
+    "primeiro_registro": "17:11:40",
+    "liberacoes_manuais_no_dia": 19,
+    "perguntas_antes_do_primeiro_voto": [
+     "Operador indagado se ocorrerá registro de mesários",
+     "Operador cancelou o registro de mesários",
+     "Operador encerrou ciclo de registro de mesários"
+    ]
+   },
+   {
+    "secao": "MG|41238|28|208",
+    "votos_no_dia": 385,
+    "primeiro_voto": "08:00:46",
+    "mesarios_registrados_antes_do_primeiro_voto": 0,
+    "mesarios_registrados_no_dia": 4,
+    "primeiro_registro": "17:01:31",
+    "liberacoes_manuais_no_dia": 19,
+    "perguntas_antes_do_primeiro_voto": [
+     "Operador indagado se ocorrerá registro de mesários",
+     "Operador confirmou o registro de mesários",
+     "Registrando mesários antes da votação",
+     "Operador encerrou ciclo de registro de mesários"
+    ]
+   },
+   {
+    "secao": "RJ|60011|122|401",
+    "votos_no_dia": 385,
+    "primeiro_voto": "08:01:21",
+    "mesarios_registrados_antes_do_primeiro_voto": 0,
+    "mesarios_registrados_no_dia": 4,
+    "primeiro_registro": "19:02:52",
+    "liberacoes_manuais_no_dia": 24,
+    "perguntas_antes_do_primeiro_voto": [
+     "Operador indagado se ocorrerá registro de mesários",
+     "Operador confirmou o registro de mesários",
+     "Registrando mesários antes da votação",
+     "Operador encerrou ciclo de registro de mesários"
+    ]
+   }
+  ],
+  "conferidas_com_voto_e_sem_registro_antes": 10,
+  "sem_nenhum_registro_no_dia": 5
+ }
+}

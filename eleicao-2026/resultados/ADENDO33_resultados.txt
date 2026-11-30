@@ -1,0 +1,229 @@
+ADENDO 33: CHECAGEM DO VÍDEO "O NOVO ESCÂNDALO DO TSE (MESÁRIOS FANTASMAS!)" (RESULTADOS)
+Registro: Adendo 33, commit 26e8b09 (30/11/2026 00:35:06 UTC), antes de abrir qualquer log para este fim. Decisões que
+o registro não fixava: D1 a D7 em scripts/analisar_R33_mesarios.py e E1 a E19 em scripts/analisar_R33_censo.py, cada
+uma em commit anterior à conta. E10 em diante foram escritas depois de ver resultado e valem como exploratórias.
+Vídeo: Paulo Figueiredo Show, https://www.youtube.com/watch?v=8GxZgXavKXA, sobre o achado do procurador Felipe Gimenez
+(MS).
+Dados: os pacotes "arquivos transmitidos para totalização" do TSE (as 27 UFs e o exterior, nos dois turnos), lidos em
+fluxo, 998.354 logs de urna; coordenadas dos locais de votação do TSE; logs inteiros de 2.145 seções pelo site de
+resultados.
+Números: resultados/R33_mesarios_repetidos.json. Nenhum número de título vai para o repositório: seção, hora,
+contagens e pseudônimo.
+Feito por um agente só. Os casos citados foram conferidos por um segundo caminho de dados (o log da seção no site
+contra o pacote).
+A parte de segurança (o que a urna aceita sem conferir e o que isso permite) está em
+resultados/ADENDO34_resultados.txt.
+
+RESUMO
+1. O fato existe. Os casos do vídeo estão nos logs, com as distâncias e os segundos citados. No país, 27 números de
+mesário no 1º turno e 26 no 2º aparecem registrados em dois lugares que uma pessoa não alcançaria (mais de 150 km/h em
+linha reta); 11 e 13 nem de avião.
+2. A tese de segurança do vídeo está certa. Cada um desses casos prova que a urna aceitou, de pelo menos um lado, um
+número que não era de quem digitou. A urna só confere o dígito verificador do número do mesário. A explicação do TSE
+(erro de digitação) é verdadeira para os casos que deu para abrir e confirma a fragilidade em vez de negá-la.
+3. Não há marca de fraude no voto. As seções envolvidas votaram como as vizinhas de prédio, não há log copiado, e a
+quantidade de coincidências é a que os erros de digitação medidos no próprio log produziriam. O teto, lido tudo a
+favor da tese, é 0,27% da margem no 1º turno e 0,22% no 2º.
+
+M1. OS CASOS CITADOS EXISTEM? SIM
+  Bragança e Rio Maria (PA), 1º turno: 786 km em linha reta, menor diferença 2 s (vídeo: 780 km e 2 s). Seções
+  PA|4332|13|344 e PA|5690|60|50.
+  Limeira e São Paulo (SP), 1º turno: 130 km em linha reta, menor diferença 23 s (vídeo: 130 km e 23 s). Seções
+  SP|66397|66|200 e SP|71072|255|478.
+  Porto Seguro e Casa Nova (BA), 2º turno: 805 km em linha reta, menor diferença 22 s (vídeo: 800 km e 22 s). Seções
+  BA|38075|122|643 e BA|34436|66|249.
+  Ribeira do Pombal (BA) e Rio de Janeiro (RJ), 1º turno: 1.442 km em linha reta, menor diferença 148 s (citado pelo
+  procurador como 2 minutos; não está no vídeo). Seções BA|38334|110|40 e RJ|60011|229|53.
+  O que o log mostra em cada um (números trocados por rótulos; fichas em R33_mesarios_repetidos.json):
+  - Bragança e Rio Maria: em Bragança o número é registrado de manhã e no encerramento e libera 2 eleitores. Em Rio
+    Maria aparece só no encerramento, no lugar do quarto mesário da manhã, cujo número está a 2 erros de tecla dele
+    (um dígito a menos e um a mais, 6 posições deslocadas).
+  - Limeira e São Paulo: em Limeira, manhã e encerramento. Em São Paulo, só no encerramento, no lugar de um mesário
+    que é eleitor da seção e teve a digital conferida de manhã, cujo número está a 2 erros de tecla (4 posições).
+  - Porto Seguro e Casa Nova: em Porto Seguro o número é de eleitor da seção e a digital bateu com o cadastro. Em Casa
+    Nova aparece só no encerramento, no lugar de um mesário eleitor da seção, com digital conferida de manhã, cujo
+    número está a 2 erros de tecla (4 posições).
+  - Ribeira do Pombal e Rio: no Rio o número (emitido na Bahia) é de eleitor da seção, manhã e encerramento. Em Pombal
+    aparece só de manhã; a mesma pessoa usou no encerramento e no 2º turno inteiro um número a 2 erros de tecla (8
+    posições).
+  Nos quatro, um lado é o dono do número e o outro é alguém que errou o próprio número. Não é a mesma pessoa em dois
+  lugares: é o mesmo número digitado em dois lugares.
+  Conferência por segundo caminho: 2.145 seções com o extrato do log do site igual ao do pacote, 0 diferentes, 0
+  ausentes do pacote.
+
+E18. A DISTÂNCIA (o ponto do vídeo: uma pessoa não estaria nos dois lugares)
+  1º turno: 396 números registrados em seções de locais diferentes. Impossíveis para uma pessoa: 27 (até de avião:
+  11). Dando 10 minutos de erro de relógio: 15. Seções envolvidas nos impossíveis: 50, com 12.686 votos.
+    Por classe: UFs diferentes | impossível até de avião: 3; mesmo município, locais diferentes | impossível para uma
+    pessoa: 7; mesmo município, locais diferentes | possível: 366; municípios diferentes, mesma UF | duvidoso: 1;
+    municípios diferentes, mesma UF | impossível até de avião: 8; municípios diferentes, mesma UF | impossível para
+    uma pessoa: 9; municípios diferentes, mesma UF | possível: 2.
+  2º turno: 362 números registrados em seções de locais diferentes. Impossíveis para uma pessoa: 26 (até de avião:
+  13). Dando 10 minutos de erro de relógio: 9. Seções envolvidas nos impossíveis: 47, com 12.091 votos.
+    Por classe: UFs diferentes | impossível até de avião: 3; UFs diferentes | impossível para uma pessoa: 1; mesmo
+    município, locais diferentes | duvidoso: 4; mesmo município, locais diferentes | impossível até de avião: 5; mesmo
+    município, locais diferentes | impossível para uma pessoa: 6; mesmo município, locais diferentes | possível: 327;
+    municípios diferentes, mesma UF | duvidoso: 1; municípios diferentes, mesma UF | impossível até de avião: 5;
+    municípios diferentes, mesma UF | impossível para uma pessoa: 6; municípios diferentes, mesma UF | possível: 4.
+  Regra: distância em linha reta entre os dois locais (coordenadas do TSE) dividida pela menor diferença entre
+  presenças do número nas duas seções; impossível acima de 150 km/h com 2 km ou mais; até de avião acima de 900 km/h.
+  Leitura: é a contagem dura da tese de segurança. Não mede fraude; mede quantas vezes a urna aceitou com certeza um
+  número que não era de quem digitou. O piso real é muito maior (ver M9 e o Adendo 34): a maioria dos números errados
+  não coincide com o de outro mesário e por isso não aparece aqui.
+
+M2. CENSO
+  1º turno: 1.994.267 registros (seção e número), 1.986.931 números distintos, 7.168 repetidos em 2 ou mais seções:
+  6.770 no mesmo local de votação, 375 no mesmo município em locais diferentes, 20 entre municípios da mesma UF e 3
+  entre UFs. Seções com repetição entre municípios: 46.
+    Números em 5 ou mais seções: 10 seções em 1 município(s); 8 seções em 1 município(s); 7 seções em 1 município(s);
+    6 seções em 1 município(s); 5 seções em 1 município(s).
+  2º turno: 1.993.324 registros (seção e número), 1.988.375 números distintos, 4.820 repetidos em 2 ou mais seções:
+  4.457 no mesmo local de votação, 343 no mesmo município em locais diferentes, 16 entre municípios da mesma UF e 4
+  entre UFs. Seções com repetição entre municípios: 40.
+    Números em 5 ou mais seções: 5 seções em 1 município(s); 5 seções em 1 município(s).
+  A repetição no mesmo local é, na maior parte, gente de verdade que atende duas salas do mesmo prédio. O que
+  interessa à alegação é a repetição entre locais.
+
+E13. OS PARES ENTRE MUNICÍPIOS, UM A UM (exploratório)
+  1º turno: 23 pares. mesma zona eleitoral: 2; erro de tecla identificado em um lado: 12; um lado da casa, o outro
+  avulso: 7; os dois lados avulsos: 1; os dois lados da casa: 1. Votos das seções do lado avulso ou errado: 6.152;
+  eleitores liberados por esse lado: 40.
+  2º turno: 20 pares. mesma zona eleitoral: 5; erro de tecla identificado em um lado: 8; um lado da casa, o outro
+  avulso: 7. Votos das seções do lado avulso ou errado: 4.884; eleitores liberados por esse lado: 35.
+  Tipos: erro de tecla identificado = na mesa da seção há outro número a até 2 erros de tecla, nunca registrado na
+  mesma fase; mesma zona eleitoral = municípios vizinhos atendidos pelo mesmo cartório; da casa = eleitor da seção ou
+  registrado em 3 fases ou mais nos dois turnos; avulso = 1 ou 2 fases.
+  Nos pares "um lado da casa, o outro avulso" que abri, o dono está comprovado numa cidade (em vários, com a digital
+  conferida) e, na outra, o número aparece uma vez de manhã no lugar de alguém que depois se registra com um número
+  completamente diferente. Não é erro de tecla; é número lido do lugar errado (lista, documento). O log não diz qual.
+  O par "os dois avulsos" do 1º turno (uma seção do RJ e uma de SP) é um número com a sequência toda em zeros (E15).
+  Um par fica sem explicação pelo log: o mesmo número em 3 fases numa seção e nas 4 fases dos dois turnos na outra, em
+  municípios diferentes do RJ, a 114 km e 27 s. Na primeira seção o número some no 2º turno e entra outro, sem
+  parentesco de digitação.
+
+M3. OS SEGUNDOS SÃO ANORMAIS? NÃO, MAS ESTA NÃO ERA A PERGUNTA DO VÍDEO
+  1º turno: 20 pares. Registrado (primeiro registro do dia): 0 pares a até 30 s, sorteio 2,0%: SEM SINAL. Pela menor
+  diferença entre quaisquer registros (E10): 3 pares a até 30 s, sorteio 8,6%, binomial 0,24: SEM SINAL.
+  2º turno: 16 pares. Registrado (primeiro registro do dia): 0 pares a até 30 s, sorteio 2,1%: SEM SINAL. Pela menor
+  diferença entre quaisquer registros (E10): 1 pares a até 30 s, sorteio 21,4%, binomial 0,98: SEM SINAL.
+  Toda seção registra os mesários de novo logo depois das 17h, então dois registros de encerramento sorteados ao acaso
+  caem a menos de 30 s um do outro em 10% a 20% das vezes. Os segundos não são suspeitos. O vídeo usa os segundos para
+  outra coisa (provar que não é a mesma pessoa, dada a distância), e nisso tem razão: ver E18.
+
+M4 e E19. LOG COPIADO OU FABRICADO? SEM SINAL
+  1º turno: 23 duplas de seções entre municípios, 0 com 2 ou mais números em comum. Medida S (maior fração dos
+  instantes de voto que coincidem sob um mesmo deslocamento): máximo 0,045, régua de pares ao acaso p99 0,058; limiar
+  de sinal 0,5. SEM SINAL. Em locais diferentes de qualquer classe (E19): 30 duplas com 2 ou mais números em comum, S
+  máximo 0,079.
+  2º turno: 20 duplas de seções entre municípios, 0 com 2 ou mais números em comum. Medida S (maior fração dos
+  instantes de voto que coincidem sob um mesmo deslocamento): máximo 0,081, régua de pares ao acaso p99 0,067; limiar
+  de sinal 0,5. SEM SINAL. Em locais diferentes de qualquer classe (E19): 34 duplas com 2 ou mais números em comum, S
+  máximo 0,068.
+  As duplas com muitos números em comum são quase todas do mesmo município, com as duas mesas inteiras registradas nas
+  duas urnas com horas de intervalo (compatível com a mesma equipe atendendo dois lugares). 2 são impossíveis pela
+  distância (RJ|58157|49|12 e RJ|58157|49|133, 3 números, 23 km em 437 s; SP|71099|130|52 e SP|71099|130|66, 3
+  números, 12 km em 23 s): numa seção a mesa se registrou com os números da mesa de outra, na mesma hora em que os
+  donos se registravam na seção certa. Em nenhuma dupla os votos de uma urna repetem os da outra.
+
+M5 e E11. QUEM É QUEM
+  1º turno: pares entre municípios pela condição dos dois lados: eleitor + não eleitor: 8; não eleitor + não eleitor:
+  15. Mesmo número como eleitor de duas seções: 12 (SINAL DURO pela letra). Abertos um a um (E11): mesma pessoa nas
+  duas, pela digital: 6; compatível com uma pessoa só: 6.
+  2º turno: pares entre municípios pela condição dos dois lados: não eleitor + não eleitor: 17; eleitor + não eleitor:
+  3. Mesmo número como eleitor de duas seções: 5 (SINAL DURO pela letra). Abertos um a um (E11): mesma pessoa nas
+  duas, pela digital: 4; compatível com uma pessoa só: 1.
+  O critério de sinal duro supunha que um título só está no cadastro de uma urna. Os próprios casos mostram que não é
+  assim: em 10 dos 17 a digital bateu com o cadastro NAS DUAS seções, ou seja, as duas urnas têm a mesma pessoa no
+  cadastro e a pessoa esteve nas duas. Os outros são compatíveis com uma pessoa só (mesmo município, registros
+  separados no tempo); não explicados: 0. A urna de origem continua com o eleitor que foi deslocado, marcado como
+  impedido: em 5 dos 17 casos o log de uma das duas seções traz no dia "Eleitor impedido - eleitor convocado pela
+  Justiça Eleitoral" (mesário habilitado a votar em outra seção). Todos os casos são dentro de um município. Leio como
+  explicado pelo próprio log; o sinal pela letra fica registrado.
+
+M6, E16 e E17. TOCA O VOTO? SEM SINAL
+  M6 (registrado): 82 seções com repetição entre municípios contra 641 vizinhas do mesmo local. Mudança da fatia de
+  Lula entre os turnos: 0,07 ponto (erro-padrão 0,21; efeito mínimo detectável 0,58). SEM SINAL.
+  E16, entre municípios: 82 seções tratadas. Mudança da fatia de Lula 0,07 (ep 0,21): SEM SINAL. Nível no 2º turno
+  -0,23 (ep 0,43): SEM PODER. Comparecimento no 2º turno -0,24 (ep 0,39): SEM PODER.
+  E16, mesmo município, locais diferentes: 768 seções tratadas. Mudança da fatia de Lula 0,06 (ep 0,08): SEM SINAL.
+  Nível no 2º turno -0,01 (ep 0,16): SEM SINAL. Comparecimento no 2º turno 0,09 (ep 0,13): SEM SINAL.
+  E17, mesa sem nenhum membro conferido: 190.630 de 499.012 seções do 2º turno (38,2%). Contra as vizinhas de prédio
+  com algum membro conferido: fatia de Lula -0,02 ponto (ep 0,013), comparecimento -0,34 (ep 0,012). A hipótese de
+  voto lançado pela mesa previa mais comparecimento e mais Lula; o comparecimento é menor e a fatia é igual.
+
+M8. TETO, LIDO TUDO A FAVOR DA TESE
+  1º turno: comparecimento somado das seções com repetição entre municípios 11.831 votos (0,27% da margem de
+  4.430.191); eleitores liberados por número repetido entre municípios 82.
+  2º turno: comparecimento somado das seções com repetição entre municípios 9.651 votos (0,22% da margem de
+  4.430.191); eleitores liberados por número repetido entre municípios 53.
+
+M9 e E14. A EXPLICAÇÃO DO TSE (ERRO DE DIGITAÇÃO) SE SUSTENTA?
+  1º turno: pela regra registrada (posições diferentes, só contra o outro turno): 0 de 23 pares explicados: NÃO SE
+  SUSTENTA. Pela regra ajustada depois de ver o primeiro caso (até 2 erros de tecla, qualquer fase dos dois turnos;
+  exploratória): 12 de 23. Erros de tecla identificados no turno: 4.312; pelo acaso, 13,0 cairiam no número de um
+  mesário de outro município; observados 10 (Poisson 0,84).
+  2º turno: pela regra registrada (posições diferentes, só contra o outro turno): 0 de 20 pares explicados: NÃO SE
+  SUSTENTA. Pela regra ajustada depois de ver o primeiro caso (até 2 erros de tecla, qualquer fase dos dois turnos;
+  exploratória): 8 de 20. Erros de tecla identificados no turno: 3.833; pelo acaso, 11,0 cairiam no número de um
+  mesário de outro município; observados 8 (Poisson 0,86).
+  Pela letra do registro, a leitura de M9 é a que está acima em cada turno. Não a adoto, e o motivo é verificável nos
+  casos: a regra registrada conta posições diferentes e só olha o outro turno; nos casos reais o erro é de 2 teclas
+  (um dígito a menos e um a mais), que desloca várias posições, e a prova está no mesmo dia. A regra ajustada é
+  pós-resultado e vale como exploratória; é ela que descreve o que os logs mostram. Falso positivo da regra ajustada
+  no placebo: 0,022%.
+  A primeira conta do acaso (E12, vizinhos sorteados por igual) dava 46 e 44 coincidências esperadas entre municípios,
+  bem mais que as observadas; abrindo os pares vi que o erro real tem forma própria e refiz a conta (E14). As duas
+  ficam no JSON.
+  A conta do acaso (E14) usa a forma real dos erros: 42% começam no segundo dígito. O número de coincidências
+  observado está dentro do que os erros de digitação medidos produziriam. A explicação do TSE se sustenta para os
+  pares com erro identificado; os demais (mesma zona, número lido do lugar errado, sequência em zeros) são outros
+  mecanismos, todos de digitação de número que não é de quem digita.
+
+E15. A URNA ACEITA UM "TÍTULO" COM A SEQUÊNCIA TODA EM ZEROS
+  1º turno: 8 registros de mesário com número de sequência zero ou até 2 dígitos distintos; esses registros liberaram
+  9 eleitores.
+  2º turno: 4 registros de mesário com número de sequência zero ou até 2 dígitos distintos; esses registros liberaram
+  11 eleitores.
+
+M7. A SUPERFÍCIE SEM CONFERÊNCIA (descritivo; desenvolvido no Adendo 34)
+  1º turno: 1.994.267 registros; 67,0% não são de eleitor da seção (a urna não tem com que comparar a digital). Dos
+  653.614 que são, a digital bateu em 81,3% e não bateu em 16,0% (o registro segue do mesmo jeito). Título inválido
+  digitado (dígito verificador recusado): 722.036 vezes.
+  2º turno: 1.993.324 registros; 67,5% não são de eleitor da seção (a urna não tem com que comparar a digital). Dos
+  643.468 que são, a digital bateu em 81,8% e não bateu em 15,5% (o registro segue do mesmo jeito). Título inválido
+  digitado (dígito verificador recusado): 536.476 vezes.
+
+O QUE O VÍDEO ACERTA E O QUE NÃO SE SUSTENTA
+  Acerta:
+  - O fato: o mesmo número em cidades a centenas de km, com segundos de diferença. Está nos logs públicos.
+  - A tese de segurança: a urna aceita como mesário um número que não é de quem digita, e não tem como saber.
+  - A crítica à resposta do TSE: o "Fato ou Boato" explicou como poderia acontecer e não mostrou o que aconteceu em
+    cada município. Com os logs públicos dava para mostrar, como está feito acima.
+  - A pesquisa: AtlasIntel/Bloomberg de 13/11/2026, 42,2% dizem que houve fraude. Falta dizer que a Quaest de 08/11
+    mediu 61% "limpas e justas" e 30% "fraudadas".
+  - Os testes públicos de segurança de 2012 e 2017 (equipe de Diego Aranha) existiram e acharam o que o vídeo diz.
+  Não se sustenta:
+  - "Mesários fantasmas": nos casos abertos há gente de verdade dos dois lados. O lado errado registra digital, libera
+    eleitor e, em outra fase, aparece com o número certo.
+  - "100 milhões": 42,2% dos 158.744.977 eleitores aptos são 66.990.380; e a pesquisa mede opinião, não fato.
+  - A passagem de "o sistema aceita isso" para "a eleição foi fraudada": as seções envolvidas não diferem das vizinhas
+    e somam 0,22% da margem no 2º turno.
+
+DESVIOS DO REGISTRO
+  - D5: o registro dizia um fluxo por vez; usei até 12, e 13 na última hora (o limite do servidor é por conexão), com
+    SP e MG em fatias.
+  - M1 passou a usar a menor diferença entre quaisquer registros (E10), porque os 2 segundos do vídeo são entre os
+    registros do encerramento.
+  - M9: regra ajustada (E10) e conta do acaso casada com o tipo de erro (E14), pós-resultado.
+  - E11 a E19: contas acrescentadas depois de ver parciais, cada uma com a regra em commit anterior à conta. E18
+    nasceu da observação do Léo de que o ponto do vídeo é a distância.
+  - M5: sinal duro pela letra, lido como explicado depois de abrir os casos.
+
+LIMITES
+  - O log sai do mesmo programa que conta os votos. Um programa adulterado na origem escreveria o log que quisesse;
+    este teste não enxerga isso.
+  - Quem esteve em cada mesa só os cadernos, as atas, a lista de convocados e as digitais gravadas dizem. Ficam com os
+    cartórios e o TSE.
+  - Número errado que não coincide com o de outro mesário não aparece no censo de repetidos; a regra de erro de tecla
+    só pega os casos em que o número certo também foi registrado na mesma mesa.
+  - Hora de urna pode estar errada; por isso a conta de distância é dada também com 10 minutos de tolerância.

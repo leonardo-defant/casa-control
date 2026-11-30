@@ -1,0 +1,158 @@
+ADENDO 34: FALHAS DE CONTROLE EM VOLTA DA MESA, CONSEQUÊNCIAS E FALHAS INFERIDAS (RESULTADOS)
+Registro: Adendo 34, commit 0b861db (30/11/2026 05:45:35 UTC), antes de rodar. Decisões F1 a F6 e G1 a G5 em
+scripts/analisar_R34_seguranca.py, em commit anterior à conta (G5, a do encerramento, foi escrita depois de uma
+primeira rodada à mão e está marcada assim).
+Origem: o vídeo checado no Adendo 33 sustenta que a urna é frágil por aceitar o mesmo número de mesário em seções a
+centenas de km. Aqui a pergunta é de auditoria: o que a urna confere, o que aceita sem conferir, o que isso permite
+passar, e que marca um abuso deixaria. É detecção. Não há aqui modo de explorar nada.
+Dados: extrato nacional dos logs do Adendo 33 (as 27 UFs e o exterior, nos dois turnos) e amostra aleatória de 400
+seções do 2º turno (reproducao/R34_amostra_400_secoes_2t.txt, semente 20261130), log inteiro, 103.075 votos; os votos
+lidos no log batem com o comparecimento oficial em todas (103.075).
+Feito por um agente só. As parcelas por canal são comparadas com as do Adendo 24, que teve conferente.
+
+RESUMO
+A urna confere bem uma coisa: a digital do eleitor contra o cadastro da seção. 87,2% dos votos do 2º turno entram
+assim. Tudo o que fica fora disso depende de quem está na mesa, e a urna não confere quem está na mesa. O registro de
+mesário é opcional, aceita qualquer número com dígito verificador válido, e a digital pedida ao mesário para liberar
+um eleitor não barra nada: se não for de ninguém, a urna grava e libera. São 12,8% dos votos (16.412.227; a margem foi
+de 4.430.191) sem a biometria do eleitor, e só 1,55 ponto percentual desses 12,8 foi autorizado por alguém que a urna
+conferiu.
+Isso é o tamanho da porta, não a medida de quem passou por ela. Os testes de abuso (S8 aqui; E16 e E17 no Adendo 33;
+Adendos 24, 27 e 28) não acham marca: as liberações sem conferência não trazem mais voto nem mais comparecimento que
+as conferidas. O que segura essa porta está fora da urna (caderno assinado, fiscais, o próprio eleitor, a conferência
+posterior das digitais) e nada disso é público.
+
+COMO A URNA DECIDE QUEM VOTA (lido nos logs)
+  1. O mesário digita o título ou o CPF do eleitor.
+  2. Eleitor com biometria: a urna compara a digital com o cadastro, até 4 tentativas. Se bate, vota.
+  3. Se não bate nas 4: "habilitação manual". O mesário digita um dado pessoal do eleitor (o ano de nascimento); se
+  confere, a urna pede a digital do mesário, compara com as dos mesários registrados e habilita o eleitor.
+  4. Eleitor sem biometria cadastrada: título e ano de nascimento, e vota. Não há digital de ninguém.
+  Antes de tudo isso, a urna pergunta se haverá registro de mesários; e pede o registro de novo no encerramento.
+
+FALHAS CONFIRMADAS NOS LOGS
+  S1. O número do mesário só passa pelo dígito verificador.
+  - 67,0% dos registros do 1º turno e 67,5% do 2º são de números que não estão no cadastro da seção: a urna guarda a
+    digital e não compara com nada.
+  - Quando o número é de eleitor da seção, a digital não bate em 16,0% (1º turno) e 15,5% (2º) das vezes, e o registro
+    segue.
+  - Números que com certeza não eram de quem digitou: 27 e 26 fisicamente impossíveis (E18); 4.312 e 3.833 erros de
+    tecla em que o número certo aparece na mesma mesa (E14); 8 e 4 com a sequência em zeros (E15).
+  - 38,2% das seções do 2º turno não têm nenhum mesário conferido por digital.
+  - A digital que não bate é mais da pessoa que do dia: entre os mesários eleitores da seção presentes nos dois
+    turnos, quem não bateu no 1º não bate no 2º em 52% das vezes; quem bateu no 1º não bate no 2º em 9%.
+  S2. O registro de mesários é opcional. CONFIRMADA.
+  - A urna pergunta "ocorrerá registro de mesários?"; o operador pode cancelar e ela abre a votação do mesmo jeito
+    (sequência "Operador cancelou o registro de mesários", "Operador encerrou ciclo de registro de mesários", "Urna
+    pronta para receber votos"). Conferido no log inteiro: 10 de 10 seções abertas pelo site tinham voto e nenhum
+    mesário registrado antes do primeiro voto; 5 sem nenhum registro no dia inteiro.
+  - 1º turno: 9.608 seções com voto antes do primeiro registro de mesário (1.649.173 votos antes de qualquer registro)
+    e 204 seções com 20 votos ou mais e nenhum mesário registrado no dia inteiro (44.784 votos), de 499.139.
+  - 2º turno: 4.183 seções (607.439 votos) e 89 seções sem nenhum registro (20.688 votos), de 499.118.
+  S3. A digital do mesário não barra a liberação manual. FALHA CONFIRMADA.
+  - Quando a digital apresentada não é de nenhum mesário registrado, a urna escreve "Não encontrou digital coletada em
+    nenhum dos arquivos, vai salvar a digital em novo arquivo" e em seguida "Eleitor foi habilitado". Na amostra:
+    1.268 de 1.268 vezes. Na vez seguinte o mesmo dedo "bate com uma digital gravada após o registro inicial de
+    mesário. Não é possível associar a habilitação a um mesário", e o eleitor é habilitado: 994 de 994.
+  - No país, das liberações atribuídas a um mesário (2º turno, 5.841.991):
+      57,5%  não é eleitor da seção (sem conferência nenhuma)
+      36,7%  mesário conferido (eleitor da seção, digital conferida)
+      5,1%  eleitor da seção, digital não bateu
+      0,5%  eleitor da seção, sem linha de conferência
+      0,1%  número comprovadamente errado
+  S4. O dado pessoal (ano de nascimento) admite repetição. SEM LIMITE VISÍVEL.
+  - Na amostra, 97,1% das liberações manuais e 98,7% das entradas sem biometria acertam de primeira. O máximo visto
+    antes de uma habilitação foi de 7 tentativas erradas; 1 habilitação depois de 5 ou mais. Não vi bloqueio por
+    excesso de tentativas. É raro, mas o limite não existe ou não aparece.
+  S5. O eleitor sem biometria cadastrada entra com título (ou CPF) e ano de nascimento digitados pelo mesário. Em
+  6.275 entradas desse tipo na amostra, nenhum pedido de digital de mesário.
+  S6. Suspensão do eleitor pelo mesário: 4 em 103.075 votos, com 1 voto nulo atribuído para presidente. Existe, é
+  raro, e só anula.
+
+S7. POR ONDE ENTRARAM OS VOTOS DO 2º TURNO E QUEM AUTORIZOU (amostra; projeção com intervalo de 95%)
+   87,20%   111.823.847  (110.676.799 a 112.970.895)  biometria do próprio eleitor
+    6,09%     7.806.756  (6.721.150 a 8.892.362)  sem biometria cadastrada: título e ano de nascimento
+    1,55%     1.984.347  (1.659.149 a 2.309.544)  liberação manual por mesário conferido
+    0,34%       430.460  (240.848 a 620.073)  liberação manual por mesário eleitor da seção, digital não conferida
+    2,63%     3.376.500  (2.969.550 a 3.783.450)  liberação manual por número sem conferência nenhuma
+    0,96%     1.236.640  (1.009.952 a 1.463.328)  liberação manual por digital gravada no dia, sem mesário
+    1,23%     1.577.525  (1.265.915 a 1.889.134)  liberação manual por digital nova, de ninguém registrado
+  Sem a biometria do eleitor: 12,8% (16.412.227 votos). Autorizados por alguém que a urna conferiu: 1,55% (1.984.347).
+  Pela palavra de quem está na mesa, sem identidade conferida pela máquina: 11,3% (14.427.880), 3,3 vezes a margem.
+  Conferência com o Adendo 24 (amostra de 3.897 seções em locais inteiros): B 87,2 contra 87,6; S 6,1 contra 5,1; MI
+  4,5 contra 5,0; DG 0,96 contra 1,29; OR 1,23 contra 1,10. Divergência acima de 20%: DG -25%. A amostra antiga não
+  era aleatória (locais inteiros de poucas cidades); para parcela nacional vale esta.
+
+CONSEQUÊNCIAS PARA O PROCESSO
+  1. O log não prova quem operou a urna. O número registrado pode ser de outra pessoa, pode não ser de ninguém, e pode
+  não haver registro. Qualquer apuração posterior de responsabilidade por seção começa sem saber quem estava na mesa.
+  2. A urna não garante a presença do eleitor em 12,8% dos votos. Nesses, o que a máquina tem é um título e um ano de
+  nascimento digitados pela mesa e, em parte, uma digital que não precisa ser de ninguém. A garantia de que o eleitor
+  esteve lá está fora da urna.
+  3. O que fica fora da urna não é auditável pelo público: caderno de votação assinado, ata da seção, lista de
+  convocados, e os arquivos de digitais (dos mesários e das "novas") que a urna grava e manda ao tribunal. O TSE citou
+  esses meios ao responder ao vídeo e, até onde achei, não publicou a conferência.
+  4. O sistema não avisa. Milhares de números errados por turno, seções abrindo sem mesa registrada e liberações por
+  digital de ninguém não geram nenhum alerta visível nos dados públicos. O controle é só de registro, para conferência
+  posterior, e a conferência posterior não aparece.
+  5. Para a pergunta da fraude: a falha é condição necessária de um tipo de fraude (voto lançado pela mesa em nome de
+  quem faltou), não é a fraude. Ela exigiria mesa conivente, eleitor ausente e caderno assinado por outro, seção por
+  seção. A marca que deixaria é medida abaixo.
+
+S8. A MARCA DE ABUSO: SEM SINAL
+  Se a liberação por mesário não conferido fosse usada para lançar voto de quem faltou, cada liberação a mais desse
+  tipo traria perto de 1 voto e 1 comparecimento a mais; a liberação por mesário conferido serve de controle. Em
+  477.027 seções de 72.536 locais, entre os turnos:
+  - votos de Lula por liberação não conferida a mais, além do que rende uma conferida: -0,0021 (erro-padrão 0,0017;
+    efeito mínimo detectável 0,005). SEM SINAL.
+  - comparecimento: 0,0014 (ep 0,0017). SEM SINAL.
+  - espelho, votos de Flávio: -0,0002 (ep 0,0015).
+  - uma liberação conferida a mais vem com 0,039 de comparecimento a mais: liberação manual troca de canal um eleitor
+    que já ia votar, não acrescenta eleitor.
+  O teste enxergaria abuso em menos de 1% das liberações não conferidas. Limite: usa a variação entre os turnos; um
+  abuso igual nos dois turnos na mesma seção não aparece aqui e é coberto pelo teste de nível (E17 do Adendo 33:
+  seções com mesa sem nenhum conferido têm comparecimento menor, não maior, e a mesma fatia de Lula).
+  Testes anteriores na mesma direção: Adendo 24 (digitais novas contra o voto da seção, sem sinal); Adendos 27 e 28
+  (voto lançado pela mesa, teto de 15% da margem).
+
+S9. FALHAS INFERIDAS PELO MESMO DESENHO
+  O desenho que os logs revelam: a urna, sem rede, confere a forma do dado (dígito verificador, ano de nascimento) e o
+  que está no cadastro da própria seção; o resto ela registra para conferência posterior. Onde mais isso vale:
+  - CONFIRMADA. Encerramento: para encerrar, a urna pede um número de título. Na amostra, 103 de 402 encerramentos
+    foram por mesário conferido e 2 por número que nem era de mesário registrado na seção. No encerramento aparecem
+    também os números de preenchimento: um mesmo número em 10 seções de 10 locais da mesma zona de São Paulo, entre
+    17:01 e 17:12.
+  - CONFIRMADA. Eleitor em dois cadastros: a urna de origem mantém o eleitor deslocado (mesário habilitado a votar em
+    outra seção, voto em trânsito) e o barra por uma marca de impedimento. Vi 17 mesários que são eleitores de duas
+    seções no mesmo turno; em 5 deles o log de uma das seções traz a mensagem de impedimento no dia (o log não diz de
+    qual eleitor). Se a marca falhasse, o mesmo eleitor estaria apto em duas urnas. Não testável para o eleitor comum:
+    o log não grava o título de quem vota. Quem tem a prova: TSE (cadastro e lista de impedimentos por seção).
+  - NÃO TESTÁVEL. A conferência posterior das digitais dos mesários. Inferência: se fosse feita de rotina, os milhares
+    de números errados por turno seriam conhecidos e a resposta ao vídeo viria com eles. Quem tem a prova: TSE e TREs
+    (arquivos de digitais das urnas).
+  - NÃO TESTÁVEL. Lista de convocados contra o log: comparar o número registrado com o mesário nomeado para a seção
+    pegaria todos os casos do Adendo 33. Quem tem a lista: cartórios eleitorais.
+  - NÃO TESTÁVEL. Caderno de votação contra o comparecimento da urna, nas seções com mesa sem conferência. Quem tem:
+    juízos eleitorais.
+  - NÃO TESTÁVEL. Integridade do próprio log: ele sai do mesmo programa que conta os votos.
+  - TESTADA, FUNCIONA. Hora de encerramento: a urna recusa encerrar antes das 17h ("Encerramento só pode ser
+    solicitado após as 17:00:00 horas", visto na amostra).
+
+O QUE FECHARIA CADA FALHA (inferência de quem só viu os logs)
+  - Carregar na urna a lista dos mesários nomeados para a seção e recusar número fora dela (ou exigir justificativa
+    registrada em ata).
+  - Exigir pelo menos um mesário conferido por digital para abrir a votação.
+  - Na liberação manual, exigir digital de mesário registrado; digital desconhecida não habilita.
+  - Limitar as tentativas do dado pessoal na habilitação sem biometria.
+  - Publicar, por seção, a conferência posterior: números de mesário que não batem com a nomeação, digitais novas, e o
+    resultado do cotejo com o caderno.
+  Nenhum desses depende de voto impresso nem de rede na urna.
+
+LIMITES
+  - Tudo aqui é o que o log diz que a urna fez. Não vi o código nem as normas internas; onde escrevo "a urna aceita",
+    leia "o log mostra a urna aceitando".
+  - As parcelas de S7 vêm de 400 seções; os intervalos estão ao lado. As contagens nacionais de S1, S2, S3(a) e S8 vêm
+    de todos os logs lidos.
+  - S2 conta voto antes do primeiro registro pelo relógio da própria urna.
+  - A ausência de marca de abuso vale para abuso que mude comparecimento ou voto de forma mensurável por seção. Não
+    vale para um programa adulterado na origem, que nenhum teste com dado público alcança.
