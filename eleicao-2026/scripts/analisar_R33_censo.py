@@ -88,6 +88,10 @@ E14. ESCRITA DEPOIS DA PRIMEIRA RODADA DE E12 (parcial, 14 UFs). E12 deu esperad
     verificador válido, a parcela que é título de mesário registrado em outra seção no mesmo turno; (4) esperado =
     soma dessas parcelas sobre os erros do turno; observado = lados errados que estão registrados em outra seção no
     mesmo turno. Por classe (mesmo local, mesmo município, entre municípios). Exploratório.
+E15. Escrita depois de abrir as fichas dos pares (parcial): um dos pares entre UFs usa um número com a sequência
+    toda em zeros, que passa no dígito verificador sem ser título de ninguém. Conto, por turno, as unidades cujo
+    número tem os 8 dígitos da sequência iguais a zero ou no máximo 2 dígitos distintos nos 12, com seções, fases e
+    liberações. Descritivo.
 """
 import array, collections, glob, gzip, hashlib, io, json, math, os, random, sys, zipfile
 
@@ -1103,6 +1107,21 @@ def casos():
                         'tambem_no_outro_turno_em': len(idx['2t' if tn == '1t' else '1t'].get(tit, [])), 'por_secao': secs})
         pre[tn] = out
     R['E13_numeros_de_preenchimento'] = pre
+    # ---------------- E15: números degenerados (sequência zero ou até 2 dígitos distintos)
+    deg = {}
+    for tn in ('1t', '2t'):
+        lst = []
+        for tit, ks in idx[tn].items():
+            tt = tit.zfill(12)
+            if tt[:8] == '00000000' or len(set(tt)) <= 2:
+                for k in ks:
+                    x = mesa[tn][k][tit]
+                    lst.append({'tipo': 'sequencia zero' if tt[:8] == '00000000' else 'ate 2 digitos distintos', 'uf_do_numero': UF_DO_NUMERO.get(tt[8:10], '?'),
+                                'dv_ok': dv_ok(tit), 'secao': k, 'fases': x[3], 'eleitor_da_secao': x[1], 'liberou': x[4], 'votos_da_secao': onde[tn][k][2],
+                                'secoes_com_este_numero_no_turno': len(ks)})
+        deg[tn] = {'unidades': len(lst), 'numeros_distintos': len({(l['tipo'], l['uf_do_numero'], l['secoes_com_este_numero_no_turno']) for l in lst}),
+                   'liberacoes': sum(l['liberou'] for l in lst), 'linhas': sorted(lst, key=lambda l: l['secao'])[:200]}
+    R['E15_numeros_degenerados'] = deg
     # ---------------- E11: casos de M5
     m5 = {}
     for tn in ('1t', '2t'):
