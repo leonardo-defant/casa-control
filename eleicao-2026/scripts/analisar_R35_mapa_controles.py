@@ -3,6 +3,7 @@
 Uso:
   python3 -I scripts/analisar_R35_mapa_controles.py amostra   V1 a V6 nos logs inteiros das 400 seções da amostra do Adendo 34
   python3 -I scripts/analisar_R35_mapa_controles.py pais      V5 no país: votos por faixa de hora da urna (extrato do Adendo 33)
+  python3 -I scripts/analisar_R35_mapa_controles.py v7        V7: seções com voto sem mesário registrado contra as vizinhas
 
 Decisões que o registro não fixa (escritas antes de rodar):
 H1. Modelo de mensagem = a mensagem com toda sequência de dígitos trocada por N, cortada em 150 caracteres.
@@ -136,5 +137,53 @@ def pais():
     print(json.dumps(out, ensure_ascii=False, indent=1))
 
 
+def v7():
+    """V7: seções do 2º turno que receberam voto sem mesário registrado, contra as vizinhas de prédio."""
+    import lib
+    mesa, onde, desc, outros = C.carrega([(t, uf) for t, uf in C.pacotes_prontos() if t == '2t'])
+    base = lib.carregar(C.RAIZ + '/dados/secoes2026.json.gz')
+    antes = {}
+    por_parte = collections.defaultdict(list)
+    for k, (parte, vo, nv) in onde['2t'].items():
+        por_parte[parte].append((k, vo, nv))
+    for parte, itens in por_parte.items():
+        a = array.array('I')
+        with open(parte.replace('.jsonl.gz', '.votos.bin'), 'rb') as g:
+            a.frombytes(g.read())
+        for k, vo, nv in itens:
+            u = mesa['2t'][k]
+            if not u:
+                antes[k] = (nv, nv, True)
+                continue
+            t0 = min(p[0] for x in u.values() for p in x[6])
+            antes[k] = (sum(1 for t in a[vo:vo + nv] if t < t0), nv, False)
+    linhas = []
+    for k, s in base.items():
+        if '1' not in s or '2' not in s or k not in antes:
+            continue
+        a_, b_ = s['1'], s['2']
+        if a_['L'] + a_['R'] < 20 or b_['L'] + b_['R'] < 20 or not a_.get('apt') or not b_.get('apt'):
+            continue
+        na, nv, sem = antes[k]
+        f2 = 100 * b_['L'] / (b_['L'] + b_['R']); f1 = 100 * a_['L'] / (a_['L'] + a_['R'])
+        c2 = 100 * b_['comp'] / b_['apt']; c1 = 100 * a_['comp'] / a_['apt']
+        linhas.append((lib.chave_local(k, b_), bool(sem and nv >= 20), bool(na >= 10), f2, c2, f2 - f1, c2 - c1))
+    out = {}
+    for nome, col in (('A: nenhum mesário registrado no dia', 1), ('B: 10 votos ou mais antes do primeiro registro', 2)):
+        cnt = collections.Counter(l[0] for l in linhas); cnt_t = collections.Counter(l[0] for l in linhas if l[col])
+        sub = [l for l in linhas if 0 < cnt_t[l[0]] < cnt[l[0]]]
+        res = {'secoes_tratadas_no_total': sum(1 for l in linhas if l[col]), 'secoes_tratadas': sum(1 for l in sub if l[col]),
+               'secoes_de_controle': sum(1 for l in sub if not l[col]), 'locais': len({l[0] for l in sub})}
+        if res['secoes_tratadas'] >= 5:
+            for nm, ci in (('fatia_de_Lula_no_2t_pontos', 3), ('comparecimento_no_2t_pontos', 4), ('mudanca_da_fatia_de_Lula_pontos', 5), ('mudanca_do_comparecimento_pontos', 6)):
+                f = lib.fe_ols([l[ci] for l in sub], [1.0 if l[col] else 0.0 for l in sub], [l[0] for l in sub], nomes=['tratada'])
+                b, ep = f['coef']['tratada'], f['ep']['tratada']
+                lei = 'SINAL' if (b >= 1.0 and b >= 3 * ep) else ('SEM PODER' if 2.8 * ep > 1.0 else ('SEM SINAL' if abs(b) < 0.5 else 'INCONCLUSIVO'))
+                res[nm] = {'diferenca': b, 'ep': ep, 'emd_2,8ep': 2.8 * ep, 'leitura': lei}
+        out[nome] = res
+    grava('V7', out)
+    print(json.dumps(out, ensure_ascii=False, indent=1))
+
+
 if __name__ == '__main__':
-    {'amostra': amostra, 'pais': pais}[sys.argv[1]]()
+    {'amostra': amostra, 'pais': pais, 'v7': v7}[sys.argv[1]]()

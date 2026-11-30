@@ -933,3 +933,12 @@ V6. Outros dias. Votos computados por data nos logs da amostra (datas fora de 04
 
 Leitura: para cada item digo se o log mostra um controle que BARRA, um que só REGISTRA, ou se o log não permite
 saber. Nada aqui recebe rótulo de sinal ou sem sinal.
+
+V7, acrescentado em 30/11/2026 depois de rodar V1 a V6 e antes de rodar este. As seções mais expostas do Adendo 34
+são as que receberam voto sem nenhum mesário registrado: nelas toda liberação manual é por digital de ninguém
+registrado. Se essa porta tivesse sido usada, teriam mais comparecimento e mais voto em Lula que as vizinhas de
+prédio. 2º turno. Tratada A: 20 votos ou mais e nenhum mesário registrado no dia. Tratada B: 10 votos ou mais antes
+do primeiro registro (inclui A). Controle: as outras seções do mesmo local. Efeito fixo de local, erro agrupado por
+local, sem peso. Medidas: fatia de Lula e comparecimento no 2º turno e as mudanças entre os turnos. SINAL se a fatia
+de Lula ou o comparecimento for 1,0 ponto ou mais maior nas tratadas, com 3 erros-padrão; SEM SINAL se a diferença
+for menor que 0,5 em módulo com efeito mínimo detectável até 1,0; fora disso, INCONCLUSIVO ou SEM PODER.
