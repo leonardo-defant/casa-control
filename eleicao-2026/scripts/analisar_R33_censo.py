@@ -31,6 +31,21 @@ E8. M9b, acrescentado antes de contar (não está no registro; sai como explorat
     verificador válido, que estão registrados como mesário em outra seção no mesmo turno (medida em 5.000 títulos
     sorteados, semente 20261130). Esperado pelo acaso = T x q. Comparo com o número observado de títulos repetidos em
     que um dos lados é erro identificado. A conta supõe erro uniforme entre os vizinhos válidos; é ordem de grandeza.
+E10. ESCRITO DEPOIS DE VER O PRIMEIRO CASO (Bragança e Rio Maria, pelos logs do site; 30/11, antes do censo). O caso
+    mostrou duas coisas que o registro não previa. (a) A diferença de 2 segundos é entre os registros do ENCERRAMENTO
+    nas duas seções, não entre os primeiros registros do dia. Por isso M1 passa a usar a menor diferença entre
+    quaisquer linhas de registro do título nas duas seções (a leitura mais favorável à alegação), e M3 ganha uma
+    leitura secundária com a mesma medida, no observado e no sorteio. A leitura registrada de M3 (primeiros
+    registros) continua sendo a principal. (b) Em Rio Maria o número repetido só aparece no encerramento, e o
+    mesário que tinha se registrado de manhã com outro número some: os dois números diferem em 6 posições, mas por
+    2 erros de tecla (distância de edição 2: um dígito a menos e um a mais, que deslocam os do meio). A regra (ii)
+    de M9, com posições diferentes e só contra o outro turno, não acharia esse caso. M9 é aplicado como registrado e,
+    à parte, com a REGRA AJUSTADA: X na seção Y é erro identificado se existe na mesa de Y, em qualquer fase dos dois
+    turnos, um título d com distância de edição até 2 de X, e X e d nunca foram registrados na mesma fase do mesmo
+    turno. Calibração da regra ajustada por placebo: a mesma regra com um título sorteado de outra seção da mesma UF
+    no lugar de X (200 mil sorteios); a taxa do placebo é o falso positivo. A regra ajustada é pós-resultado e sai
+    marcada como exploratória. M9b usa T pelas duas regras e q por dois tipos de vizinho (2 posições trocadas; um
+    dígito tirado e outro posto entre os 8 primeiros).
 E9. Cobertura: enquanto nem todos os pacotes foram lidos, toda contagem vale para as UFs e turnos lidos e isso é
     dito no resultado. Repetição entre UFs só é contada entre UFs lidas no mesmo turno.
 """
@@ -109,6 +124,7 @@ def unidades_de(r):
             x['rg'] += 1
             if fase:
                 x['fases'].add(fase)
+            x.setdefault('ts', []).append((t, fase))
         x['n'] += 1
     hb = r.get('hb', {})
     out = {}
@@ -179,8 +195,9 @@ def pares_entre(mesa_a, mesa_b):
             for ka in ia.get(tit, []):
                 if ka != k:
                     xa = mesa_a[ka][tit]
+                    dm, ha, hb_ = min((abs(p[0] - q[0]), p, q) for p in xa['ts'] for q in xb['ts'])
                     out.append({'pseud': pseud(tit), 'dv_ok': dv_ok(tit), 'a': ka, 'b': k, 'hora_a': hms(xa['t']), 'hora_b': hms(xb['t']),
-                                'dif_s': xb['t'] - xa['t'], 'es_a': xa['es'], 'es_b': xb['es'], 'conf_a': xa['conf'], 'conf_b': xb['conf'],
+                                'dif_s': xb['t'] - xa['t'], 'menor_dif_s': dm, 'linhas_mais_proximas': [hms(ha[0]) + ' ' + str(ha[1]), hms(hb_[0]) + ' ' + str(hb_[1])], 'es_a': xa['es'], 'es_b': xb['es'], 'conf_a': xa['conf'], 'conf_b': xb['conf'],
                                 'fases_a': xa['fases'], 'fases_b': xb['fases'], 'liberou_a': xa['hb'], 'liberou_b': xb['hb'],
                                 'mesa_a': len(mesa_a[ka]), 'mesa_b': len(u), 'titulos_em_comum': len(set(mesa_a[ka]) & set(u))})
     return out
@@ -216,7 +233,7 @@ def carrega(prontos):
                 c['logs_ilegiveis'] += 1
                 continue
             u = unidades_de(r)
-            mesa[turno][k] = {tit: (x['t'], x['es'], x['conf'], x['fases'], x['hb'], x['rg']) for tit, x in u.items()}
+            mesa[turno][k] = {tit: (x['t'], x['es'], x['conf'], x['fases'], x['hb'], x['rg'], tuple(x['ts'])) for tit, x in u.items()}
             onde[turno][k] = (parte, r['vo'], r['nv'])
             c['unidades'] += len(u)
             c['secoes_sem_mesario_registrado'] += (0 if u else 1)
@@ -380,14 +397,14 @@ def censo():
                 M1.append({'caso': f'{a} x {b}', 'turno': tn, 'estado': 'pacote ainda não lido'})
                 continue
             pa = f'{ua}|{mc[a]["cd"]}|'; pb = f'{ub}|{mc[b]["cd"]}|'
-            ma = {k: {t: {'t': x[0], 'es': x[1], 'conf': x[2], 'fases': x[3], 'hb': x[4]} for t, x in u.items()} for k, u in mesa[tn].items() if k.startswith(pa)}
-            mb = {k: {t: {'t': x[0], 'es': x[1], 'conf': x[2], 'fases': x[3], 'hb': x[4]} for t, x in u.items()} for k, u in mesa[tn].items() if k.startswith(pb)}
+            ma = {k: {t: {'t': x[0], 'es': x[1], 'conf': x[2], 'fases': x[3], 'hb': x[4], 'ts': x[6]} for t, x in u.items()} for k, u in mesa[tn].items() if k.startswith(pa)}
+            mb = {k: {t: {'t': x[0], 'es': x[1], 'conf': x[2], 'fases': x[3], 'hb': x[4], 'ts': x[6]} for t, x in u.items()} for k, u in mesa[tn].items() if k.startswith(pb)}
             ps = pares_entre(ma, mb)
             for p_ in ps:
                 tit = None
             if not ps:
                 leitura = 'NÃO ACHADO'
-            elif any(abs(abs(p_['dif_s']) - citado) <= 5 for p_ in ps):
+            elif any(abs(p_['menor_dif_s'] - citado) <= 5 for p_ in ps):
                 leitura = 'CONFIRMADO'
             else:
                 leitura = 'PARCIAL'
@@ -401,18 +418,20 @@ def censo():
         for tit, ks in rep[tn].items():
             if len(ks) == 2 and classe_de(ks, base, TN[tn]) == 'municipios diferentes, mesma UF':
                 ta = mesa[tn][ks[0]][tit][0]; tb = mesa[tn][ks[1]][tit][0]
-                obs.append((ks[0].split('|')[0], abs(tb - ta)))
+                dm = min(abs(p_[0] - q_[0]) for p_ in mesa[tn][ks[0]][tit][6] for q_ in mesa[tn][ks[1]][tit][6])
+                obs.append((ks[0].split('|')[0], abs(tb - ta), dm))
         # regua
         por_uf = collections.defaultdict(list)
         for k, u in mesa[tn].items():
             uf, mun = k.split('|')[:2]
             for tit, x in u.items():
-                por_uf[uf].append((x[0], mun))
+                por_uf[uf].append((x[0], mun, x[6]))
         p0 = {}
+        p0m = {}
         faixas = (5, 30, 120, 600)
         for uf in {o[0] for o in obs}:
             L = por_uf[uf]
-            cont = collections.Counter(); n = 0
+            cont = collections.Counter(); contm = collections.Counter(); n = 0
             alvo = 200000
             tent = 0
             while n < alvo and tent < alvo * 20:
@@ -422,10 +441,14 @@ def censo():
                     continue
                 n += 1
                 d = abs(a[0] - b[0])
+                dmin = min(abs(p_[0] - q_[0]) for p_ in a[2] for q_ in b[2])
                 for f in faixas:
                     if d <= f:
                         cont[f] += 1
+                    if dmin <= f:
+                        contm[f] += 1
             p0[uf] = {f: cont[f] / n for f in faixas} if n else None
+            p0m[uf] = {f: contm[f] / n for f in faixas} if n else None
         n = len(obs)
         res = {'pares_observados (titulo em exatamente 2 secoes, municipios diferentes, mesma UF)': n}
         if n:
@@ -444,6 +467,22 @@ def censo():
             ds = sorted(o[1] for o in obs)
             res['diferencas_observadas_quantis_s'] = {q: ds[min(n - 1, int(q * n))] for q in (0.05, 0.25, 0.5, 0.75, 0.95)}
             res['menores_diferencas_s'] = ds[:15]
+            sec = {}
+            for f in faixas:
+                x = sum(1 for o in obs if o[2] <= f)
+                pe = sum(p0m[o[0]][f] for o in obs) / n
+                sec[f'ate_{f}s'] = {'observado': x, 'parcela_observada': x / n, 'parcela_do_sorteio': pe, 'esperado': pe * n,
+                                    'binomial_P(X>=x)': binom_cauda(x, n, pe)}
+            dsm = sorted(o[2] for o in obs)
+            sec['menores_diferencas_s'] = dsm[:15]
+            x30 = sec['ate_30s']
+            if x30['parcela_do_sorteio'] > 0 and x30['parcela_observada'] >= 3 * x30['parcela_do_sorteio'] and x30['binomial_P(X>=x)'] < 0.001:
+                sec['leitura'] = 'SINAL'
+            elif x30['binomial_P(X>=x)'] >= 0.05:
+                sec['leitura'] = 'SEM SINAL'
+            else:
+                sec['leitura'] = 'INCONCLUSIVO'
+            res['secundaria_E10_menor_diferenca_entre_quaisquer_registros'] = sec
         M3[tn] = res
     R['M3'] = M3
     # ---------------- pares de secoes entre municipios (sem preenchimento) para M4, M5, M9
