@@ -1,0 +1,69 @@
+CONFERÊNCIA INDEPENDENTE DOS ADENDOS 33, 34 E 35 (30/11/2026)
+
+Os três adendos foram rodados por um agente só. Antes de produzir o vídeo 2, dois conferentes refizeram os números
+que entram nele, cada um com código próprio, sem ler os scripts nem os resultados do primeiro agente e sem receber
+os valores esperados. Código e saídas deles nesta pasta. Nenhum número de título aqui.
+
+CONFERENTE A: logs brutos (amostra aleatória de 400 seções do 2º turno e os dois logs do Pará)
+  Item                                                        Primeiro agente      Conferente A
+  Votos computados em 25/10 na amostra                        103.075              103.075
+  Pela biometria do eleitor                                   89.883 (87,20%)      89.883 (87,20%)
+  Sem biometria cadastrada                                    6.275 (6,09%)        6.275 (6,09%)
+  Liberação por mesário identificado                          4.655 (4,52%)        4.655 (4,52%)
+  Liberação por digital gravada no dia                        994 (0,96%)          994 (0,96%)
+  Liberação por digital nova                                  1.268 (1,23%)        1.268 (1,23%)
+  Digital nova seguida de "Eleitor foi habilitado"            1.268 de 1.268       1.268 de 1.268
+  Digital gravada seguida de "Eleitor foi habilitado"         994 de 994           994 de 994
+  Liberação por mesário conferido                             1.595 (1,55%)        1.595 (1,55%)
+  Idem, eleitor da seção não conferido                        346                  346
+  Idem, número que não é de eleitor da seção                  2.714                2.714
+  Seções sem nenhum mesário conferido                         147 de 400           147 de 400
+  Seções com voto antes do primeiro mesário registrado        4 de 400             4 de 400
+  Seções com data e hora digitadas pelo operador              400 de 400           400 de 400
+  Votos depois do encerramento confirmado                     0                    0
+  "O eleitor identificado já votou"                           83 em 65 seções      83 em 65 seções
+  Verificação de assinatura: sucesso e não sucesso            139.490 e 1          139.490 e 1
+  Bragança e Rio Maria: números em comum; menor diferença     1; 2 s               1; 2 s (17:07:51 e 17:07:53)
+  Contas novas do conferente (não havia valor do primeiro agente):
+    votos sem a biometria do eleitor: 12,80% (erro-padrão 0,46 ponto);
+    sem a biometria e sem mesário conferido: 11,25% (erro-padrão 0,48), ou seja, 14,4 milhões, entre 13,2 e 15,6;
+    registros de mesário que não são de eleitor da seção, na amostra: 66,6% (país: 67,5%).
+  Ressalva do conferente: em 177 dos 1.595 votos liberados por mesário conferido, a conferência da digital do
+  mesário aconteceu depois da liberação (no registro do encerramento). Exigindo conferência anterior, a parcela sem
+  biometria e sem mesário conferido passa de 11,25% para 11,42%.
+
+CONFERENTE B: extrato nacional (todas as seções, dois turnos)
+  Item                                                        Primeiro agente      Conferente B
+  Seções lidas, 1º e 2º turno                                 499.176 e 499.178    499.176 e 499.178
+  Registros de mesário (seção e número)                       1.994.267 e 1.993.324  iguais
+  Não são de eleitor da seção                                 67,0% e 67,5%        66,99% e 67,48%
+  Seções sem nenhum mesário conferido, 2º turno               190.630 (38,2%)      190.646 (38,20%)
+  Seções com 20 votos ou mais e nenhum mesário, 1º e 2º       204 e 89             204 e 89
+  Votos nessas seções                                         44.784 e 20.688      44.784 e 20.688
+  Seções com voto antes do primeiro registro                  9.608 e 4.183        9.608 e 4.183
+  Votos antes do primeiro registro                            1.649.173 e 607.439  1.649.173 e 607.439
+  Números com a sequência em zeros                            8 e 4                8 e 4
+  Liberações por mesário conferido                            36,7% e 36,7%        36,68% e 36,71%
+  Números repetidos entre municípios ou UFs                   23 e 20              23 e 20
+  Números em 5 ou mais seções                                 5 e 2                5 e 2
+  Fisicamente impossíveis para uma pessoa                     27 e 26              27 e 26
+  Idem, até de avião                                          11 e 13              11 e 13
+  Bragança e Rio Maria                                        786 km, 2 s          786,14 km, 2 s
+  Limeira e São Paulo                                         130 km, 23 s         130,21 km, 23 s
+  Porto Seguro e Casa Nova                                    805 km, 22 s         804,70 km, 22 s
+  A diferença de 16 seções em "sem nenhum mesário conferido" vem do filtro: o primeiro agente contou só seções com
+  os dois turnos na base e 20 votos válidos ou mais.
+
+RESULTADO
+Nenhuma divergência nos números que entram no vídeo.
+
+O QUE A CONFERÊNCIA NÃO COBRE
+- O conferente B partiu do extrato feito pelo primeiro agente (a leitura dos 1.004.354 logs não foi refeita). O
+  conferente A refez a leitura do zero em 400 seções sorteadas e nos dois logs do Pará, e os números batem com os
+  nacionais.
+- Os testes de efeito no voto (M6, E16, E17, S8, V7), a conta do acaso (E14) e a tipologia dos pares (E13) não
+  foram refeitos.
+
+OCORRÊNCIA
+O conferente B, ao inspecionar a estrutura dos dados, imprimiu no próprio terminal cerca de 8 números de 12 dígitos
+de campos que não tinha mascarado. Não gravou em disco nem no relatório, e nada disso veio para o repositório.

@@ -7,7 +7,7 @@ Passagem escrita em 09/11/2026 e atualizada em 10/11/2026, depois do recálculo 
 | Onde | O que tem |
 |---|---|
 | GitHub `leonardo-defant/casa-control`, branch `claude/new-session-5cnflo`, pasta `eleicao-2026/` | Tudo o que foi achado, em commits com horário. É a fonte da verdade. |
-| `PRE-REGISTRO-2026-10-26.md` | Critérios de cada teste, escritos antes de rodar: registro inicial (T1 a T6) e Adendos 1 a 34. |
+| `PRE-REGISTRO-2026-10-26.md` | Critérios de cada teste, escritos antes de rodar: registro inicial (T1 a T6) e Adendos 1 a 35. |
 | `README.md` | Situação, tese do Léo, fatos conferidos e resultados até o Adendo 22. Os Adendos 23 a 31 estão resumidos aqui, na seção 4, e em `resultados/SINTESE_RECALCULO.txt`. |
 | `resultados/` | Um arquivo por teste. Os principais:<br>• `ADENDOxx_resultados.txt`: resumo de cada adendo;<br>• `testes_adendoxx_com_conferencia.json`: números completos e conferência independente;<br>• sínteses `RESUMO_TESES.txt`, `CACA_AO_FURO.txt` e `onde_pode_estar_a_fraude.txt`. |
 | `checagens/` | Posts e reels das redes checados: reel do Felipe Cecílio, post dos 84,7 segundos, "passo a passo da fraude", reel hugo.hal, relatório pericial do Instagram. |
@@ -116,6 +116,7 @@ Com tudo o que é público recalculado e atacado de novo, não apareceu marca de
 | 32 | Probabilidade de cada movimento de 2026 pelo histórico | O resultado não é improvável; o caminho (comparecimento subindo) é | `R32_probabilidade_dos_movimentos.txt` |
 | 33 | Vídeo "mesários fantasmas": mesmo número de mesário em cidades distantes (todos os logs do país) | O fato existe e a tese de segurança está certa; sem marca no voto | `ADENDO33_resultados.txt` |
 | 34 | Falhas de controle em volta da mesa (segurança) | Registro de mesário opcional e sem conferência; digital do mesário não barra liberação; sem marca de abuso | `ADENDO34_resultados.txt` |
+| 35 | Mapa dos controles da urna pelos logs | Rígida com o dado (cadastro, assinatura), frouxa com o operador (mesa, relógio digitado) | `ADENDO35_resultados.txt` |
 
 ### 4.3 O que decide, e a quem pedir
 
@@ -148,6 +149,8 @@ Leitura de todos os logs de urna dos dois turnos (1.004.354) e de uma amostra al
 - **Tamanho da porta:** 12,8% dos votos do 2º turno (16,4 milhões) entram sem a biometria do eleitor; só 1,55 ponto foi autorizado por mesário que a urna conferiu.
 - **Marca de abuso:** nenhuma. Liberação por mesário não conferido não traz mais voto nem mais comparecimento que a conferida (S8); seções com mesa sem nenhum conferido não têm mais comparecimento nem mais Lula (E17).
 - **O que decide e não é público:** lista de convocados, cadernos de votação, atas e os arquivos de digitais gravados pelas urnas.
+- **Conferência:** os adendos 33 a 35 foram rodados por um agente só; dois conferentes refizeram depois os números principais, sem divergência (`resultados/conferencia_R33_R35/CONFERENCIA.txt`). Os testes de efeito no voto não foram refeitos.
+- **Vídeo 2:** roteiro em `video/roteiro_seguranca_v1.md`, aguardando validação do Léo.
 - **Como refazer:** `scripts/analisar_R33_mesarios.py` (leitura dos 56 pacotes em fluxo, umas 7 horas com 12 conexões), `analisar_R33_censo.py`, `analisar_R34_seguranca.py` e `escrever_R33_R34.py`. Os números de título ficam só no disco de trabalho; o repositório leva pseudônimos.
 
 ## 5. Como rodar de novo com um modelo novo

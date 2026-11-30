@@ -10,7 +10,8 @@ resultados.
 Números: resultados/R33_mesarios_repetidos.json. Nenhum número de título vai para o repositório: seção, hora,
 contagens e pseudônimo.
 Feito por um agente só. Os casos citados foram conferidos por um segundo caminho de dados (o log da seção no site
-contra o pacote).
+contra o pacote). Depois, dois conferentes independentes refizeram os números principais com código próprio, sem
+divergência: resultados/conferencia_R33_R35/CONFERENCIA.txt (não cobre os testes de efeito no voto).
 A parte de segurança (o que a urna aceita sem conferir e o que isso permite) está em
 resultados/ADENDO34_resultados.txt.
 

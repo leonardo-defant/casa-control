@@ -80,7 +80,7 @@ Registro: Adendo 33, commit 26e8b09 (30/11/2026 00:35:06 UTC), antes de abrir qu
 Vídeo: Paulo Figueiredo Show, https://www.youtube.com/watch?v=8GxZgXavKXA, sobre o achado do procurador Felipe Gimenez (MS).
 Dados: os pacotes "arquivos transmitidos para totalização" do TSE ({cobtxt}), lidos em fluxo, {n(logs)} logs de urna; coordenadas dos locais de votação do TSE; logs inteiros de {n(sum(F['conferencia_site_x_pacote'].values())) if F else 'n/d'} seções pelo site de resultados.
 Números: resultados/R33_mesarios_repetidos.json. Nenhum número de título vai para o repositório: seção, hora, contagens e pseudônimo.
-Feito por um agente só. Os casos citados foram conferidos por um segundo caminho de dados (o log da seção no site contra o pacote).
+Feito por um agente só. Os casos citados foram conferidos por um segundo caminho de dados (o log da seção no site contra o pacote). Depois, dois conferentes independentes refizeram os números principais com código próprio, sem divergência: resultados/conferencia_R33_R35/CONFERENCIA.txt (não cobre os testes de efeito no voto).
 A parte de segurança (o que a urna aceita sem conferir e o que isso permite) está em resultados/ADENDO34_resultados.txt.
 '''))
     imp1, imp2 = E18['1t'], E18['2t']
@@ -249,7 +249,7 @@ A parte de segurança (o que a urna aceita sem conferir e o que isso permite) es
 Registro: Adendo 34, commit 0b861db (30/11/2026 05:45:35 UTC), antes de rodar. Decisões F1 a F6 e G1 a G5 em scripts/analisar_R34_seguranca.py, em commit anterior à conta (G5, a do encerramento, foi escrita depois de uma primeira rodada à mão e está marcada assim).
 Origem: o vídeo checado no Adendo 33 sustenta que a urna é frágil por aceitar o mesmo número de mesário em seções a centenas de km. Aqui a pergunta é de auditoria: o que a urna confere, o que aceita sem conferir, o que isso permite passar, e que marca um abuso deixaria. É detecção. Não há aqui modo de explorar nada.
 Dados: extrato nacional dos logs do Adendo 33 ({cobtxt}) e amostra aleatória de {Am['logs_lidos']} seções do 2º turno (reproducao/R34_amostra_400_secoes_2t.txt, semente 20261130), log inteiro, {n(Am['votos_no_log'])} votos; os votos lidos no log batem com o comparecimento oficial em todas ({n(Am['comparecimento_na_base'])}).
-Feito por um agente só. As parcelas por canal são comparadas com as do Adendo 24, que teve conferente.
+Feito por um agente só. As parcelas por canal são comparadas com as do Adendo 24, que teve conferente. Depois, dois conferentes independentes refizeram os números principais com código próprio, sem divergência: resultados/conferencia_R33_R35/CONFERENCIA.txt (não cobre S8).
 '''))
     u.append('\nRESUMO\n')
     u.append(bloco(f'''

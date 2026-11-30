@@ -1,0 +1,890 @@
+{
+ "1t": {
+  "B10": {
+   "C": {
+    "imp_dif|1-10min": 16,
+    "imp_dif|1-60s": 6,
+    "imp_dif|10-60min": 5,
+    "imp_dist|10-50": 10,
+    "imp_dist|2-10": 3,
+    "imp_dist|300+": 6,
+    "imp_dist|50-300": 8,
+    "pares": 7457,
+    "pares_avaliados": 373,
+    "pares_aviao": 11,
+    "pares_com_mediana": 3,
+    "pares_dist_ge2": 172,
+    "pares_fora_mesmo_local": 374,
+    "pares_impossiveis": 27,
+    "pares_mesmo_local": 7083,
+    "pares_pulados_sem_coord": 1
+   },
+   "aviao_por_classe": {
+    "UFs diferentes": 3,
+    "municipios diferentes": 8
+   },
+   "desses_acima_900": 11,
+   "impossivel_por_classe": {
+    "UFs diferentes": 3,
+    "mesmo municipio": 7,
+    "municipios diferentes": 17
+   },
+   "titulos_com_par_impossivel": 27
+  },
+  "B10_variante_mediana_por_local_distinto": {
+   "C": {
+    "imp_dif|1-10min": 16,
+    "imp_dif|1-60s": 6,
+    "imp_dif|10-60min": 5,
+    "imp_dist|10-50": 10,
+    "imp_dist|2-10": 3,
+    "imp_dist|300+": 6,
+    "imp_dist|50-300": 8,
+    "pares": 7457,
+    "pares_avaliados": 373,
+    "pares_aviao": 11,
+    "pares_com_mediana": 3,
+    "pares_dist_ge2": 172,
+    "pares_fora_mesmo_local": 374,
+    "pares_impossiveis": 27,
+    "pares_mesmo_local": 7083,
+    "pares_pulados_sem_coord": 1
+   },
+   "aviao_por_classe": {
+    "UFs diferentes": 3,
+    "municipios diferentes": 8
+   },
+   "desses_acima_900": 11,
+   "impossivel_por_classe": {
+    "UFs diferentes": 3,
+    "mesmo municipio": 7,
+    "municipios diferentes": 17
+   },
+   "titulos_com_par_impossivel": 27
+  },
+  "B10_variante_sem_fuso": {
+   "C": {
+    "imp_dif|1-10min": 16,
+    "imp_dif|1-60s": 6,
+    "imp_dif|10-60min": 5,
+    "imp_dist|10-50": 10,
+    "imp_dist|2-10": 3,
+    "imp_dist|300+": 6,
+    "imp_dist|50-300": 8,
+    "pares": 7457,
+    "pares_avaliados": 373,
+    "pares_aviao": 11,
+    "pares_com_mediana": 3,
+    "pares_dist_ge2": 172,
+    "pares_fora_mesmo_local": 374,
+    "pares_impossiveis": 27,
+    "pares_mesmo_local": 7083,
+    "pares_pulados_sem_coord": 1
+   },
+   "aviao_por_classe": {
+    "UFs diferentes": 3,
+    "municipios diferentes": 8
+   },
+   "desses_acima_900": 11,
+   "impossivel_por_classe": {
+    "UFs diferentes": 3,
+    "mesmo municipio": 7,
+    "municipios diferentes": 17
+   },
+   "titulos_com_par_impossivel": 27
+  },
+  "B10_variante_so_reg_sem_hb": {
+   "C": {
+    "imp_dif|1-10min": 15,
+    "imp_dif|1-60s": 6,
+    "imp_dif|10-60min": 6,
+    "imp_dist|10-50": 10,
+    "imp_dist|2-10": 3,
+    "imp_dist|300+": 6,
+    "imp_dist|50-300": 8,
+    "pares": 7457,
+    "pares_avaliados": 373,
+    "pares_aviao": 11,
+    "pares_com_mediana": 3,
+    "pares_dist_ge2": 172,
+    "pares_fora_mesmo_local": 374,
+    "pares_impossiveis": 27,
+    "pares_mesmo_local": 7083,
+    "pares_pulados_sem_coord": 1
+   },
+   "aviao_por_classe": {
+    "UFs diferentes": 3,
+    "municipios diferentes": 8
+   },
+   "desses_acima_900": 11,
+   "impossivel_por_classe": {
+    "UFs diferentes": 3,
+    "mesmo municipio": 7,
+    "municipios diferentes": 17
+   },
+   "titulos_com_par_impossivel": 27
+  },
+  "B8": {
+   "UFs diferentes": 3,
+   "UFs diferentes|2": 3,
+   "mesmo municipio": 7140,
+   "mesmo municipio|2": 7008,
+   "mesmo municipio|3": 122,
+   "mesmo municipio|4": 10,
+   "municipios diferentes": 20,
+   "municipios diferentes|2": 20,
+   "n|2": 7031,
+   "n|3": 122,
+   "n|4": 10
+  },
+  "B8_dist_nsec(6=6+)": {
+   "1": 1979763,
+   "2": 7031,
+   "3": 122,
+   "4": 10,
+   "5": 1,
+   "6": 4
+  },
+  "B8_ge5": 5,
+  "B8_titulos_tipo_B6": {
+   "2a4": 1
+  },
+  "B8_total_2a4": 7163,
+  "B8_variante_titulo_normalizado": {
+   "1": 1979763,
+   "2a4": 7163,
+   "ge5": 5
+  },
+  "B9": [
+   {
+    "coord_a": "propria",
+    "coord_b": "propria",
+    "dist_km": 786.14,
+    "mesmo_local": false,
+    "n_titulos_unidade_nas_duas": 1,
+    "par": [
+     "PA|4332|13|344",
+     "PA|5690|60|50"
+    ],
+    "secao_a_lida": true,
+    "secao_b_lida": true,
+    "titulos": [
+     {
+      "fases(a,b)": [
+       [
+        "P",
+        "P"
+       ]
+      ],
+      "fases_todas_a": [
+       [
+        "A",
+        1
+       ],
+       [
+        "P",
+        1
+       ]
+      ],
+      "fases_todas_b": [
+       [
+        "P",
+        1
+       ]
+      ],
+      "hb_n_a": 2,
+      "hb_n_b": 0,
+      "menor_dif_presenca_s": 2,
+      "menor_dif_reg_s": 2,
+      "n_linhas_rg_a": 2,
+      "n_linhas_rg_b": 1,
+      "n_secoes_em_que_e_unidade_no_turno": 2,
+      "titulo_ordinal": 1,
+      "velocidade_kmh": 1415052.0
+     }
+    ]
+   },
+   {
+    "coord_a": "propria",
+    "coord_b": "propria",
+    "dist_km": 130.21,
+    "mesmo_local": false,
+    "n_titulos_unidade_nas_duas": 1,
+    "par": [
+     "SP|66397|66|200",
+     "SP|71072|255|478"
+    ],
+    "secao_a_lida": true,
+    "secao_b_lida": true,
+    "titulos": [
+     {
+      "fases(a,b)": [
+       [
+        "P",
+        "P"
+       ]
+      ],
+      "fases_todas_a": [
+       [
+        "A",
+        1
+       ],
+       [
+        "P",
+        1
+       ]
+      ],
+      "fases_todas_b": [
+       [
+        "P",
+        1
+       ]
+      ],
+      "hb_n_a": 0,
+      "hb_n_b": 0,
+      "menor_dif_presenca_s": 23,
+      "menor_dif_reg_s": 23,
+      "n_linhas_rg_a": 2,
+      "n_linhas_rg_b": 1,
+      "n_secoes_em_que_e_unidade_no_turno": 2,
+      "titulo_ordinal": 1,
+      "velocidade_kmh": 20380.7
+     }
+    ]
+   }
+  ],
+  "S": {
+   "b4_sec": 204,
+   "b4_sem_reg": 157,
+   "b4_votos": 44784,
+   "b5_base": 498935,
+   "b5_fase_t0|D": 6610,
+   "b5_fase_t0|P": 2998,
+   "b5_sec_ge10": 8709,
+   "b5_sec_gt0": 9608,
+   "b5_todos_os_votos_antes": 4801,
+   "b5_votos_antes": 1649173,
+   "b6_lib": 9,
+   "b6_unid": 8,
+   "fase|'A'": 2154805,
+   "fase|'D'": 216131,
+   "fase|'P'": 1890191,
+   "hb_entradas": 696172,
+   "hb_fora_lib": 7,
+   "hb_fora_unid": 2,
+   "hb_lib_total": 5124679,
+   "k_repetido": 0,
+   "libv|conferida": 1879941,
+   "libv|eleitor_conf0": 266727,
+   "libv|eleitor_semconf": 26148,
+   "libv|nao_eleitor": 2951856,
+   "libv|sem_es": 0,
+   "lib|conferida": 1879941,
+   "lib|eleitor_conf0": 266727,
+   "lib|eleitor_semconf": 26148,
+   "lib|nao_eleitor": 2951856,
+   "lib|sem_es": 0,
+   "linhas": 499176,
+   "linhas_reg": 4261127,
+   "pares_sem_rg": 5664,
+   "rg|0": 299122,
+   "rg|1": 3748471,
+   "rg|2": 213534,
+   "sec_com_unid": 498972,
+   "sec_nv20": 499139,
+   "sec_sem_conferida": 188955,
+   "sec_sem_conferida_v": 188955,
+   "secoes": 499176,
+   "titfmt|12|True": 4261127,
+   "unid_com_hb": 696170,
+   "unidades": 1994267,
+   "uv|conferida": 531255,
+   "uv|eleitor_conf0": 104697,
+   "uv|eleitor_semconf": 17662,
+   "uv|nao_eleitor": 1335922,
+   "uv|sem_es": 4731,
+   "u|conferida": 531256,
+   "u|eleitor_conf0": 104696,
+   "u|eleitor_semconf": 17662,
+   "u|nao_eleitor": 1335922,
+   "u|sem_es": 4731,
+   "votos": 125275244,
+   "votos_hora_ge_20h": 17835,
+   "votos_hora_ge_86400": 0,
+   "votos_hora_lt_6h": 0
+  },
+  "cobertura": {
+   "AC": [
+    "inteiro",
+    1
+   ],
+   "AL": [
+    "inteiro",
+    3
+   ],
+   "AM": [
+    "inteiro",
+    3
+   ],
+   "AP": [
+    "inteiro",
+    1
+   ],
+   "BA": [
+    "inteiro",
+    12
+   ],
+   "CE": [
+    "inteiro",
+    8
+   ],
+   "DF": [
+    "inteiro",
+    3
+   ],
+   "ES": [
+    "inteiro",
+    4
+   ],
+   "GO": [
+    "inteiro",
+    6
+   ],
+   "MA": [
+    "inteiro",
+    7
+   ],
+   "MG": [
+    "fatias",
+    20
+   ],
+   "MS": [
+    "inteiro",
+    3
+   ],
+   "MT": [
+    "inteiro",
+    3
+   ],
+   "PA": [
+    "inteiro",
+    7
+   ],
+   "PB": [
+    "inteiro",
+    4
+   ],
+   "PE": [
+    "inteiro",
+    8
+   ],
+   "PI": [
+    "inteiro",
+    4
+   ],
+   "PR": [
+    "inteiro",
+    10
+   ],
+   "RJ": [
+    "inteiro",
+    13
+   ],
+   "RN": [
+    "inteiro",
+    3
+   ],
+   "RO": [
+    "inteiro",
+    2
+   ],
+   "RR": [
+    "inteiro",
+    1
+   ],
+   "RS": [
+    "inteiro",
+    10
+   ],
+   "SC": [
+    "inteiro",
+    6
+   ],
+   "SE": [
+    "inteiro",
+    2
+   ],
+   "SP": [
+    "fatias",
+    40
+   ],
+   "TO": [
+    "inteiro",
+    2
+   ],
+   "ZZ": [
+    "inteiro",
+    1
+   ]
+  },
+  "sec_por_uf": {
+   "AC": 2270,
+   "AL": 7101,
+   "AM": 8157,
+   "AP": 1914,
+   "BA": 35476,
+   "CE": 23765,
+   "DF": 6969,
+   "ES": 9844,
+   "GO": 15686,
+   "MA": 18093,
+   "MG": 52060,
+   "MS": 7106,
+   "MT": 8287,
+   "PA": 20827,
+   "PB": 10712,
+   "PE": 21418,
+   "PI": 10225,
+   "PR": 27142,
+   "RJ": 37675,
+   "RN": 8115,
+   "RO": 4698,
+   "RR": 1519,
+   "RS": 27547,
+   "SC": 17326,
+   "SE": 5923,
+   "SP": 103656,
+   "TO": 4384,
+   "ZZ": 1281
+  },
+  "secoes_extrato_fora_do_arquivo_locais": 0,
+  "secoes_extrato_sem_coord_propria": 3017,
+  "titulos_distintos": 1986931,
+  "titulos_distintos_normalizados": 1986931,
+  "ufs_sem_partes": []
+ },
+ "2t": {
+  "B10": {
+   "C": {
+    "imp_dif|1-10min": 13,
+    "imp_dif|1-60s": 9,
+    "imp_dif|10-60min": 4,
+    "imp_dist|10-50": 12,
+    "imp_dist|2-10": 5,
+    "imp_dist|300+": 5,
+    "imp_dist|50-300": 4,
+    "pares": 5081,
+    "pares_avaliados": 332,
+    "pares_aviao": 13,
+    "pares_com_mediana": 2,
+    "pares_dist_ge2": 152,
+    "pares_fora_mesmo_local": 333,
+    "pares_impossiveis": 26,
+    "pares_mesmo_local": 4748,
+    "pares_pulados_sem_coord": 1
+   },
+   "aviao_por_classe": {
+    "UFs diferentes": 3,
+    "mesmo municipio": 5,
+    "municipios diferentes": 5
+   },
+   "desses_acima_900": 13,
+   "impossivel_por_classe": {
+    "UFs diferentes": 4,
+    "mesmo municipio": 11,
+    "municipios diferentes": 11
+   },
+   "titulos_com_par_impossivel": 26
+  },
+  "B10_variante_mediana_por_local_distinto": {
+   "C": {
+    "imp_dif|1-10min": 13,
+    "imp_dif|1-60s": 9,
+    "imp_dif|10-60min": 4,
+    "imp_dist|10-50": 12,
+    "imp_dist|2-10": 5,
+    "imp_dist|300+": 5,
+    "imp_dist|50-300": 4,
+    "pares": 5081,
+    "pares_avaliados": 332,
+    "pares_aviao": 13,
+    "pares_com_mediana": 2,
+    "pares_dist_ge2": 153,
+    "pares_fora_mesmo_local": 333,
+    "pares_impossiveis": 26,
+    "pares_mesmo_local": 4748,
+    "pares_pulados_sem_coord": 1
+   },
+   "aviao_por_classe": {
+    "UFs diferentes": 3,
+    "mesmo municipio": 5,
+    "municipios diferentes": 5
+   },
+   "desses_acima_900": 13,
+   "impossivel_por_classe": {
+    "UFs diferentes": 4,
+    "mesmo municipio": 11,
+    "municipios diferentes": 11
+   },
+   "titulos_com_par_impossivel": 26
+  },
+  "B10_variante_sem_fuso": {
+   "C": {
+    "imp_dif|1-10min": 13,
+    "imp_dif|1-60s": 9,
+    "imp_dif|10-60min": 4,
+    "imp_dist|10-50": 12,
+    "imp_dist|2-10": 5,
+    "imp_dist|300+": 5,
+    "imp_dist|50-300": 4,
+    "pares": 5081,
+    "pares_avaliados": 332,
+    "pares_aviao": 13,
+    "pares_com_mediana": 2,
+    "pares_dist_ge2": 152,
+    "pares_fora_mesmo_local": 333,
+    "pares_impossiveis": 26,
+    "pares_mesmo_local": 4748,
+    "pares_pulados_sem_coord": 1
+   },
+   "aviao_por_classe": {
+    "UFs diferentes": 3,
+    "mesmo municipio": 5,
+    "municipios diferentes": 5
+   },
+   "desses_acima_900": 13,
+   "impossivel_por_classe": {
+    "UFs diferentes": 4,
+    "mesmo municipio": 11,
+    "municipios diferentes": 11
+   },
+   "titulos_com_par_impossivel": 26
+  },
+  "B10_variante_so_reg_sem_hb": {
+   "C": {
+    "imp_dif|1-10min": 13,
+    "imp_dif|1-60s": 8,
+    "imp_dif|10-60min": 4,
+    "imp_dist|10-50": 11,
+    "imp_dist|2-10": 5,
+    "imp_dist|300+": 5,
+    "imp_dist|50-300": 4,
+    "pares": 5081,
+    "pares_avaliados": 332,
+    "pares_aviao": 12,
+    "pares_com_mediana": 2,
+    "pares_dist_ge2": 152,
+    "pares_fora_mesmo_local": 333,
+    "pares_impossiveis": 25,
+    "pares_mesmo_local": 4748,
+    "pares_pulados_sem_coord": 1
+   },
+   "aviao_por_classe": {
+    "UFs diferentes": 3,
+    "mesmo municipio": 5,
+    "municipios diferentes": 4
+   },
+   "desses_acima_900": 12,
+   "impossivel_por_classe": {
+    "UFs diferentes": 4,
+    "mesmo municipio": 11,
+    "municipios diferentes": 10
+   },
+   "titulos_com_par_impossivel": 25
+  },
+  "B8": {
+   "UFs diferentes": 4,
+   "UFs diferentes|2": 4,
+   "mesmo municipio": 4798,
+   "mesmo municipio|2": 4692,
+   "mesmo municipio|3": 89,
+   "mesmo municipio|4": 17,
+   "municipios diferentes": 16,
+   "municipios diferentes|2": 16,
+   "n|2": 4712,
+   "n|3": 89,
+   "n|4": 17
+  },
+  "B8_dist_nsec(6=6+)": {
+   "1": 1983555,
+   "2": 4712,
+   "3": 89,
+   "4": 17,
+   "5": 2
+  },
+  "B8_ge5": 2,
+  "B8_titulos_tipo_B6": {},
+  "B8_total_2a4": 4818,
+  "B8_variante_titulo_normalizado": {
+   "1": 1983555,
+   "2a4": 4818,
+   "ge5": 2
+  },
+  "B9": [
+   {
+    "coord_a": "propria",
+    "coord_b": "propria",
+    "dist_km": 804.7,
+    "mesmo_local": false,
+    "n_titulos_unidade_nas_duas": 1,
+    "par": [
+     "BA|38075|122|643",
+     "BA|34436|66|249"
+    ],
+    "secao_a_lida": true,
+    "secao_b_lida": true,
+    "titulos": [
+     {
+      "fases(a,b)": [
+       [
+        "P",
+        "P"
+       ]
+      ],
+      "fases_todas_a": [
+       [
+        "A",
+        1
+       ],
+       [
+        "P",
+        1
+       ]
+      ],
+      "fases_todas_b": [
+       [
+        "P",
+        1
+       ]
+      ],
+      "hb_n_a": 0,
+      "hb_n_b": 0,
+      "menor_dif_presenca_s": 22,
+      "menor_dif_reg_s": 22,
+      "n_linhas_rg_a": 2,
+      "n_linhas_rg_b": 1,
+      "n_secoes_em_que_e_unidade_no_turno": 2,
+      "titulo_ordinal": 1,
+      "velocidade_kmh": 131678.2
+     }
+    ]
+   }
+  ],
+  "S": {
+   "b4_sec": 89,
+   "b4_sem_reg": 62,
+   "b4_votos": 20688,
+   "b5_base": 499029,
+   "b5_fase_t0|A": 1,
+   "b5_fase_t0|D": 3011,
+   "b5_fase_t0|P": 1171,
+   "b5_sec_ge10": 3629,
+   "b5_sec_gt0": 4183,
+   "b5_todos_os_votos_antes": 1822,
+   "b5_votos_antes": 607439,
+   "b6_lib": 11,
+   "b6_unid": 4,
+   "fase|'A'": 2115805,
+   "fase|'D'": 210473,
+   "fase|'P'": 1899931,
+   "hb_entradas": 754751,
+   "hb_fora_lib": 22,
+   "hb_fora_unid": 2,
+   "hb_lib_total": 5842013,
+   "k_repetido": 0,
+   "libv|conferida": 2144335,
+   "libv|eleitor_conf0": 298353,
+   "libv|eleitor_semconf": 31600,
+   "libv|nao_eleitor": 3367703,
+   "libv|sem_es": 0,
+   "lib|conferida": 2144335,
+   "lib|eleitor_conf0": 298353,
+   "lib|eleitor_semconf": 31600,
+   "lib|nao_eleitor": 3367703,
+   "lib|sem_es": 0,
+   "linhas": 499178,
+   "linhas_reg": 4226209,
+   "pares_sem_rg": 3682,
+   "rg|0": 231522,
+   "rg|1": 3805488,
+   "rg|2": 189199,
+   "sec_com_unid": 499089,
+   "sec_nv20": 499118,
+   "sec_sem_conferida": 190646,
+   "sec_sem_conferida_v": 190646,
+   "secoes": 499178,
+   "titfmt|12|True": 4226209,
+   "unid_com_hb": 754749,
+   "unidades": 1993324,
+   "uv|conferida": 526666,
+   "uv|eleitor_conf0": 99528,
+   "uv|eleitor_semconf": 17274,
+   "uv|nao_eleitor": 1345133,
+   "uv|sem_es": 4723,
+   "u|conferida": 526666,
+   "u|eleitor_conf0": 99528,
+   "u|eleitor_semconf": 17274,
+   "u|nao_eleitor": 1345133,
+   "u|sem_es": 4723,
+   "votos": 128235724,
+   "votos_hora_ge_20h": 0,
+   "votos_hora_ge_86400": 0,
+   "votos_hora_lt_6h": 0
+  },
+  "cobertura": {
+   "AC": [
+    "inteiro",
+    1
+   ],
+   "AL": [
+    "inteiro",
+    3
+   ],
+   "AM": [
+    "inteiro",
+    3
+   ],
+   "AP": [
+    "inteiro",
+    1
+   ],
+   "BA": [
+    "inteiro",
+    12
+   ],
+   "CE": [
+    "inteiro",
+    8
+   ],
+   "DF": [
+    "inteiro",
+    3
+   ],
+   "ES": [
+    "inteiro",
+    4
+   ],
+   "GO": [
+    "fatias",
+    6
+   ],
+   "MA": [
+    "inteiro",
+    7
+   ],
+   "MG": [
+    "fatias",
+    20
+   ],
+   "MS": [
+    "inteiro",
+    3
+   ],
+   "MT": [
+    "inteiro",
+    3
+   ],
+   "PA": [
+    "inteiro",
+    7
+   ],
+   "PB": [
+    "inteiro",
+    4
+   ],
+   "PE": [
+    "inteiro",
+    8
+   ],
+   "PI": [
+    "inteiro",
+    4
+   ],
+   "PR": [
+    "inteiro",
+    10
+   ],
+   "RJ": [
+    "inteiro",
+    13
+   ],
+   "RN": [
+    "inteiro",
+    3
+   ],
+   "RO": [
+    "inteiro",
+    2
+   ],
+   "RR": [
+    "inteiro",
+    1
+   ],
+   "RS": [
+    "inteiro",
+    10
+   ],
+   "SC": [
+    "fatias",
+    6
+   ],
+   "SE": [
+    "inteiro",
+    2
+   ],
+   "SP": [
+    "fatias",
+    40
+   ],
+   "TO": [
+    "inteiro",
+    2
+   ],
+   "ZZ": [
+    "inteiro",
+    1
+   ]
+  },
+  "sec_por_uf": {
+   "AC": 2270,
+   "AL": 7101,
+   "AM": 8157,
+   "AP": 1914,
+   "BA": 35476,
+   "CE": 23765,
+   "DF": 6969,
+   "ES": 9844,
+   "GO": 15686,
+   "MA": 18093,
+   "MG": 52062,
+   "MS": 7106,
+   "MT": 8287,
+   "PA": 20827,
+   "PB": 10712,
+   "PE": 21418,
+   "PI": 10225,
+   "PR": 27142,
+   "RJ": 37675,
+   "RN": 8115,
+   "RO": 4698,
+   "RR": 1519,
+   "RS": 27547,
+   "SC": 17326,
+   "SE": 5923,
+   "SP": 103656,
+   "TO": 4384,
+   "ZZ": 1281
+  },
+  "secoes_extrato_fora_do_arquivo_locais": 0,
+  "secoes_extrato_sem_coord_propria": 3145,
+  "titulos_distintos": 1988375,
+  "titulos_distintos_normalizados": 1988375,
+  "ufs_sem_partes": []
+ },
+ "locais_info": {
+  "linhas_sem_coord|1": 4733,
+  "linhas_sem_coord|2": 4861,
+  "linhas|1": 517179,
+  "linhas|2": 517179
+ }
+}

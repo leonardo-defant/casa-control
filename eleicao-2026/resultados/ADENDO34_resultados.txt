@@ -8,7 +8,9 @@ passar, e que marca um abuso deixaria. É detecção. Não há aqui modo de expl
 Dados: extrato nacional dos logs do Adendo 33 (as 27 UFs e o exterior, nos dois turnos) e amostra aleatória de 400
 seções do 2º turno (reproducao/R34_amostra_400_secoes_2t.txt, semente 20261130), log inteiro, 103.075 votos; os votos
 lidos no log batem com o comparecimento oficial em todas (103.075).
-Feito por um agente só. As parcelas por canal são comparadas com as do Adendo 24, que teve conferente.
+Feito por um agente só. As parcelas por canal são comparadas com as do Adendo 24, que teve conferente. Depois, dois
+conferentes independentes refizeram os números principais com código próprio, sem divergência:
+resultados/conferencia_R33_R35/CONFERENCIA.txt (não cobre S8).
 
 RESUMO
 A urna confere bem uma coisa: a digital do eleitor contra o cadastro da seção. 87,2% dos votos do 2º turno entram

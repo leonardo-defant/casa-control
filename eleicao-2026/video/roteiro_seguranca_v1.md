@@ -3,7 +3,7 @@
 Duração: cerca de 3 minutos e 40 segundos (577 palavras de fala, a 165 por minuto; há um corte de 90 segundos indicado no fim). Vertical 9:16. Narração na voz do Léo (Higgsfield, voz "Léo"). Motion graphics didático, mesmo padrão do primeiro vídeo: fundo escuro, números grandes, mapa de pontos.
 
 Regras do vídeo:
-- Todo número na tela e na fala vem de `resultados/ADENDO33_resultados.txt`, `ADENDO34_resultados.txt` e `ADENDO35_resultados.txt`, e passa por conferência independente antes de gerar qualquer mídia paga. A conferência está rodando (dois conferentes com código próprio).
+- Todo número na tela e na fala vem de `resultados/ADENDO33_resultados.txt`, `ADENDO34_resultados.txt` e `ADENDO35_resultados.txt`, e passa por conferência independente antes de gerar qualquer mídia paga. A conferência terminou em 30/11: dois conferentes com código próprio, nenhuma divergência (`resultados/conferencia_R33_R35/CONFERENCIA.txt`).
 - O vídeo afirma uma falha de segurança, que está nos logs públicos. Não afirma fraude, e diz com todas as letras o que foi testado e não apareceu.
 - Nenhum número de título de mesário na tela (sempre mascarado). Nenhuma imagem gerada de rosto de pessoa real. Nenhum logotipo do TSE.
 - O vídeo descreve o que a urna deixa de conferir. Não ensina ninguém a usar isso.
@@ -28,7 +28,7 @@ Cenas 1, 3 (só as duas primeiras frases e a contagem), 5, 6, 7, 8 (só "Isso pr
 ## O que está pendente antes de produzir
 
 1. Sua validação do texto, cena por cena.
-2. A conferência independente dos números (rodando). Se algum número mudar, o roteiro muda junto e eu aviso qual.
+2. Conferência independente dos números: feita, sem divergência. Os "cerca de 14 milhões" da cena 7 são 14,4 milhões, entre 13,2 e 15,6 (amostra de 400 seções). Os "2,0 milhões" caem para 1,8 se só valer mesário conferido antes da liberação.
 3. Decisões suas: título; duração (a versão inteira, de 3 min 40 s, ou o corte de 90 segundos); se cita o procurador pelo nome (hoje está "um procurador de Mato Grosso do Sul"); se o rodapé final leva endereço do repositório.
 
 ## Produção (igual ao primeiro vídeo)
@@ -37,4 +37,4 @@ Cenas 1, 3 (só as duas primeiras frases e a contagem), 5, 6, 7, 8 (só "Isso pr
 2. Fundos e transições: Higgsfield, sem rostos de pessoas reais e sem marca do TSE.
 3. Narração: Higgsfield, voz "Léo", cena por cena.
 4. Montagem com legenda queimada (`video/motor/montar_video.py`).
-5. Nada pago é gerado antes da sua validação e do fim da conferência.
+5. Nada pago é gerado antes da sua validação.

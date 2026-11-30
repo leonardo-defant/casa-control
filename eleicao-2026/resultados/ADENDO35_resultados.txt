@@ -1,7 +1,9 @@
 ADENDO 35: MAPA DOS CONTROLES DA URNA PELOS LOGS, O QUE BARRA E O QUE SÓ REGISTRA (RESULTADOS)
 
 Registro: Adendo 35, commit 690546f (30/11/2026 12:03:31 UTC); V7 em f28ffad (12:07:17 UTC), antes de rodar.
-Levantamento descritivo, feito por um agente só, sem conferente. Script: scripts/analisar_R35_mapa_controles.py.
+Levantamento descritivo, feito por um agente só. Script: scripts/analisar_R35_mapa_controles.py. Um conferente
+independente refez depois as contagens da amostra (assinaturas, relógio, encerramento, voto repetido), sem
+divergência: resultados/conferencia_R33_R35/CONFERENCIA.txt (não cobre V7).
 Números: resultados/R35_mapa_controles.json. Dados: os logs inteiros das 400 seções da amostra aleatória do Adendo 34
 (todos os dias gravados no arquivo) e os instantes de voto de todos os logs do país.
 Pergunta: se a urna aceita mesário sem conferir, o que mais ela aceita, e o que isso diz da segurança em geral?
