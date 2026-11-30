@@ -32,6 +32,12 @@ G3. S8 (país): por seção com os dois turnos. v = liberações por mesário co
     y = variação entre os turnos dos votos de Lula por 100 aptos contra [variação de (v+u), variação de u]. O
     coeficiente de u é a diferença registrada (voto de Lula por liberação não conferida a mais, além do que rende
     uma liberação conferida). O mesmo com o comparecimento e, como espelho, com os votos de Flávio. Sem peso.
+G4. Acrescentada depois da rodada parcial de S2, S3(a) e S8 (22 UFs no 1º turno, 17 no 2º), antes de rodar: (a)
+    para S1, a digital que não bate é da pessoa ou do dia? Para cada título que é eleitor da seção e foi registrado
+    na mesma seção nos dois turnos, tabela bateu ou não bateu no 1º contra o 2º turno. Descritivo. (b) Lista de até
+    10 seções do 2º turno para conferir S2 no log inteiro do site: as 5 maiores sem mesário registrado e as 5 com
+    mais votos antes do primeiro registro (TRAB/l7_s2.txt). (c) Fase em que aparecem os números comprovadamente
+    errados (manhã, durante, encerramento). Descritivo.
 """
 import array, collections, glob, gzip, io, json, math, os, re, statistics, sys, zipfile
 
@@ -316,6 +322,28 @@ def pais():
                   'por_situacao_do_numero': {g: {'liberacoes': v, 'pct': 100 * v / tot if tot else None, 'registros': n_un[g]} for g, v in sorted(c.items(), key=lambda x: -x[1])},
                   'liberacoes_por_titulo_nao_registrado': desc[tn]['liberacoes_por_titulo_nao_registrado']}
     R['S3a_quem_autoriza_a_liberacao_manual'] = s3
+    # ---------------- G4
+    tab = collections.Counter()
+    for k, u1 in mesa['1t'].items():
+        u2 = mesa['2t'].get(k)
+        if not u2:
+            continue
+        for tit, x in u1.items():
+            y = u2.get(tit)
+            if y is None or x[1] != 1 or y[1] != 1 or x[2] is None or y[2] is None:
+                continue
+            tab[(x[2], y[2])] += 1
+    n11, n10, n01, n00 = tab[(1, 1)], tab[(1, 0)], tab[(0, 1)], tab[(0, 0)]
+    R['G4a_digital_do_mesario_eleitor_da_secao_nos_dois_turnos'] = {
+        'bateu_nos_dois': n11, 'bateu_no_1t_nao_no_2t': n10, 'nao_no_1t_bateu_no_2t': n01, 'nao_bateu_em_nenhum': n00,
+        'taxa_de_nao_bater_no_2t': (n10 + n00) / max(1, sum(tab.values())),
+        'taxa_de_nao_bater_no_2t_entre_os_que_nao_bateram_no_1t': n00 / max(1, n01 + n00),
+        'taxa_de_nao_bater_no_2t_entre_os_que_bateram_no_1t': n10 / max(1, n11 + n10)}
+    fases_err = {tn: dict(collections.Counter(''.join(sorted(mesa[tn][k][tit][3])) for k, tit in errados[tn])) for tn in ('1t', '2t')}
+    R['G4c_fases_dos_numeros_errados'] = fases_err
+    l7 = [k for k, n in s2['2t']['exemplos_sem_mesario'][:5]] + [x[0] for x in s2['2t']['exemplos_voto_antes (secao, votos, votos antes, primeiro voto, primeiro registro)'][:5]]
+    with open(TRAB + '/l7_s2.txt', 'w') as f:
+        f.write('\n'.join(l7) + '\n')
     # ---------------- S8
     ambos = sorted(set(cob['1t']) & set(cob['2t']))
     linhas = []
