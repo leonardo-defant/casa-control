@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Telas do vídeo 2: a urna não sabe quem está na mesa</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #0A0F1C; }
+  canvas { display: block; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// Telas do vídeo 2 (segurança da mesa), no mesmo motor do vídeo 1: cada cena é uma função do tempo local t (segundos),
+// desenhada no canvas quadro a quadro. Dados em window.DADOS (dados/seguranca.json) e plano em window.PLANO.
+// Todo número que aparece aqui está em resultados/ADENDO33, 34 e 35 e foi refeito por conferente independente
+// (resultados/conferencia_R33_R35/CONFERENCIA.txt). Nenhum número de título aparece: os números de urna são desenhados
+// como quadrados.
+const W = 1080, H = 1920;
+const cv = document.getElementById('c'), g = cv.getContext('2d');
+const COR = { fundo: '#0A0F1C', texto: '#E8ECF4', fraco: '#8A94A7', destaque: '#F5C451', ok: '#34D399', erro: '#F87171', azul: '#60A5FA',
+              linha: 'rgba(255,255,255,0.08)', cartao: 'rgba(255,255,255,0.05)' };
+const FONTE = 'Inter', MONO = 'JetBrains Mono';
+
+// ---------- utilidades (iguais às do vídeo 1) ----------
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const fase = (t, ini, dur) => clamp((t - ini) / dur);
+const suave = x => x * x * (3 - 2 * x);
+const saida = x => 1 - Math.pow(1 - x, 3);
+const mistura = (a, b, k) => a + (b - a) * k;
+let ALFA = 1;
+function rgba(hex, a) { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16 & 255},${n >> 8 & 255},${n & 255},${a})`; }
+function texto(s, x, y, tam, cor, peso = 700, alinhar = 'center', alfa = 1, fonte = FONTE) {
+  g.save(); g.globalAlpha = clamp(alfa * ALFA); g.fillStyle = cor; g.font = `${peso} ${tam}px "${fonte}"`;
+  g.textAlign = alinhar; g.textBaseline = 'middle'; g.fillText(s, x, y); g.restore();
+}
+function quebrar(s, larg, tam, peso) {
+  g.font = `${peso} ${tam}px "${FONTE}"`; const pal = s.split(' '); const linhas = []; let l = '';
+  for (const p of pal) { const t = l ? l + ' ' + p : p; if (g.measureText(t).width > larg && l) { linhas.push(l); l = p; } else l = t; }
+  if (l) linhas.push(l); return linhas;
+}
+function paragrafo(s, x, y, larg, tam, cor, peso = 600, alfa = 1, entrelinha = 1.25, alinhar = 'center') {
+  const ls = quebrar(s, larg, tam, peso);
+  ls.forEach((l, i) => texto(l, x, y + i * tam * entrelinha, tam, cor, peso, alinhar, alfa));
+  return ls.length * tam * entrelinha;
+}
+function caixa(x, y, w, h, r, cor, alfa = 1, borda = null, esp = 2) {
+  g.save(); g.globalAlpha = clamp(alfa * ALFA); g.beginPath(); g.roundRect(x, y, w, h, r); g.fillStyle = cor; g.fill();
+  if (borda) { g.strokeStyle = borda; g.lineWidth = esp; g.stroke(); } g.restore();
+}
+// L(n, reserva): início, em segundos da cena, da legenda n; sincroniza a animação com a fala
+const L = (n, reserva) => (window.CENA && window.CENA.legenda && window.CENA.legenda[n]) ? window.CENA.legenda[n][0] : reserva;
+const fmt = (n, casas = 0) => n.toLocaleString('pt-BR', { minimumFractionDigits: casas, maximumFractionDigits: casas });
+const entra = (t, t0, dur = 0.55) => saida(fase(t, t0 - 0.2, dur));
+
+function fundo(t) {
+  g.fillStyle = COR.fundo; g.fillRect(0, 0, W, H);
+  const rg = g.createRadialGradient(W / 2, 760, 60, W / 2, 760, 1100);
+  rg.addColorStop(0, 'rgba(245,196,81,0.07)'); rg.addColorStop(1, 'rgba(10,15,28,0)');
+  g.fillStyle = rg; g.fillRect(0, 0, W, H);
+  g.strokeStyle = COR.linha; g.lineWidth = 1;
+  const desl = (t * 6) % 60;
+  for (let x = -60 + desl; x < W; x += 60) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, H); g.stroke(); }
+  for (let y = -60 + desl; y < H; y += 60) { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); }
+  texto('ELEIÇÃO 2026 · QUEM OPERA A URNA', 60, 96, 30, COR.fraco, 700, 'left');
+  g.fillStyle = COR.destaque; g.fillRect(60, 124, 72, 6);
+  const p2 = window.PLANO.cenas[0].tipo.startsWith('s8');
+  g.font = `800 26px "${FONTE}"`; const s = p2 ? 'PARTE 2 DE 2' : 'PARTE 1 DE 2', w = g.measureText(s).width + 40;
+  caixa(W - 60 - w, 72, w, 48, 24, rgba(COR.destaque, 0.14), 1, rgba(COR.destaque, 0.7));
+  texto(s, W - 60 - w / 2, 97, 26, COR.destaque, 800);
+}
+function rodape(s, alfa = 1) { if (s) paragrafo('Fonte: ' + s, W / 2, 1838, 960, 24, COR.fraco, 500, 0.85 * alfa); }
+
+// ---------- elementos ----------
+function cartao(x, y, w, h, t0, t, titulo, corpo, corBarra, tamTit = 60) {
+  const k = entra(t, t0); if (k <= 0) return;
+  const dx = (1 - k) * 80;
+  caixa(x + dx, y, w, h, 28, COR.cartao, k, 'rgba(255,255,255,0.10)');
+  g.save(); g.globalAlpha = clamp(k * ALFA); g.fillStyle = corBarra; g.fillRect(x + dx, y + 26, 10, h - 52); g.restore();
+  texto(titulo, x + dx + 50, y + 30 + tamTit * 0.6, tamTit, COR.texto, 800, 'left', k);
+  paragrafo(corpo, x + dx + 50, y + 62 + tamTit * 1.15, w - 100, 34, COR.fraco, 500, k, 1.3, 'left');
+}
+function selo(s, x, y, k, cor = COR.destaque, tam = 30) {
+  if (k <= 0) return;
+  g.font = `800 ${tam}px "${FONTE}"`; const w = g.measureText(s).width + tam * 1.6, h = tam * 1.9;
+  caixa(x - w / 2, y - h / 2, w, h, h / 2, rgba(cor, 0.16), k, rgba(cor, 0.85));
+  texto(s, x, y + 1, tam, cor, 800, 'center', k);
+}
+function seloEsq(s, x, y, k, cor = COR.destaque, tam = 26) {
+  if (k <= 0) return 0;
+  g.font = `800 ${tam}px "${FONTE}"`; const w = g.measureText(s).width + tam * 1.6, h = tam * 1.9;
+  caixa(x, y - h / 2, w, h, h / 2, rgba(cor, 0.16), k, rgba(cor, 0.85));
+  texto(s, x + w / 2, y + 1, tam, cor, 800, 'center', k); return w;
+}
+function titulo(s, t, t0, y = 250, tam = 54) {
+  const k = entra(t, t0); if (k <= 0) return;
+  paragrafo(s, W / 2, y, 940, tam, COR.texto, 800, k, 1.18);
+}
+function seta(x1, y1, x2, y2, cor, k, esp = 6) {
+  if (k <= 0) return;
+  const xf = mistura(x1, x2, k), yf = mistura(y1, y2, k), a = Math.atan2(y2 - y1, x2 - x1);
+  g.save(); g.globalAlpha = clamp(ALFA); g.strokeStyle = cor; g.fillStyle = cor; g.lineWidth = esp; g.lineCap = 'round';
+  g.beginPath(); g.moveTo(x1, y1); g.lineTo(xf, yf); g.stroke();
+  if (k > 0.9) { g.beginPath(); g.moveTo(xf, yf); g.lineTo(xf - 22 * Math.cos(a - 0.45), yf - 22 * Math.sin(a - 0.45)); g.lineTo(xf - 22 * Math.cos(a + 0.45), yf - 22 * Math.sin(a + 0.45)); g.closePath(); g.fill(); }
+  g.restore();
+}
+function marca(x, y, r, tipo, k) {  // 'ok' = visto; 'erro' = xis
+  if (k <= 0) return;
+  const cor = tipo === 'ok' ? COR.ok : COR.erro;
+  g.save(); g.globalAlpha = clamp(k * ALFA); g.beginPath(); g.arc(x, y, r, 0, 6.2832); g.fillStyle = rgba(cor, 0.18); g.fill();
+  g.strokeStyle = cor; g.lineWidth = r * 0.22; g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath();
+  if (tipo === 'ok') { g.moveTo(x - r * 0.45, y + r * 0.02); g.lineTo(x - r * 0.1, y + r * 0.38); g.lineTo(x + r * 0.5, y - r * 0.35); }
+  else { g.moveTo(x - r * 0.38, y - r * 0.38); g.lineTo(x + r * 0.38, y + r * 0.38); g.moveTo(x + r * 0.38, y - r * 0.38); g.lineTo(x - r * 0.38, y + r * 0.38); }
+  g.stroke(); g.restore();
+}
+function digital(x, y, r, cor, k) {  // impressão digital estilizada
+  if (k <= 0) return;
+  g.save(); g.globalAlpha = clamp(k * ALFA); g.strokeStyle = cor; g.lineWidth = Math.max(3, r * 0.085); g.lineCap = 'round';
+  for (let i = 1; i <= 5; i++) { g.beginPath(); g.ellipse(x, y + r * 0.12, r * i / 5 * 0.78, r * i / 5, 0, Math.PI * (0.88 + 0.03 * i), Math.PI * (2.12 - 0.03 * i)); g.stroke(); }
+  g.beginPath(); g.moveTo(x, y - r * 0.1); g.lineTo(x, y + r * 0.55); g.stroke(); g.restore();
+}
+function cadeado(x, y, s, cor, k) {
+  if (k <= 0) return;
+  g.save(); g.globalAlpha = clamp(k * ALFA); g.strokeStyle = cor; g.lineWidth = s * 0.14; g.lineCap = 'round';
+  g.beginPath(); g.arc(x, y - s * 0.28, s * 0.3, Math.PI, 0); g.lineTo(x + s * 0.3, y - s * 0.02); g.moveTo(x - s * 0.3, y - s * 0.28); g.lineTo(x - s * 0.3, y - s * 0.02); g.stroke();
+  g.fillStyle = cor; g.beginPath(); g.roundRect(x - s * 0.46, y - s * 0.04, s * 0.92, s * 0.66, s * 0.12); g.fill(); g.restore();
+}
+function urna(x, y, w, k, quadrados) {
+  // urna estilizada; quadrados = lista de cores para os 12 dígitos na tela (null = sem número)
+  if (k <= 0) return;
+  const h = w * 0.74;
+  caixa(x, y, w, h, 26, '#1A2233', k, 'rgba(255,255,255,0.22)');
+  caixa(x + w * 0.06, y + h * 0.11, w * 0.58, h * 0.62, 14, '#0C1220', k, 'rgba(255,255,255,0.14)');
+  for (let r = 0; r < 4; r++) for (let c = 0; c < 3; c++)
+    caixa(x + w * 0.70 + c * w * 0.085, y + h * 0.16 + r * h * 0.13, w * 0.06, h * 0.085, 5, 'rgba(255,255,255,0.22)', k);
+  caixa(x + w * 0.70, y + h * 0.72, w * 0.23, h * 0.1, 6, rgba(COR.ok, 0.55), k);
+  if (quadrados) {
+    const lado = w * 0.036, vao = w * 0.0105, grupo = w * 0.02;
+    const larg = 12 * lado + 9 * vao + 2 * grupo; let px = x + w * 0.06 + (w * 0.58 - larg) / 2; const py = y + h * 0.11 + h * 0.31 - lado / 2;
+    quadrados.forEach((cor, i) => { caixa(px, py, lado, lado, 3, cor, k); px += lado + ((i % 4 === 3) ? grupo : vao); });
+  }
+}
+function painelLog(x, y, w, h, linhas, k, tam = 26) {
+  // linhas: [texto, alfa]
+  caixa(x, y, w, h, 20, '#070B14', k, 'rgba(255,255,255,0.14)');
+  g.save(); g.beginPath(); g.rect(x + 10, y + 10, w - 20, h - 20); g.clip();
+  linhas.forEach(([s, a, yy, cor]) => texto(s, x + 30, yy, tam, cor || '#B9C4D8', 500, 'left', k * a, MONO));
+  g.restore();
+}
+
+// ---------- mapa do Pará ----------
+let PARA = null, BRAG = null, RIOM = null;
+function prepararPara() {
+  const d = window.DADOS, kx = Math.cos(-4 * Math.PI / 180);
+  const lonMin = -58.95, lonMax = -45.9, latMax = 2.7, latMin = -9.95;
+  const larg = 780, esc = larg / ((lonMax - lonMin) * kx), ox = (W - larg) / 2, oy = 400;
+  const pj = ([la, lo]) => ({ x: ox + (lo - lonMin) * kx * esc, y: oy + (latMax - la) * esc });
+  let semente = 11; const aleat = () => (semente = (semente * 16807) % 2147483647) / 2147483647;
+  PARA = d.para.map(p => Object.assign(pj(p), { ordem: aleat() }));
+  BRAG = pj(d.braganca); RIOM = pj(d.riomaria);
+}
+function mapaPara(aparecer, alfa) {
+  if (!PARA) prepararPara();
+  g.save(); g.fillStyle = '#C9D1E0';
+  for (const p of PARA) {
+    const vis = clamp((aparecer - p.ordem * 0.85) / 0.15); if (vis <= 0) continue;
+    g.globalAlpha = clamp(0.5 * vis * alfa * ALFA); g.beginPath(); g.arc(p.x, p.y, 2.6, 0, 6.2832); g.fill();
+  }
+  g.restore();
+}
+function marcador(p, t, t0, nome, hora, cor) {
+  const k = entra(t, t0); if (k <= 0) return;
+  const pulso = (Math.sin((t - t0) * 4.2) + 1) / 2;
+  g.save(); g.globalAlpha = clamp(k * ALFA * 0.35 * (1 - pulso * 0.7)); g.fillStyle = cor; g.beginPath(); g.arc(p.x, p.y, 22 + pulso * 20, 0, 6.2832); g.fill(); g.restore();
+  g.save(); g.globalAlpha = clamp(k * ALFA); g.fillStyle = cor; g.beginPath(); g.arc(p.x, p.y, 13, 0, 6.2832); g.fill();
+  g.strokeStyle = '#0A0F1C'; g.lineWidth = 4; g.stroke(); g.restore();
+  // rótulo à esquerda do ponto
+  g.font = `800 44px "${FONTE}"`; const wn = g.measureText(nome).width;
+  g.font = `700 40px "${MONO}"`; const wh = g.measureText(hora).width;
+  const w = Math.max(wn, wh) + 56, x = p.x - 34 - w, y = p.y - 62;
+  caixa(x, y, w, 124, 20, 'rgba(10,15,28,0.88)', k, rgba(cor, 0.8));
+  texto(nome, x + 28, y + 38, 44, COR.texto, 800, 'left', k);
+  texto(hora, x + 28, y + 88, 40, cor, 700, 'left', k, MONO);
+}
+
+// ---------- cenas ----------
+const SOME = (t, d, dur = 0.35) => 1 - suave(fase(t, d - dur, dur));
+const CENAS = {
+  // ===== PARTE 1 =====
+  s1_fato(t, d) {
+    ALFA = SOME(t, d);
+    texto('4 de outubro de 2026 · 1º turno', W / 2, 232, 36, COR.fraco, 600, 'center', entra(t, 0.4));
+    texto('Pará', W / 2, 300, 64, COR.texto, 900, 'center', entra(t, L(2, 3)));
+    mapaPara(fase(t, 0.1, 2.4), 1);
+    if (!PARA) prepararPara();
+    const kl = suave(fase(t, L(7, 13) - 0.3, 1.0));
+    if (kl > 0) {
+      g.save(); g.globalAlpha = clamp(ALFA); g.strokeStyle = COR.destaque; g.lineWidth = 6; g.setLineDash([18, 12]); g.beginPath();
+      g.moveTo(BRAG.x, BRAG.y); g.lineTo(mistura(BRAG.x, RIOM.x, kl), mistura(BRAG.y, RIOM.y, kl)); g.stroke(); g.restore();
+    }
+    marcador(BRAG, t, L(2, 3), 'Bragança', '17:07:51', COR.azul);
+    marcador(RIOM, t, L(5, 9), 'Rio Maria', '17:07:53', COR.destaque);
+    texto('786 km', W / 2, 1318, 170, COR.destaque, 900, 'center', entra(t, L(7, 13)));
+    texto('2 segundos', W / 2, 1468, 80, COR.texto, 800, 'center', entra(t, L(9, 17)));
+    ALFA = 1; rodape('diário (log) das duas urnas e coordenadas dos locais de votação, TSE');
+  },
+  s2_origem(t, d) {
+    ALFA = SOME(t, d);
+    cartao(60, 230, 960, 190, L(0, 0.3), t, 'Quem viu primeiro', 'um procurador de Mato Grosso do Sul, nos registros públicos das urnas', COR.azul, 50);
+    // o diário rolando
+    const kP = entra(t, L(2, 4));
+    const ciclo = [['Aguardando identificador do eleitor', 9], ['Identificador do eleitor digitado', 8], ['Solicita digital. Tentativa [1] de [4]', 6],
+      ['Tipo de habilitação [biométrica]', 2], ['Eleitor foi habilitado', 31], ['Voto confirmado para [Presidente]', 0], ['O voto do eleitor foi computado', 11]];
+    const px = 60, py = 470, pw = 960, ph = 520, passo = 52, rol = Math.max(0, t - L(2, 4)) * 46;
+    const linhas = []; let seg = 8 * 3600 + 2;
+    const hh = s => [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60].map(x => String(x).padStart(2, '0')).join(':');
+    for (let i = 0; i < 44; i++) {
+      const [msg, dt] = i === 0 ? ['Urna pronta para receber votos', 9] : ciclo[(i - 1) % ciclo.length];
+      const yy = py + ph + 20 + i * passo - rol; if (yy > py - 20 && yy < py + ph + 20) linhas.push([hh(seg) + '  ' + msg, 1, yy]);
+      seg += dt;
+    }
+    const kB = entra(t, L(6, 12), 0.4), kSai = 1 - suave(fase(t, L(7, 14) - 0.1, 0.5));
+    painelLog(px, py, pw, ph, linhas, kP * mistura(1, 0.45, entra(t, L(8, 15))));
+    texto('o diário de cada urna é público', W / 2, py + ph + 44, 32, COR.fraco, 600, 'center', kP);
+    if (kB > 0 && kSai > 0) {  // carimbo
+      g.save(); g.translate(W / 2, py + ph / 2); g.rotate(-0.21); const e = mistura(1.7, 1, kB); g.scale(e, e);
+      g.globalAlpha = clamp(kB * kSai * ALFA); g.strokeStyle = COR.erro; g.lineWidth = 12; g.beginPath(); g.roundRect(-300, -100, 600, 200, 22); g.stroke();
+      g.fillStyle = COR.erro; g.font = `900 150px "${FONTE}"`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('BOATO', 0, 8); g.restore();
+    }
+    const kC = entra(t, L(8, 15));
+    const v = Math.round(1004354 * saida(fase(t, L(8, 15), Math.max(1.2, L(10, 19) - L(8, 15) + 0.4))));
+    texto(fmt(v), W / 2, 1240, 150, COR.destaque, 900, 'center', kC);
+    texto('arquivos de urna lidos', W / 2, 1352, 46, COR.texto, 700, 'center', kC);
+    texto('todas as urnas do país · 1º e 2º turno', W / 2, 1416, 34, COR.fraco, 600, 'center', entra(t, L(9, 17)));
+    ALFA = 1; rodape('pacotes "arquivos transmitidos para totalização", TSE; resposta do TSE noticiada por Lupa e Boatos.org');
+  },
+  s3_erro(t, d) {
+    ALFA = SOME(t, d);
+    titulo('Não é a mesma pessoa em dois lugares', t, L(2, 4), 236, 44);
+    titulo('É o mesmo número digitado em dois lugares', t, L(3, 7), 312, 38);
+    const A = rgba(COR.azul, 0.95), E = COR.erro, apag = 'rgba(255,255,255,0.14)';
+    const num = Array(12).fill(A);
+    // urna da esquerda: o dono
+    const k1 = entra(t, 0.4);
+    texto('Bragança', 290, 468, 40, COR.fraco, 700, 'center', k1); urna(80, 510, 420, k1, num);
+    selo('o dono do número', 290, 880, entra(t, L(2, 4)), COR.azul, 30);
+    // urna da direita: digita, erra dois dígitos, o número fica igual ao da esquerda
+    const k2 = entra(t, L(3, 7));
+    texto('Rio Maria', 790, 468, 40, COR.fraco, 700, 'center', k2);
+    const tDig = L(3, 7) + 0.3, kDig = fase(t, tDig, Math.max(1.5, L(5, 12) - tDig)), tErro = L(4, 9), tIgual = L(5, 12);
+    const num2 = num.map((c, i) => {
+      if (kDig * 12 <= i) return apag;
+      if ((i === 2 || i === 6) && t >= tErro - 0.2 && t < tIgual) return (Math.floor((t - tErro) * 5) % 2 === 0) ? E : rgba(COR.erro, 0.45);
+      return A;
+    });
+    urna(580, 510, 420, k2, num2);
+    selo('errou o próprio número', 790, 880, entra(t, L(4, 9)), COR.erro, 30);
+    // igual
+    const kI = entra(t, L(5, 12));
+    texto('=', W / 2, 665, 90, COR.destaque, 900, 'center', kI);
+    texto('mesmo número', W / 2, 965, 38, COR.destaque, 800, 'center', kI);
+    // aceito
+    const kA = entra(t, L(7, 17), 0.4);
+    if (kA > 0) {
+      g.save(); g.translate(790, 772); g.rotate(-0.12); const e = mistura(1.8, 1, kA); g.scale(e, e); g.globalAlpha = clamp(kA * ALFA);
+      g.fillStyle = 'rgba(10,15,28,0.78)'; g.beginPath(); g.roundRect(-150, -52, 300, 104, 16); g.fill();
+      g.strokeStyle = COR.destaque; g.lineWidth = 8; g.stroke();
+      g.fillStyle = COR.destaque; g.font = `900 70px "${FONTE}"`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('ACEITO', 0, 4); g.restore();
+    }
+    paragrafo('a urna aceitou um número que não era de quem estava ali', W / 2, 1050, 900, 40, COR.texto, 700, entra(t, L(8, 19)), 1.25);
+    // contagem
+    const kT = entra(t, L(10, 24));
+    paragrafo('mesmo número em dois lugares que ninguém alcança a tempo', W / 2, 1210, 900, 32, COR.fraco, 600, kT, 1.25);
+    const c1 = entra(t, L(12, 28)), c2 = entra(t, L(13, 30));
+    caixa(110, 1300, 400, 250, 28, COR.cartao, c1, rgba(COR.destaque, 0.5));
+    texto('27', 310, 1392, 150, COR.destaque, 900, 'center', c1); texto('no 1º turno', 310, 1502, 38, COR.texto, 700, 'center', c1);
+    caixa(570, 1300, 400, 250, 28, COR.cartao, c2, rgba(COR.destaque, 0.5));
+    texto('26', 770, 1392, 150, COR.destaque, 900, 'center', c2); texto('no 2º turno', 770, 1502, 38, COR.texto, 700, 'center', c2);
+    ALFA = 1; rodape('diário de todas as urnas do país; distância entre os locais de votação pelas coordenadas do TSE');
+  },
+  s4_confere(t, d) {
+    const tB = L(8, 19);  // segunda metade: os números
+    const kA = (1 - suave(fase(t, tB - 0.5, 0.45)));
+    // primeira metade: eleitor x quem opera
+    ALFA = kA;
+    if (kA > 0) {
+      const k0 = entra(t, 0.2);
+      caixa(60, 220, 960, 300, 28, COR.cartao, k0, rgba(COR.ok, 0.45));
+      texto('ELEITOR', 110, 282, 40, COR.ok, 900, 'left', k0);
+      digital(190, 400, 78, COR.ok, k0);
+      paragrafo('digital conferida com o cadastro da seção', 320, 376, 520, 44, COR.texto, 700, entra(t, L(1, 1.5)), 1.2, 'left');
+      marca(930, 400, 46, 'ok', entra(t, L(1, 1.5) + 0.5));
+      const k2 = entra(t, L(2, 5));
+      caixa(60, 560, 960, 690, 28, COR.cartao, k2, rgba(COR.destaque, 0.5));
+      texto('QUEM OPERA A URNA', 110, 624, 40, COR.destaque, 900, 'left', k2);
+      texto('o mesário', 110, 676, 32, COR.fraco, 600, 'left', k2);
+      const itens = [['o número é dele?', L(4, 9), false], ['está escalado para esta seção?', L(4, 9) + 0.35, false], ['a digital bate?', L(4, 9) + 0.7, false], ['o número é possível?', L(5, 11), true]];
+      itens.forEach(([s, t0, aceso], i) => {
+        const k = entra(t, t0), y = 780 + i * 122;
+        caixa(110, y - 46, 860, 92, 18, aceso ? rgba(COR.destaque, 0.16) : 'rgba(255,255,255,0.035)', k, aceso ? rgba(COR.destaque, 0.9) : 'rgba(255,255,255,0.10)');
+        texto(s, 150, y, 42, aceso ? COR.texto : COR.fraco, aceso ? 800 : 600, 'left', k * (aceso ? 1 : 0.75));
+        if (aceso) { marca(916, y, 30, 'ok', entra(t, t0 + 0.3)); }
+        else { texto('não confere', 940, y, 28, COR.fraco, 700, 'right', k * 0.9 * entra(t, L(7, 15) - 0.4 + i * 0.15)); }
+      });
+      texto('conta do dígito verificador, parecida com a do CPF', W / 2, 1312, 34, COR.fraco, 600, 'center', entra(t, L(6, 13)));
+    }
+    // segunda metade
+    ALFA = SOME(t, d) * suave(fase(t, tB - 0.1, 0.4));
+    if (ALFA > 0) {
+      titulo('A urna só confere se o número é possível', t, tB, 240, 46);
+      const kz = entra(t, tB);
+      caixa(60, 350, 960, 370, 28, COR.cartao, kz, rgba(COR.destaque, 0.5));
+      // "título" com a sequência em zeros: 8 zeros e 4 quadrados
+      let px = 110; const py = 500;
+      for (let i = 0; i < 12; i++) {
+        if (i < 8) texto('0', px + 26, py, 70, COR.texto, 800, 'center', kz, MONO);
+        else caixa(px + 4, py - 30, 44, 60, 8, 'rgba(255,255,255,0.22)', kz);
+        px += 56 + (i % 4 === 3 ? 26 : 0);
+      }
+      texto('número digitado como título de mesário', 110, 408, 30, COR.fraco, 600, 'left', kz);
+      selo('ACEITO', 880, 408, entra(t, L(9, 21)), COR.destaque, 32);
+      texto('número com a sequência toda em zeros', 110, 598, 40, COR.texto, 700, 'left', kz);
+      texto('12 registros de mesário assim, nos dois turnos', 110, 660, 32, COR.fraco, 600, 'left', entra(t, L(9, 21)));
+      cartao(60, 770, 960, 290, L(10, 24), t, '2 de cada 3', 'registros de mesário: não é eleitor da seção, e a digital fica só guardada, sem comparar com nada', COR.destaque, 84);
+      cartao(60, 1110, 960, 320, L(14, 32), t, '38%', 'das seções do 2º turno: ninguém da mesa teve a identidade conferida pela urna', COR.destaque, 110);
+    }
+    ALFA = 1; rodape('registro de mesário no diário de todas as urnas (1.994.267 registros no 1º turno e 1.993.324 no 2º)');
+  },
+  s5_opcional(t, d) {
+    ALFA = SOME(t, d);
+    titulo('Registrar o mesário nem é obrigatório', t, L(1, 1), 250, 54);
+    const kP = entra(t, L(2, 4));
+    const ls = [['07:11:27', 'Operador indagado se ocorrerá', 'registro de mesários', L(3, 5), COR.texto],
+                ['07:11:50', 'Operador cancelou o', 'registro de mesários', L(4, 9), COR.destaque],
+                ['08:00:02', 'Urna pronta para receber votos', '', L(5, 12), COR.ok]];
+    caixa(60, 410, 960, 520, 20, '#070B14', kP, 'rgba(255,255,255,0.14)');
+    ls.forEach(([h, a, b, t0, cor], i) => {
+      const k = entra(t, t0), y = 490 + i * 160;
+      texto(h, 100, y, 34, COR.fraco, 500, 'left', k, MONO);
+      texto(a, 300, y, 34, cor, 600, 'left', k, MONO);
+      if (b) texto(b, 300, y + 46, 34, cor, 600, 'left', k, MONO);
+    });
+    texto('linhas do diário de uma urna, 2º turno', W / 2, 972, 30, COR.fraco, 600, 'center', kP);
+    cartao(60, 1040, 960, 250, L(7, 15), t, '4.183 seções', 'receberam voto antes de qualquer mesário registrado (2º turno)', COR.destaque, 84);
+    cartao(60, 1320, 960, 230, L(9, 20), t, '89 seções', 'passaram o dia inteiro sem nenhum', COR.destaque, 84);
+    ALFA = 1; rodape('diário de todas as urnas do 2º turno; a sequência das três linhas foi conferida no arquivo inteiro de 10 seções');
+  },
+  s6_poder(t, d) {
+    ALFA = SOME(t, d);
+    titulo('O poder de quem opera a urna', t, L(1, 2), 240, 52);
+    // 1: a digital do eleitor falha
+    const k1 = entra(t, L(2, 4));
+    caixa(140, 330, 800, 190, 26, COR.cartao, k1, 'rgba(255,255,255,0.14)');
+    digital(240, 425, 58, COR.fraco, k1);
+    texto('digital do eleitor', 340, 396, 42, COR.texto, 800, 'left', k1);
+    texto('não reconhecida', 340, 454, 38, COR.erro, 700, 'left', entra(t, L(3, 6)));
+    marca(860, 425, 36, 'erro', entra(t, L(3, 6)));
+    seta(W / 2, 530, W / 2, 596, COR.fraco, suave(fase(t, L(4, 9) - 0.5, 0.4)));
+    // 2: a urna pede a digital do mesário
+    const k2 = entra(t, L(4, 9));
+    caixa(140, 606, 800, 170, 26, rgba(COR.destaque, 0.10), k2, rgba(COR.destaque, 0.7));
+    digital(240, 691, 54, COR.destaque, k2);
+    texto('a urna pede a', 340, 664, 38, COR.fraco, 600, 'left', k2);
+    texto('digital do mesário', 340, 716, 44, COR.texto, 800, 'left', k2);
+    // 3: dois caminhos
+    const k3a = entra(t, L(6, 14)), k3b = entra(t, L(8, 18));
+    seta(380, 786, 300, 868, COR.fraco, suave(fase(t, L(6, 14) - 0.4, 0.4)));
+    seta(700, 786, 780, 868, COR.fraco, suave(fase(t, L(8, 18) - 0.4, 0.4)));
+    caixa(60, 880, 460, 190, 24, COR.cartao, k3a, rgba(COR.ok, 0.6));
+    paragrafo('é de mesário registrado', 290, 950, 400, 38, COR.texto, 700, k3a, 1.2);
+    caixa(560, 880, 460, 190, 24, COR.cartao, k3b, rgba(COR.erro, 0.7));
+    paragrafo('não é de ninguém registrado', 790, 950, 400, 38, COR.texto, 700, k3b, 1.2);
+    // 4: o mesmo fim
+    const kF = entra(t, L(10, 22));
+    seta(290, 1080, 430, 1168, COR.ok, suave(fase(t, L(10, 22) - 0.4, 0.4)));
+    seta(790, 1080, 650, 1168, COR.erro, suave(fase(t, L(10, 22) - 0.4, 0.4)));
+    caixa(190, 1180, 700, 130, 30, rgba(COR.destaque, 0.18), kF, COR.destaque, 4);
+    texto('ELEITOR LIBERADO', W / 2, 1247, 58, COR.destaque, 900, 'center', kF);
+    // contagem
+    const kN = entra(t, L(12, 27));
+    texto('1.268 de 1.268', W / 2, 1420, 108, COR.texto, 900, 'center', kN);
+    texto('vezes em que a digital não era de ninguém registrado', W / 2, 1506, 30, COR.fraco, 600, 'center', kN);
+    texto('amostra aleatória de 400 urnas', W / 2, 1552, 30, COR.fraco, 600, 'center', entra(t, L(11, 25)));
+    ALFA = 1; rodape('diário inteiro de 400 seções sorteadas do 2º turno (103.075 votos)');
+  },
+  s7_tamanho(t, d) {
+    ALFA = SOME(t, d);
+    const tG = L(10, 22);  // a grade sobe e entra a barra
+    const kUp = suave(fase(t, tG - 0.4, 0.7));
+    titulo('O tamanho', t, 0.3, 230, 60);
+    texto('de cada 100 votos do 2º turno', W / 2, 300, 34, COR.fraco, 600, 'center', entra(t, L(1, 2)));
+    // grade 10 x 10: 87 pela digital do eleitor, 13 sem ela
+    const lado = mistura(74, 40, kUp), vao = mistura(12, 7, kUp), tam = 10 * lado + 9 * vao, gx = (W - tam) / 2, gy = mistura(360, 352, kUp);
+    const kG = entra(t, L(1, 2)), k87 = fase(t, L(2, 4), 1.4), k13 = fase(t, L(5, 9), 0.9);
+    for (let i = 0; i < 100; i++) {
+      const r = Math.floor(i / 10), c = i % 10; let cor = 'rgba(255,255,255,0.10)';
+      if (i < 87 && k87 * 87 > i) cor = rgba(COR.ok, 0.85);
+      if (i >= 87 && k13 * 13 > (i - 87)) cor = COR.destaque;
+      caixa(gx + c * (lado + vao), gy + r * (lado + vao), lado, lado, lado * 0.16, cor, kG);
+    }
+    const yL = gy + tam + mistura(48, 34, kUp);
+    texto('87: digital do próprio eleitor', W / 2, yL, mistura(38, 30, kUp), COR.ok, 800, 'center', entra(t, L(2, 4)) * (1 - kUp * 0.25));
+    texto('13: sem a digital do eleitor', W / 2, yL + mistura(56, 42, kUp), mistura(38, 30, kUp), COR.destaque, 800, 'center', entra(t, L(5, 9)) * (1 - kUp * 0.25));
+    const k16 = entra(t, L(6, 11)) * (1 - kUp);
+    texto('16,4 milhões de votos', W / 2, yL + 150, 76, COR.destaque, 900, 'center', k16);
+    texto('sem biometria cadastrada, ou liberados pela mesa', W / 2, yL + 222, 30, COR.fraco, 600, 'center', entra(t, L(8, 15)) * (1 - kUp));
+    // barras em escala: 16,4 mi = 900 px
+    if (kUp > 0) {
+      const esc = 900 / 16.4, bx = 90, by = 1010;
+      texto('os 16,4 milhões sem a digital do eleitor', bx, by - 34, 32, COR.fraco, 600, 'left', kUp);
+      caixa(bx, by, 900, 110, 14, 'rgba(255,255,255,0.08)', kUp, 'rgba(255,255,255,0.16)');
+      const k2 = saida(fase(t, L(11, 25) - 0.2, 0.7)), k14 = saida(fase(t, L(13, 29) - 0.2, 0.9));
+      caixa(bx, by, 2.0 * esc * k2, 110, 14, rgba(COR.ok, 0.85), kUp);
+      caixa(bx + 2.0 * esc, by, 14.4 * esc * k14, 110, 14, COR.destaque, kUp);
+      texto('2,0 mi', bx, by + 150, 40, COR.ok, 900, 'left', entra(t, L(11, 25)));
+      texto('mesário conferido', bx, by + 196, 28, COR.fraco, 600, 'left', entra(t, L(12, 27)));
+      texto('cerca de 14 milhões', bx + 900, by + 150, 54, COR.destaque, 900, 'right', entra(t, L(13, 29)));
+      texto('pela palavra de quem estava na mesa', bx + 900, by + 204, 30, COR.texto, 700, 'right', entra(t, L(14, 31)));
+      const kM = entra(t, L(15, 33)), km = saida(fase(t, L(16, 34.5) - 0.2, 0.8));
+      texto('margem da eleição, na mesma escala', bx, by + 300, 32, COR.fraco, 600, 'left', kM);
+      caixa(bx, by + 330, 4.43 * esc * km, 110, 14, COR.azul, kM);
+      texto('4,4 milhões', bx + 4.43 * esc + 26, by + 385, 54, COR.azul, 900, 'left', entra(t, L(16, 34.5)));
+    }
+    ALFA = 1; rodape('amostra aleatória de 400 seções do 2º turno; 14,4 milhões, entre 13,2 e 15,6 (intervalo de 95%)');
+  },
+  s7b_gancho(t, d) {
+    texto('14 milhões', W / 2, 560, 170, COR.destaque, 900, 'center', entra(t, 0.2));
+    texto('de votos pela palavra da mesa', W / 2, 690, 44, COR.texto, 700, 'center', entra(t, L(1, 1.5)));
+    texto('margem da eleição: 4,4 milhões', W / 2, 770, 34, COR.fraco, 600, 'center', entra(t, L(1, 1.5) + 0.4));
+    const kq = entra(t, L(2, 4));
+    paragrafo('Isso prova fraude?', W / 2, 990, 900, 92, COR.texto, 900, kq, 1.1);
+    const kp = entra(t, L(3, 6.5));
+    caixa(140, 1180, 800, 250, 34, rgba(COR.destaque, 0.14), kp, COR.destaque, 3);
+    texto('PARTE 2', 250, 1262, 54, COR.destaque, 900, 'left', kp);
+    seta(520, 1262, 820, 1262, COR.destaque, suave(fase(t, L(3, 6.5), 0.6)), 8);
+    paragrafo('a resposta, e o que mais pode estar errado', W / 2, 1350, 720, 34, COR.texto, 700, entra(t, L(4, 8)), 1.2);
+    rodape('análise dos diários públicos das urnas; números refeitos por conferentes independentes');
+  },
+  // ===== PARTE 2 =====
+  s8a_abertura(t, d) {
+    ALFA = SOME(t, d);
+    selo('PARTE 2', W / 2, 300, entra(t, 0.2), COR.destaque, 44);
+    texto('Na parte 1', W / 2, 430, 40, COR.fraco, 700, 'center', entra(t, 0.4));
+    cartao(60, 500, 960, 230, L(1, 2), t, 'A urna não confere', 'quem a opera: aceita qualquer número de mesário possível', COR.destaque, 58);
+    cartao(60, 770, 960, 230, L(2, 5), t, '14 milhões de votos', 'entraram pela palavra de quem estava na mesa', COR.destaque, 58);
+    paragrafo('Agora, a pergunta que importa', W / 2, 1200, 900, 60, COR.texto, 900, entra(t, L(4, 9)), 1.15);
+    ALFA = 1; rodape('parte 1 deste vídeo');
+  },
+  s8_prova(t, d) {
+    ALFA = SOME(t, d);
+    const tUp = L(3, 6), kUp = suave(fase(t, tUp - 0.5, 0.6));
+    const kq = entra(t, 0.2);
+    paragrafo('Isso prova fraude?', W / 2, mistura(560, 250, kUp), 900, mistura(92, 54, kUp), COR.texto, 900, kq, 1.1);
+    const kn = entra(t, L(1, 2.2), 0.4);
+    texto('Não.', W / 2, mistura(800, 360, kUp), mistura(240, 96, kUp), COR.ok, 900, 'center', kn);
+    // a marca que o uso deixaria
+    const kH = entra(t, L(3, 6));
+    caixa(60, 450, 960, 300, 26, COR.cartao, kH, 'rgba(255,255,255,0.12)');
+    texto('se a porta tivesse sido usada, as seções', 110, 508, 32, COR.fraco, 600, 'left', kH);
+    texto('mais expostas teriam:', 110, 552, 32, COR.fraco, 600, 'left', kH);
+    texto('↑ mais gente votando', 110, 632, 44, COR.texto, 800, 'left', entra(t, L(5, 10)));
+    texto('↑ mais voto para um lado', 110, 700, 44, COR.texto, 800, 'left', entra(t, L(6, 13)));
+    // a medida
+    const kM = entra(t, L(7, 15));
+    selo('eu medi', W / 2, 818, kM, COR.destaque, 34);
+    caixa(60, 880, 960, 440, 26, COR.cartao, kM, rgba(COR.ok, 0.5));
+    texto('seções sem ninguém da mesa conferido', 110, 940, 32, COR.fraco, 600, 'left', kM);
+    texto('contra as vizinhas do mesmo prédio', 110, 984, 32, COR.fraco, 600, 'left', kM);
+    const ka = entra(t, L(8, 17)), kb = entra(t, L(9, 20));
+    texto('comparecimento', 110, 1082, 40, COR.texto, 700, 'left', ka);
+    texto('0,34 ponto menor', 970, 1082, 44, COR.ok, 900, 'right', ka);
+    g.save(); g.globalAlpha = clamp(ka * ALFA * 0.5); g.fillStyle = '#fff'; g.fillRect(110, 1130, 860, 2); g.restore();
+    texto('voto para um lado', 110, 1186, 40, COR.texto, 700, 'left', kb);
+    texto('igual (0,02 ponto)', 970, 1186, 44, COR.ok, 900, 'right', kb);
+    texto('183.701 seções comparadas com 214.974 vizinhas', 110, 1272, 28, COR.fraco, 600, 'left', entra(t, L(10, 22)));
+    // da urna para fora
+    const kS = entra(t, L(12, 26));
+    marca(108, 1392, 30, 'ok', kS);
+    texto('boletim impresso e soma oficial batem', 160, 1392, 38, COR.texto, 700, 'left', kS);
+    const kF = entra(t, L(13, 29));
+    caixa(60, 1450, 960, 110, 26, rgba(COR.ok, 0.14), kF, COR.ok, 3);
+    texto('nenhum sinal de que a porta foi usada', W / 2, 1506, 42, COR.ok, 900, 'center', kF);
+    ALFA = 1; rodape('diário de todas as urnas e boletins do 2º turno; comparações refeitas por conferente independente');
+  },
+  s9_gravidade(t, d) {
+    ALFA = SOME(t, d);
+    titulo('Qual é a gravidade?', t, 0.2, 240, 60);
+    paragrafo('ninguém de fora consegue provar que a porta não foi usada', W / 2, 340, 920, 40, COR.destaque, 800, entra(t, L(1, 2)), 1.22);
+    // a porta
+    const kP = entra(t, L(3, 7));
+    g.save(); g.globalAlpha = clamp(kP * ALFA);
+    g.strokeStyle = 'rgba(255,255,255,0.5)'; g.lineWidth = 6; g.strokeRect(150, 500, 190, 300);
+    g.fillStyle = rgba(COR.destaque, 0.9); g.beginPath(); g.moveTo(150, 500); g.lineTo(262, 536); g.lineTo(262, 836); g.lineTo(150, 800); g.closePath(); g.fill();
+    g.fillStyle = '#0A0F1C'; g.beginPath(); g.arc(242, 672, 9, 0, 6.2832); g.fill(); g.restore();
+    texto('14 milhões', 400, 596, 92, COR.destaque, 900, 'left', entra(t, L(4, 10)));
+    texto('de votos', 400, 676, 44, COR.texto, 700, 'left', entra(t, L(4, 10)));
+    texto('a urna não sabe quem a operou', 400, 752, 34, COR.fraco, 600, 'left', kP);
+    texto('o que garante esses votos está fora da urna:', W / 2, 900, 36, COR.texto, 700, 'center', entra(t, L(5, 12)));
+    const it = [['o caderno que o eleitor assina', L(6, 13)], ['a lista dos mesários convocados', L(7, 15.5)], ['as digitais que a urna guardou', L(8, 18)]];
+    const kNP = entra(t, L(9, 21));
+    it.forEach(([s, t0], i) => {
+      const k = entra(t, t0), y = 960 + i * 150;
+      caixa(60, y, 960, 126, 24, COR.cartao, k, 'rgba(255,255,255,0.12)');
+      cadeado(128, y + 66, 54, COR.fraco, k);
+      texto(s, 200, y + 44, 38, COR.texto, 700, 'left', k);
+      seloEsq('NÃO É PÚBLICO', 200, y + 94, kNP * k, COR.erro, 22);
+    });
+    const kF = entra(t, L(10, 24));
+    texto('desconfia do eleitor', W / 2, 1462, 48, COR.texto, 900, 'center', kF);
+    texto('confia em quem a opera', W / 2, 1530, 48, COR.destaque, 900, 'center', entra(t, L(11, 27)));
+    ALFA = 1; rodape('resposta do TSE noticiada por Lupa e Boatos.org; não achei publicação dessa conferência');
+  },
+  s10_possib(t, d) {
+    ALFA = SOME(t, d);
+    paragrafo('Se a urna confia assim em quem a opera, onde mais ela confia?', W / 2, 232, 940, 46, COR.texto, 800, entra(t, L(1, 2)), 1.2);
+    const cart = (y, h, t0, etiqueta, cor, tit, sub, tSub) => {
+      const k = entra(t, t0); if (k <= 0) return;
+      const dx = (1 - k) * 80;
+      caixa(60 + dx, y, 960, h, 26, COR.cartao, k, rgba(cor, 0.55));
+      seloEsq(etiqueta, 100 + dx, y + 50, k, cor, 24);
+      const ht = paragrafo(tit, 100 + dx, y + 118, 880, 38, COR.texto, 800, k, 1.2, 'left');
+      if (sub) paragrafo(sub, 100 + dx, y + 118 + ht + 8, 880, 30, COR.fraco, 600, k * entra(t, tSub), 1.2, 'left');
+    };
+    cart(370, 232, L(4, 9), 'CONFIRMADO', COR.ok, 'relógio da urna digitado à mão', 'em 400 de 400 urnas sorteadas, na preparação', L(6, 13));
+    cart(626, 276, L(9, 20), 'POSSIBILIDADE', COR.destaque, 'ninguém confere depois as digitais que a urna guarda', 'se conferisse, os milhares de números errados já seriam conhecidos', L(11, 24));
+    cart(926, 232, L(14, 30), 'POSSIBILIDADE', COR.destaque, 'falhas no cadastro', 'a urna obedece ao cadastro sem questionar', L(15, 33));
+    cart(1182, 232, L(16, 36), 'POSSIBILIDADE', COR.destaque, 'erro no programa', 'nenhum indício · nenhum jeito de descartar', L(20, 44));
+    const kR = entra(t, L(7, 16));
+    caixa(190, 1452, 700, 72, 36, 'rgba(10,15,28,0.9)', kR, rgba(COR.destaque, 0.8));
+    texto('possibilidade não é acusação', W / 2, 1489, 32, COR.destaque, 800, 'center', kR);
+    ALFA = 1; rodape('relógio: diário inteiro de 400 seções sorteadas; os demais itens são inferência, não medida');
+  },
+  s11_pedido(t, d) {
+    const kSai = 1 - suave(fase(t, L(6, 12) - 0.55, 0.4));
+    ALFA = kSai;
+    if (kSai > 0) {
+      paragrafo('O TSE pode responder isso seção por seção', W / 2, 440, 900, 62, COR.texto, 900, entra(t, L(1, 2)), 1.18);
+      texto('quem estava em cada mesa', W / 2, 700, 42, COR.fraco, 700, 'center', entra(t, L(2, 4)));
+      texto('quem autorizou cada liberação', W / 2, 766, 42, COR.fraco, 700, 'center', entra(t, L(3, 6)));
+      texto('Basta publicar.', W / 2, 1020, 110, COR.destaque, 900, 'center', entra(t, L(5, 10)));
+    }
+    ALFA = 1;
+    const k1 = entra(t, L(6, 12) + 0.15), k2 = entra(t, L(7, 15));
+    texto('Confiança não se pede.', W / 2, 760, 78, COR.texto, 900, 'center', k1);
+    texto('Se confere.', W / 2, 900, 120, COR.destaque, 900, 'center', k2);
+    rodape('diário público das urnas (TSE); método e números abertos', k1);
+  },
+};
+
+// legenda: lista de [inicio, fim, texto] em segundos da cena; quebra em até 2 linhas equilibradas
+function equilibrar(s, larg, fonte, fraca) {
+  g.font = fonte; const pal = s.split(' ');
+  if (g.measureText(s).width <= larg) return [s];
+  let ls = null, mw = 1e9;
+  for (let i = 1; i < pal.length; i++) {
+    const a = pal.slice(0, i).join(' '), b = pal.slice(i).join(' '), m = Math.max(g.measureText(a).width, g.measureText(b).width);
+    const custo = m + (fraca.test(pal[i - 1]) ? 150 : 0) - (/[,:;]$/.test(pal[i - 1]) ? 150 : 0);
+    if (m <= larg && custo < mw) { mw = custo; ls = [a, b]; }
+  }
+  return ls || quebrar(s, larg, parseInt(fonte.match(/(\d+)px/)[1]), 700);
+}
+const FRACA_PT = /^(a|o|as|os|um|uma|uns|de|do|da|dos|das|em|no|na|com|por|para|que|e|ou|sua|seu|eu)$/i;
+function legenda(t, itens) {
+  const it = itens && itens.find((c, i) => t >= (i === 0 ? 0 : c[0]) && t < c[1]); if (!it) return;
+  const s = it[2].replace(/(\d) (?=mil|milh|pontos|segundos|quilômetros|vezes|urnas|seções|votos|registros)/g, '$1 ').replace(/(\d+) (de) (?=\d)/g, '$1 $2 ');
+  const pt = equilibrar(s, 900, `700 44px "${FONTE}"`, FRACA_PT);
+  const h = 36 + pt.length * 56, y = 1690 - h / 2;
+  caixa(70, y, 940, h, 22, 'rgba(0,0,0,0.66)', 1);
+  pt.forEach((l, i) => texto(l, W / 2, y + 18 + 28 + i * 56, 44, '#FFFFFF', 700));
+}
+
+window.desenhar = function (indice, t) {
+  const c = window.PLANO.cenas[indice]; window.CENA = c; ALFA = 1;
+  const tg = window.PLANO.cenas.slice(0, indice).reduce((s, x) => s + Math.round(x.duracao * 30) / 30, 0);
+  fundo(tg + t);
+  CENAS[c.tipo](t, c.duracao);
+  ALFA = 1; legenda(t, c.legenda);
+  return true;
+};
+</script>
+</body>
+</html>

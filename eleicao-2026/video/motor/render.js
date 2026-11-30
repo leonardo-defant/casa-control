@@ -1,5 +1,6 @@
 // Renderiza as cenas do plano em MP4 (1080x1920, 30 fps), quadro a quadro, no Chromium do ambiente.
-// Uso: node render.js <plano.json> <cidades.json> <pasta_saida> [--previa] [--cenas 0,3] [--velocidade 1.06]
+// Uso: node render.js <plano.json> <dados.json> <pasta_saida> [--previa] [--cenas 0,3] [--velocidade 1.06] [--telas telas_seguranca.html]
+// --telas: arquivo de telas na pasta do motor (padrão telas.html, o do vídeo 1)
 // --velocidade: acelera o vídeo inteiro desenhando cada quadro num tempo de cena maior (sem pular quadros);
 // montar_video.py precisa receber o mesmo valor para acelerar a voz junto
 // --previa: em vez de vídeo, salva um PNG por cena no meio e no fim do tempo da cena.
@@ -18,7 +19,8 @@ const fs = require('fs'), path = require('path');
   fs.mkdirSync(saida, { recursive: true });
   const nav = await chromium.launch();
   const pag = await nav.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
-  await pag.goto('file://' + path.resolve(__dirname, 'telas.html'));
+  const iT = process.argv.indexOf('--telas'), telas = iT > 0 ? process.argv[iT + 1] : 'telas.html';
+  await pag.goto('file://' + path.resolve(__dirname, telas));
   await pag.evaluate(([d, p]) => { window.DADOS = d; window.PLANO = p; }, [dados, plano]);
   await pag.evaluate(() => document.fonts.ready);
   await pag.evaluate(() => window.carregarFotos && window.carregarFotos());
