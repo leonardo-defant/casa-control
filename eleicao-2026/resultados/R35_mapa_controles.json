@@ -1,0 +1,707 @@
+{
+ "registro": "Adendo 35, commits 690546f (12:03:31 UTC) e f28ffad (V7, 12:07:17 UTC), 30/11/2026",
+ "amostra": {
+  "logs": 400,
+  "V1_o_que_a_urna_recusa (dia da eleicao)": [
+   {
+    "ocorrencias": 4448,
+    "secoes": 398,
+    "modelo": "Identificador do eleitor digitado inválido"
+   },
+   {
+    "ocorrencias": 403,
+    "secoes": 213,
+    "modelo": "Digitado título inválido para o registro de mesário"
+   },
+   {
+    "ocorrencias": 166,
+    "secoes": 93,
+    "modelo": "Dado digitado está incompleto"
+   },
+   {
+    "ocorrencias": 159,
+    "secoes": 91,
+    "modelo": "Dado digitado não confere"
+   },
+   {
+    "ocorrencias": 112,
+    "secoes": 73,
+    "modelo": "Ano de nascimento digitado é diferente do cadastro"
+   },
+   {
+    "ocorrencias": 83,
+    "secoes": 65,
+    "modelo": "O eleitor identificado já votou"
+   },
+   {
+    "ocorrencias": 61,
+    "secoes": 10,
+    "modelo": "Identificador inválido para o tipo informado"
+   },
+   {
+    "ocorrencias": 42,
+    "secoes": 20,
+    "modelo": "Eleitor impedido - título cancelado"
+   },
+   {
+    "ocorrencias": 20,
+    "secoes": 17,
+    "modelo": "Encerramento só pode ser solicitado após as N:N:N horas"
+   },
+   {
+    "ocorrencias": 15,
+    "secoes": 14,
+    "modelo": "Eleitor impedido - título suspenso"
+   },
+   {
+    "ocorrencias": 8,
+    "secoes": 4,
+    "modelo": "Eleitor impedido - eleitor não tem idade mínima para votar"
+   },
+   {
+    "ocorrencias": 7,
+    "secoes": 2,
+    "modelo": "Eleitor impedido - vota na seção original"
+   },
+   {
+    "ocorrencias": 5,
+    "secoes": 2,
+    "modelo": "Título N é inválido para suspender a votação"
+   },
+   {
+    "ocorrencias": 5,
+    "secoes": 5,
+    "modelo": "Ano de nascimento inválido"
+   },
+   {
+    "ocorrencias": 2,
+    "secoes": 2,
+    "modelo": "Eleitor impedido - solicitou voto em trânsito"
+   },
+   {
+    "ocorrencias": 1,
+    "secoes": 1,
+    "modelo": "Largura da foto do eleitor inválida: N px"
+   }
+  ],
+  "V2_o_que_a_urna_confere_em_si_mesma (qualquer dia)": [
+   {
+    "ocorrencias": 14456,
+    "secoes": 400,
+    "modelo": "Verificação de assinatura - Etapa [N] - [/uenux/bin/avpartN.vst] - [SUCESSO]"
+   },
+   {
+    "ocorrencias": 7228,
+    "secoes": 400,
+    "modelo": "Verificação de assinatura - Etapa [N] - [/uenux/bin/avusrbin.vst] - [SUCESSO]"
+   },
+   {
+    "ocorrencias": 3631,
+    "secoes": 400,
+    "modelo": "Resultado da verificação da mídia externa estática : N"
+   },
+   {
+    "ocorrencias": 3631,
+    "secoes": 400,
+    "modelo": "Resultado da verificação da mídia externa dinâmica : N"
+   },
+   {
+    "ocorrencias": 3614,
+    "secoes": 400,
+    "modelo": "Verificação de assinatura - Etapa [N] - [/boot/boot/avboot.vst] - [SUCESSO]"
+   },
+   {
+    "ocorrencias": 3614,
+    "secoes": 400,
+    "modelo": "Verificação de assinatura - Etapa [N] - [/boot/boot/avbootcfg.vsu] - [SUCESSO]"
+   },
+   {
+    "ocorrencias": 3614,
+    "secoes": 400,
+    "modelo": "Verificação de assinatura - Etapa [N] - [/bin/avbin.vst] - [SUCESSO]"
+   },
+   {
+    "ocorrencias": 3614,
+    "secoes": 400,
+    "modelo": "Verificação de assinatura - Etapa [N] - [/etc/avetc.vst] - [SUCESSO]"
+   },
+   {
+    "ocorrencias": 3614,
+    "secoes": 400,
+    "modelo": "Verificação de assinatura - Etapa [N] - [/etc/RHVoice/avrhvoice.vst] - [SUCESSO]"
+   },
+   {
+    "ocorrencias": 3614,
+    "secoes": 400,
+    "modelo": "Verificação de assinatura - Etapa [N] - [/share/RHVoice/languages/Brazilian-Portuguese/avsharerhvoicelang.vst] - [SUCESSO]"
+   },
+   {
+    "ocorrencias": 3614,
+    "secoes": 400,
+    "modelo": "Verificação de assinatura - Etapa [N] - [/share/RHVoice/languages/Brazilian-Portuguese/userdict/src/avsharerhvoicelangdict.vst] - [SUCESSO]"
+   },
+   {
+    "ocorrencias": 3614,
+    "secoes": 400,
+    "modelo": "Verificação de assinatura - Etapa [N] - [/share/RHVoice/voices/Leticia-FN/avsharerhvoiceleticia.vst] - [SUCESSO]"
+   },
+   {
+    "ocorrencias": 3614,
+    "secoes": 400,
+    "modelo": "Verificação de assinatura - Etapa [N] - [/share/RHVoice/voices/Leticia-FN/N/avsharerhvoiceNkhz.vst] - [SUCESSO]"
+   },
+   {
+    "ocorrencias": 3614,
+    "secoes": 400,
+    "modelo": "Verificação de assinatura - Etapa [N] - [/lib/modules/avmod.vst] - [SUCESSO]"
+   },
+   {
+    "ocorrencias": 3614,
+    "secoes": 400,
+    "modelo": "Verificação de assinatura - Etapa [N] - [/lib/modules/ueN/avmodue.vst] - [SUCESSO]"
+   },
+   {
+    "ocorrencias": 3613,
+    "secoes": 400,
+    "modelo": "Verificação de assinatura - Etapa [N] - [/lib/avlib.vst] - [SUCESSO]"
+   },
+   {
+    "ocorrencias": 3613,
+    "secoes": 400,
+    "modelo": "Verificação de assinatura - Etapa [N] - [/lib/plugins/generic/avlibqtgeneric.vst] - [SUCESSO]"
+   },
+   {
+    "ocorrencias": 3613,
+    "secoes": 400,
+    "modelo": "Verificação de assinatura - Etapa [N] - [/lib/plugins/imageformats/avlibqtimageformats.vst] - [SUCESSO]"
+   },
+   {
+    "ocorrencias": 3613,
+    "secoes": 400,
+    "modelo": "Verificação de assinatura - Etapa [N] - [/lib/plugins/platforms/avlibqtplatforms.vst] - [SUCESSO]"
+   },
+   {
+    "ocorrencias": 3612,
+    "secoes": 400,
+    "modelo": "Verificação de assinatura - Etapa [N] - [/uenux/lib/avusrlib.vst] - [SUCESSO]"
+   },
+   {
+    "ocorrencias": 3612,
+    "secoes": 400,
+    "modelo": "Verificação de assinatura - Etapa [N] - [/uenux/lib/avusrlibue.vst] - [SUCESSO]"
+   },
+   {
+    "ocorrencias": 3611,
+    "secoes": 400,
+    "modelo": "Verificação de assinatura - Etapa [N] - [/dsk/fi/estatico/chave/avusrchave.vst] - [SUCESSO]"
+   },
+   {
+    "ocorrencias": 3611,
+    "secoes": 400,
+    "modelo": "Verificação de assinatura - Etapa [N] - [/dsk/fi/estatico/N-lo.vsc] - [SUCESSO]"
+   },
+   {
+    "ocorrencias": 3611,
+    "secoes": 400,
+    "modelo": "Verificação de assinatura - Etapa [N] - [/dsk/fi/estatico/dadoscarga.vsu] - [SUCESSO]"
+   },
+   {
+    "ocorrencias": 3611,
+    "secoes": 400,
+    "modelo": "Verificação de assinatura - Etapa [N] - [/dsk/fi/estatico/oN-cp.vsc] - [SUCESSO]"
+   },
+   {
+    "ocorrencias": 3605,
+    "secoes": 400,
+    "modelo": "Verificação de assinatura - Etapa [N] - [/dsk/fe/estatico/infomidia.vsc] - [SUCESSO]"
+   },
+   {
+    "ocorrencias": 3602,
+    "secoes": 399,
+    "modelo": "Verificação de assinatura - Etapa [N] - [/dsk/fi/estatico/oNbr-pu.vsc] - [SUCESSO]"
+   },
+   {
+    "ocorrencias": 3196,
+    "secoes": 400,
+    "modelo": "Verificação de assinatura - Etapa [N] - [/dsk/fe/estatico/N-lo.vsc] - [SUCESSO]"
+   },
+   {
+    "ocorrencias": 2065,
+    "secoes": 400,
+    "modelo": "Verificação de assinatura de aplicação por etapa [N] - [Pacote: /uenux/lib/avusrlibueN.vst] - [SUCESSO]"
+   },
+   {
+    "ocorrencias": 2065,
+    "secoes": 400,
+    "modelo": "Verificação de assinatura de aplicação por etapa [N] - [Pacote: /lib/modules/ueN/avmodueN.vst] - [SUCESSO]"
+   },
+   {
+    "ocorrencias": 1418,
+    "secoes": 82,
+    "modelo": "Verificação de assinatura - Etapa [N] - [/dsk/fi/estatico/oNsp-ste.vsc] - [SUCESSO]"
+   },
+   {
+    "ocorrencias": 1418,
+    "secoes": 82,
+    "modelo": "Verificação de assinatura - Etapa [N] - [/dsk/fi/estatico/oNsp-ce.vsc] - [SUCESSO]"
+   },
+   {
+    "ocorrencias": 882,
+    "secoes": 51,
+    "modelo": "Verificação de assinatura - Etapa [N] - [/dsk/fi/estatico/oNmg-ste.vsc] - [SUCESSO]"
+   },
+   {
+    "ocorrencias": 882,
+    "secoes": 51,
+    "modelo": "Verificação de assinatura - Etapa [N] - [/dsk/fi/estatico/oNmg-ce.vsc] - [SUCESSO]"
+   },
+   {
+    "ocorrencias": 826,
+    "secoes": 400,
+    "modelo": "Verificação de assinatura de aplicação por etapa [N] - [Pacote: /uenux/lib/avusrlib.vst] - [SUCESSO]"
+   },
+   {
+    "ocorrencias": 826,
+    "secoes": 400,
+    "modelo": "Verificação de assinatura de aplicação por etapa [N] - [Pacote: /lib/modules/avmod.vst] - [SUCESSO]"
+   },
+   {
+    "ocorrencias": 806,
+    "secoes": 400,
+    "modelo": "Imprimindo relatório [RESUMO DA ZERÉSIMA] via nº [N]"
+   },
+   {
+    "ocorrencias": 798,
+    "secoes": 400,
+    "modelo": "Gerando relatório [RESUMO DA ZERÉSIMA] [INÍCIO]"
+   },
+   {
+    "ocorrencias": 798,
+    "secoes": 400,
+    "modelo": "Gerando relatório [RESUMO DA ZERÉSIMA] [TÉRMINO]"
+   },
+   {
+    "ocorrencias": 798,
+    "secoes": 400,
+    "modelo": "Gerando arquivo de resultado [hash.dat] + [Início]"
+   },
+   {
+    "ocorrencias": 798,
+    "secoes": 400,
+    "modelo": "Gerando arquivo de resultado [hash.dat] + [Término]"
+   },
+   {
+    "ocorrencias": 578,
+    "secoes": 31,
+    "modelo": "Verificação de assinatura - Etapa [N] - [/dsk/fi/estatico/oNba-ste.vsc] - [SUCESSO]"
+   },
+   {
+    "ocorrencias": 578,
+    "secoes": 31,
+    "modelo": "Verificação de assinatura - Etapa [N] - [/dsk/fi/estatico/oNba-ce.vsc] - [SUCESSO]"
+   },
+   {
+    "ocorrencias": 510,
+    "secoes": 27,
+    "modelo": "Verificação de assinatura - Etapa [N] - [/dsk/fi/estatico/oNrj-ste.vsc] - [SUCESSO]"
+   },
+   {
+    "ocorrencias": 510,
+    "secoes": 27,
+    "modelo": "Verificação de assinatura - Etapa [N] - [/dsk/fi/estatico/oNrj-ce.vsc] - [SUCESSO]"
+   },
+   {
+    "ocorrencias": 438,
+    "secoes": 20,
+    "modelo": "Verificação de assinatura - Etapa [N] - [/dsk/fi/estatico/oNrs-ste.vsc] - [SUCESSO]"
+   },
+   {
+    "ocorrencias": 438,
+    "secoes": 20,
+    "modelo": "Verificação de assinatura - Etapa [N] - [/dsk/fi/estatico/oNrs-ce.vsc] - [SUCESSO]"
+   },
+   {
+    "ocorrencias": 421,
+    "secoes": 400,
+    "modelo": "Identificação de assinatura do arquivo EG Geral MI"
+   },
+   {
+    "ocorrencias": 420,
+    "secoes": 400,
+    "modelo": "Identificação de assinatura do arquivo Tabela de correspondência"
+   },
+   {
+    "ocorrencias": 413,
+    "secoes": 400,
+    "modelo": "Verificação de assinatura de aplicação por etapa [N] - [Pacote: /bin/avbin.vst] - [SUCESSO]"
+   },
+   {
+    "ocorrencias": 413,
+    "secoes": 400,
+    "modelo": "Verificação de assinatura de aplicação por etapa [N] - [Pacote: /uenux/bin/avusrbin.vst] - [SUCESSO]"
+   },
+   {
+    "ocorrencias": 413,
+    "secoes": 400,
+    "modelo": "Verificação de assinatura de aplicação por etapa [N] - [Pacote: /boot/boot/avboot.vst] - [SUCESSO]"
+   },
+   {
+    "ocorrencias": 413,
+    "secoes": 400,
+    "modelo": "Verificação de assinatura de aplicação por etapa [N] - [Pacote: /boot/boot/avbootcfg.vst] - [SUCESSO]"
+   },
+   {
+    "ocorrencias": 413,
+    "secoes": 400,
+    "modelo": "Verificação de assinatura de aplicação por etapa [N] - [Pacote: /lib/avlib.vst] - [SUCESSO]"
+   },
+   {
+    "ocorrencias": 413,
+    "secoes": 400,
+    "modelo": "Verificação de assinatura de aplicação por etapa [N] - [Pacote: /lib/plugins/generic/avlibqtgeneric.vst] - [SUCESSO]"
+   },
+   {
+    "ocorrencias": 413,
+    "secoes": 400,
+    "modelo": "Verificação de assinatura de aplicação por etapa [N] - [Pacote: /lib/plugins/imageformats/avlibqtimageformats.vst] - [SUCESSO]"
+   },
+   {
+    "ocorrencias": 413,
+    "secoes": 400,
+    "modelo": "Verificação de assinatura de aplicação por etapa [N] - [Pacote: /lib/plugins/platforms/avlibqtplatforms.vst] - [SUCESSO]"
+   },
+   {
+    "ocorrencias": 413,
+    "secoes": 400,
+    "modelo": "Verificação de assinatura de aplicação por etapa [N] - [Pacote: /etc/avetc.vst] - [SUCESSO]"
+   },
+   {
+    "ocorrencias": 413,
+    "secoes": 400,
+    "modelo": "Verificação de assinatura de aplicação por etapa [N] - [Pacote: /etc/RHVoice/avrhvoice.vst] - [Arquivo: RHVoice.conf] - [SUCESSO]"
+   },
+   {
+    "ocorrencias": 413,
+    "secoes": 400,
+    "modelo": "Verificação de assinatura de aplicação por etapa [N] - [Pacote: /share/RHVoice/languages/Brazilian-Portuguese/avsharerhvoicelang.vst] - [SUCESSO]"
+   }
+  ],
+  "V3_o_que_o_operador_pode_fazer (qualquer dia)": [
+   {
+    "ocorrencias": 7102,
+    "secoes": 400,
+    "modelo": "Operador confirmou o registro de mesários"
+   },
+   {
+    "ocorrencias": 6043,
+    "secoes": 400,
+    "modelo": "Operador indagado se continua registrando mesários"
+   },
+   {
+    "ocorrencias": 2048,
+    "secoes": 400,
+    "modelo": "Operador indagado se finaliza registro mesários"
+   },
+   {
+    "ocorrencias": 1827,
+    "secoes": 400,
+    "modelo": "Operador indagado se ocorrerá registro de mesários"
+   },
+   {
+    "ocorrencias": 1823,
+    "secoes": 400,
+    "modelo": "Operador encerrou ciclo de registro de mesários"
+   },
+   {
+    "ocorrencias": 1004,
+    "secoes": 363,
+    "modelo": "Operador cancelou o registro de mesários"
+   },
+   {
+    "ocorrencias": 871,
+    "secoes": 400,
+    "modelo": "Operador selecionou: Encerrar votação"
+   },
+   {
+    "ocorrencias": 832,
+    "secoes": 400,
+    "modelo": "Operador indagado se todas as pessoas presentes votaram"
+   },
+   {
+    "ocorrencias": 222,
+    "secoes": 159,
+    "modelo": "Operador escolheu a opção de reiniciar o ciclo de teste"
+   },
+   {
+    "ocorrencias": 213,
+    "secoes": 143,
+    "modelo": "Operador selecionou: Registrar mesários"
+   },
+   {
+    "ocorrencias": 66,
+    "secoes": 36,
+    "modelo": "Operador selecionou: Exibir contadores"
+   },
+   {
+    "ocorrencias": 54,
+    "secoes": 41,
+    "modelo": "Operador selecionou: Ativar áudio"
+   },
+   {
+    "ocorrencias": 35,
+    "secoes": 14,
+    "modelo": "Operador confirmou que concluiu a manutenção na impressora"
+   },
+   {
+    "ocorrencias": 21,
+    "secoes": 20,
+    "modelo": "Operador cancelou o encerramento da votação"
+   },
+   {
+    "ocorrencias": 11,
+    "secoes": 10,
+    "modelo": "Operador escolheu reprovar o teste"
+   },
+   {
+    "ocorrencias": 1,
+    "secoes": 1,
+    "modelo": "Operador selecionou: Desativar áudio"
+   }
+  ],
+  "V4_relogio (qualquer dia)": [
+   {
+    "ocorrencias": 4019,
+    "secoes": 400,
+    "modelo": "Data e hora da geração da mídia de votação: N/N/N N:N:N"
+   },
+   {
+    "ocorrencias": 1754,
+    "secoes": 398,
+    "modelo": "Aguardando data e hora para emissão da zerésima"
+   },
+   {
+    "ocorrencias": 1731,
+    "secoes": 400,
+    "modelo": "Data e hora da geração da MR: N/N/N às N:N:N"
+   },
+   {
+    "ocorrencias": 416,
+    "secoes": 400,
+    "modelo": "Data e hora solicitadas"
+   },
+   {
+    "ocorrencias": 414,
+    "secoes": 400,
+    "modelo": "Data e hora atualizada"
+   },
+   {
+    "ocorrencias": 413,
+    "secoes": 400,
+    "modelo": "Data e hora que foi digitada pelo operador: N/N/N - N:N:N"
+   },
+   {
+    "ocorrencias": 413,
+    "secoes": 400,
+    "modelo": "Data e hora da geração da mídia de carga: N/N/N N:N:N"
+   },
+   {
+    "ocorrencias": 11,
+    "secoes": 1,
+    "modelo": "Horário da urna alterado devido a horário de verão"
+   },
+   {
+    "ocorrencias": 2,
+    "secoes": 1,
+    "modelo": "Data e hora da urna alterada de N/N/N - N:N:N para N/N/N - N:N:N por ajuste de fuso horário"
+   },
+   {
+    "ocorrencias": 1,
+    "secoes": 1,
+    "modelo": "Iniciando aplicação AJUSTE DE DATA E HORA"
+   },
+   {
+    "ocorrencias": 1,
+    "secoes": 1,
+    "modelo": "Solicitação ao INIT para executar o aplicativo - AJUSTE DE DATA E HORA"
+   },
+   {
+    "ocorrencias": 1,
+    "secoes": 1,
+    "modelo": "Data e hora foram solicitadas"
+   },
+   {
+    "ocorrencias": 1,
+    "secoes": 1,
+    "modelo": "Ajuste de Data e Hora N/N/N - N:N:N foi digitada pelo operador"
+   }
+  ],
+  "V4_alteracoes_por_data": {
+   "24/09/2026": 61,
+   "23/09/2026": 55,
+   "22/09/2026": 52,
+   "25/09/2026": 52,
+   "21/09/2026": 40,
+   "27/09/2026": 32,
+   "26/09/2026": 29,
+   "29/09/2026": 22,
+   "28/09/2026": 20,
+   "30/09/2026": 14,
+   "19/09/2026": 11,
+   "20/09/2026": 9,
+   "01/10/2026": 8,
+   "17/09/2026": 8,
+   "18/09/2026": 6,
+   "04/10/2026": 3,
+   "03/10/2026": 2,
+   "24/10/2026": 1,
+   "18/10/2026": 1,
+   "13/10/2026": 1
+  },
+  "V5_encerramento": {
+   "secoes com encerramento confirmado": 400,
+   "votos depois do encerramento confirmado": 0,
+   "secoes com voto depois do encerramento confirmado": 0,
+   "votos": 103075,
+   "votos de 17:00 em diante": 21,
+   "votos de 17:30 em diante": 3,
+   "votos de 18:00 em diante": 1,
+   "secoes com encerramento cancelado": 9,
+   "votos depois de um encerramento cancelado": 0,
+   "secoes com voto depois de encerramento cancelado": 0
+  },
+  "V6_votos_por_data": {
+   "04/10/2026": 100599,
+   "25/10/2026": 103075
+  },
+  "V6_secoes_com_voto_por_data": {
+   "04/10/2026": 398,
+   "25/10/2026": 400
+  },
+  "V6_modo_de_carga": [
+   {
+    "ocorrencias": 3629,
+    "secoes": 400,
+    "modelo": "Modo de carga da UE - Votação"
+   },
+   {
+    "ocorrencias": 26,
+    "secoes": 7,
+    "modelo": "Modo de carga da UE - Urna de contingência"
+   }
+  ]
+ },
+ "pais_V5": {
+  "1t": {
+   "votos": {
+    "votos": 125275244,
+    "17:00 em diante": 3516863,
+    "17:30 em diante": 1644264,
+    "18:00 em diante": 740065
+   },
+   "secoes": {
+    "secoes": 499176,
+    "com voto de 17:00 em diante": 207285,
+    "com 20 votos ou mais de 17:30 em diante": 33465,
+    "com voto de 18:00 em diante": 36205
+   }
+  },
+  "2t": {
+   "votos": {
+    "votos": 128235724,
+    "17:00 em diante": 31649,
+    "17:30 em diante": 3277,
+    "18:00 em diante": 1993
+   },
+   "secoes": {
+    "secoes": 499178,
+    "com voto de 17:00 em diante": 27280,
+    "com 20 votos ou mais de 17:30 em diante": 0,
+    "com voto de 18:00 em diante": 1666
+   }
+  }
+ },
+ "V7": {
+  "A: nenhum mesário registrado no dia": {
+   "secoes_tratadas_no_total": 89,
+   "secoes_tratadas": 60,
+   "secoes_de_controle": 291,
+   "locais": 58,
+   "fatia_de_Lula_no_2t_pontos": {
+    "diferenca": 0.4266179309428464,
+    "ep": 0.48075599676630587,
+    "emd_2,8ep": 1.3461167909456564,
+    "leitura": "SEM PODER"
+   },
+   "comparecimento_no_2t_pontos": {
+    "diferenca": 0.14172450306178916,
+    "ep": 0.4527912275478472,
+    "emd_2,8ep": 1.267815437133972,
+    "leitura": "SEM PODER"
+   },
+   "mudanca_da_fatia_de_Lula_pontos": {
+    "diferenca": 0.20113090074680337,
+    "ep": 0.2968044781055161,
+    "emd_2,8ep": 0.8310525386954449,
+    "leitura": "SEM SINAL"
+   },
+   "mudanca_do_comparecimento_pontos": {
+    "diferenca": 0.6659643395135181,
+    "ep": 0.3375748699273643,
+    "emd_2,8ep": 0.94520963579662,
+    "leitura": "INCONCLUSIVO"
+   }
+  },
+  "B: 10 votos ou mais antes do primeiro registro": {
+   "secoes_tratadas_no_total": 3718,
+   "secoes_tratadas": 3354,
+   "secoes_de_controle": 23804,
+   "locais": 3210,
+   "fatia_de_Lula_no_2t_pontos": {
+    "diferenca": -0.10291449749223894,
+    "ep": 0.0686066935482202,
+    "emd_2,8ep": 0.19209874193501655,
+    "leitura": "SEM SINAL"
+   },
+   "comparecimento_no_2t_pontos": {
+    "diferenca": 0.017136837095817842,
+    "ep": 0.0661939551265059,
+    "emd_2,8ep": 0.1853430743542165,
+    "leitura": "SEM SINAL"
+   },
+   "mudanca_da_fatia_de_Lula_pontos": {
+    "diferenca": -0.024574033454740254,
+    "ep": 0.03730812519049758,
+    "emd_2,8ep": 0.10446275053339323,
+    "leitura": "SEM SINAL"
+   },
+   "mudanca_do_comparecimento_pontos": {
+    "diferenca": 0.09882444020047794,
+    "ep": 0.03775246836446485,
+    "emd_2,8ep": 0.10570691142050158,
+    "leitura": "SEM SINAL"
+   }
+  }
+ },
+ "V2_conferencia_de_assinatura_na_amostra": {
+  "linhas_com_SUCESSO": 139490,
+  "linhas_com_ERRO": 1,
+  "o_erro": "RN|16691|9|189, 04/10/2026 09:41:35, arquivo de chave; a urna parou com \"Erro na verificação de integridade do sistema\", foi desligada e religada em 1 minuto, passou e seguiu (437 votos computados depois, nos dois turnos)",
+  "verificacao_da_midia_externa_por_codigo": {
+   "0": 2797,
+   "3": 804,
+   "1": 30
+  },
+  "nota": "não sei o significado dos códigos 1 e 3; a urna segue depois de qualquer um deles"
+ },
+ "V4_relogio_digitado_pelo_operador": {
+  "eventos": 413,
+  "secoes": 400,
+  "aplicativo": "SCUE (preparação da urna)",
+  "datas": "17/09 a 01/10/2026 quase todos; nenhum em 04/10 nem em 25/10",
+  "mudanca_do_relogio_s": {
+   "mediana": 50,
+   "p90": 223,
+   "maximo": 3673
+  }
+ }
+}

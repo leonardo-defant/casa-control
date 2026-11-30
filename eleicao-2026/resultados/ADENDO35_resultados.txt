@@ -1,0 +1,78 @@
+ADENDO 35: MAPA DOS CONTROLES DA URNA PELOS LOGS, O QUE BARRA E O QUE SÓ REGISTRA (RESULTADOS)
+
+Registro: Adendo 35, commit 690546f (30/11/2026 12:03:31 UTC); V7 em f28ffad (12:07:17 UTC), antes de rodar.
+Levantamento descritivo, feito por um agente só, sem conferente. Script: scripts/analisar_R35_mapa_controles.py.
+Números: resultados/R35_mapa_controles.json. Dados: os logs inteiros das 400 seções da amostra aleatória do Adendo 34
+(todos os dias gravados no arquivo) e os instantes de voto de todos os logs do país.
+Pergunta: se a urna aceita mesário sem conferir, o que mais ela aceita, e o que isso diz da segurança em geral?
+
+O QUE A URNA BARRA (o log mostra a recusa)
+  - Segundo voto do mesmo título na mesma urna: "O eleitor identificado já votou", 83 recusas em 65 seções.
+  - Eleitor impedido pelo cadastro (título cancelado ou suspenso, sem idade, transferido, em trânsito): 74 recusas.
+  - Número com dígito verificador errado, do eleitor (4.448 vezes) e do mesário (403).
+  - Encerrar antes das 17h: 20 recusas. Voto depois do encerramento: 0 em 400 seções.
+  - Programa adulterado sem a chave de assinatura: a urna confere a assinatura de cada pacote de programa toda vez que
+    liga. Na amostra, 139.490 conferências com sucesso e 1 com erro. No erro (RN|16691|9|189, 04/10 às 09:41), a urna
+    parou com "Erro na verificação de integridade do sistema", foi desligada e religada em 1 minuto, passou e seguiu.
+  - Voto fora dos dias de eleição: nenhum nos logs (só 04/10 e 25/10).
+
+O QUE A URNA SÓ REGISTRA OU DEIXA COM O OPERADOR
+  - Quem está na mesa, quem autoriza a liberação manual, o eleitor sem biometria, quem encerra (Adendo 34).
+  - "Todas as pessoas presentes votaram?": é uma pergunta ao operador no encerramento (832 vezes), não uma conferência.
+  - O relógio: a data e a hora da urna são digitadas por um operador na preparação, em 400 de 400 seções (entre 17/09
+    e 01/10). Não há referência externa. A correção digitada foi de 50 s na mediana, 223 s no 90º percentil e 1 hora
+    no máximo. Abrir às 8h e só encerrar depois das 17h valem contra esse relógio.
+  - Voto depois das 17h até o operador encerrar: no 1º turno, 3.516.863 votos de 17:00 em diante (2,8%) e
+    740.065 de 18:00 em diante; no 2º turno, 31.649 e 1.993. Quem estava na fila às 17h é a mesa que diz.
+
+O PADRÃO
+  A urna é rígida com o DADO que carrega (cadastro, impedimentos, assinatura do programa) e frouxa com a PESSOA que a
+  opera. Todo controle que barra é contra o eleitor ou contra quem não tem a chave. Todo controle sobre o operador é
+  de registro, para conferência posterior. O modelo de segurança supõe que quem está por dentro é honesto: a mesa, o
+  técnico que prepara a urna e quem assina o programa.
+
+V7. AS SEÇÕES QUE VOTARAM SEM MESÁRIO REGISTRADO VOTARAM DIFERENTE? (2º turno, contra as vizinhas de prédio)
+  B, 10 votos ou mais antes do primeiro registro: 3.354 seções contra 23.804. Fatia de Lula -0,10 ponto
+  (ep 0,07); comparecimento 0,02 (ep 0,07); mudança da fatia -0,02 (ep 0,04); mudança do comparecimento 0,10
+  (ep 0,04). SEM SINAL nas quatro medidas.
+  A, nenhum mesário registrado no dia: 60 seções com vizinha para comparar (de 89). Fatia de Lula 0,43 (ep 0,48):
+  SEM PODER. Comparecimento 0,14 (ep 0,45): SEM PODER. Mudança da fatia 0,20 (ep 0,30): SEM SINAL.
+  Mudança do comparecimento 0,67 (ep 0,34): INCONCLUSIVO. São poucas seções; o grupo A não decide.
+
+O QUE ISSO DIZ DA SEGURANÇA EM GERAL (inferência, não medida)
+  1. A falha da mesa não é um descuido isolado; é a regra do desenho. Onde houver operador, espere registro e não
+     barreira. Isso já está confirmado em dois níveis: a mesa (Adendo 34) e o técnico da preparação (o relógio).
+  2. O nível seguinte é quem escreve e assina o programa. A conferência de assinatura prova que a urna roda o programa
+     que o TSE assinou. Não prova que esse programa conta certo. É o mesmo desenho um andar acima: a máquina confia em
+     quem tem a chave. Nenhum dado público alcança esse nível; o que existe são controles de fora (inspeção do código
+     por entidades credenciadas, cerimônia de assinatura, teste de integridade em urnas sorteadas no dia).
+  3. A descrição oficial de um controle se mostrou mais forte que o controle. O TSE disse que a biometria e o registro
+     permitem verificar quem trabalhou em cada seção; o log mostra registro opcional e número sem conferência. A
+     inferência honesta não é "então o resto também falha", e sim "a descrição oficial do resto não vale como prova".
+  4. Não há sinal de que alguém confira depois. Milhares de números errados por turno, seções sem mesa registrada e
+     2,8 milhões de liberações por digital de ninguém não geraram nenhuma publicação. Um sistema que troca barreira por
+     auditoria posterior depende de a auditoria existir.
+  5. O que a falha NÃO alcança: voto já dado. A porta da mesa só serve para acrescentar voto de quem faltou; não troca
+     o voto de quem votou. Da urna para fora (boletim impresso, soma, totalização) o sistema é público e conferi sem
+     diferença (Adendos 1 a 31).
+
+FALHAS QUE PODEM EXISTIR PELO MESMO DESENHO, E O ESTADO DE CADA UMA
+  Confirmadas nos logs: registro de mesário opcional e sem conferência; digital do mesário não barra; eleitor sem
+  biometria entra por título e ano de nascimento; encerramento por número de título; relógio digitado.
+  Prováveis, sem dado público para testar:
+  - conferência posterior das digitais e dos números de mesário inexistente ou sem efeito (TSE e TREs);
+  - cadastro com eleitor que não deveria estar apto, combinado com entrada sem biometria: a urna obedece ao cadastro,
+    então a qualidade do cadastro é o perímetro real (TSE);
+  - preparação da urna: o que mais o técnico informa à mão além do relógio (TREs; atas de carga e lacre).
+  Possíveis, e é a que mais pesa: erro ou adulteração no programa assinado. O log não distingue programa certo de
+  programa errado com assinatura válida. Não há indício a favor em nenhum teste deste trabalho; também não há teste
+  público que exclua.
+  Testadas e funcionando: voto único por título na urna, impedimentos do cadastro, hora mínima de encerramento,
+  nenhum voto depois do encerramento, parada da urna quando a assinatura falha.
+
+LIMITES
+  - É o que o log diz que a urna fez em 400 seções; controle que nunca foi acionado não aparece.
+  - Não vi código nem norma interna. "A urna barra" quer dizer "o log mostra a urna barrando".
+  - Não sei o significado dos códigos 1 e 3 da "verificação da mídia externa" (834 de 3.631 ligadas); a urna segue
+    depois de qualquer um.
+  - Os itens do bloco de inferência são raciocínio a partir do desenho, não medida.
