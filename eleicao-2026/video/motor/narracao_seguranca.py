@@ -24,7 +24,7 @@ P2 = [
 ]
 # Parte 2, versão B (aprovada em 01/12/2026): mantém as cenas s8, s9 e s10 e troca a abertura, a ponte, o apelo e o fim ("Publica, TSE")
 P2B = [
- ('n1_abertura', "Catorze milhões de votos | entraram na confiança de quem estava na mesa. | A eleição foi decidida | por quatro vírgula quatro milhões. | Cabe três vezes a margem | dentro dessa falha. | Agora, a pergunta | que todo mundo me fez."),
+ ('n1_abertura', "Na parte um eu mostrei | que a urna não confere quem a opera, | e que cerca de catorze milhões de votos | entraram na confiança de quem estava na mesa. | A eleição foi decidida | por quatro vírgula quatro milhões. | Cabe três vezes a margem | dentro dessa falha. | Agora, a pergunta | que todo mundo me fez."),
  P2[1],
  ('n3_ponte', "Só que não achar sinal | não é provar que não aconteceu. | E é aqui que fica sério."),
  P2[2],

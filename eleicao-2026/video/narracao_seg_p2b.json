@@ -3,11 +3,19 @@
  "cenas": [
   {
    "tipo": "n1_abertura",
-   "texto": "Catorze milhões de votos entraram na confiança de quem estava na mesa. A eleição foi decidida por quatro vírgula quatro milhões. Cabe três vezes a margem dentro dessa falha. Agora, a pergunta que todo mundo me fez.",
+   "texto": "Na parte um eu mostrei que a urna não confere quem a opera, e que cerca de catorze milhões de votos entraram na confiança de quem estava na mesa. A eleição foi decidida por quatro vírgula quatro milhões. Cabe três vezes a margem dentro dessa falha. Agora, a pergunta que todo mundo me fez.",
    "legendas": [
     [
-     "Catorze milhões de votos",
-     "14 milhões de votos"
+     "Na parte um eu mostrei",
+     "Na parte 1 eu mostrei"
+    ],
+    [
+     "que a urna não confere quem a opera,",
+     "que a urna não confere quem a opera,"
+    ],
+    [
+     "e que cerca de catorze milhões de votos",
+     "e que cerca de 14 milhões de votos"
     ],
     [
      "entraram na confiança de quem estava na mesa.",

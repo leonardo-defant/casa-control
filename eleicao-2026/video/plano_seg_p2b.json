@@ -3,48 +3,58 @@
  "cenas": [
   {
    "tipo": "n1_abertura",
-   "duracao": 14.533333333333333,
-   "audio": "/home/user/trabalho-eleicao/video2/p2b/plano/cena00.wav",
-   "velocidade": 1.113,
+   "duracao": 21.066666666666666,
+   "audio": "/home/user/trabalho-eleicao/video2/p2c/plano/cena00.wav",
+   "velocidade": 1.001,
    "legenda": [
     [
      0.0,
-     1.92,
-     "14 milhões de votos"
+     1.28,
+     "Na parte 1 eu mostrei"
     ],
     [
-     1.92,
-     4.62,
+     1.28,
+     3.69,
+     "que a urna não confere quem a opera,"
+    ],
+    [
+     3.69,
+     6.34,
+     "e que cerca de 14 milhões de votos"
+    ],
+    [
+     6.34,
+     9.6,
      "entraram na confiança de quem estava na mesa."
     ],
     [
-     4.62,
-     5.94,
+     9.6,
+     11.16,
      "A eleição foi decidida"
     ],
     [
-     5.94,
-     8.36,
+     11.16,
+     13.66,
      "por 4,4 milhões."
     ],
     [
-     8.36,
-     10.2,
+     13.66,
+     15.58,
      "Cabe 3 vezes a margem"
     ],
     [
-     10.2,
-     11.89,
+     15.58,
+     17.64,
      "dentro dessa falha."
     ],
     [
-     11.89,
-     12.66,
+     17.64,
+     18.96,
      "Agora, a pergunta"
     ],
     [
-     12.66,
-     14.533,
+     18.96,
+     21.067,
      "que todo mundo me fez."
     ]
    ]
@@ -52,7 +62,7 @@
   {
    "tipo": "s8_prova",
    "duracao": 31.066666666666666,
-   "audio": "/home/user/trabalho-eleicao/video2/p2b/plano/cena01.wav",
+   "audio": "/home/user/trabalho-eleicao/video2/p2c/plano/cena01.wav",
    "velocidade": 1.032,
    "legenda": [
     [
@@ -135,7 +145,7 @@
   {
    "tipo": "n3_ponte",
    "duracao": 6.133333333333334,
-   "audio": "/home/user/trabalho-eleicao/video2/p2b/plano/cena02.wav",
+   "audio": "/home/user/trabalho-eleicao/video2/p2c/plano/cena02.wav",
    "velocidade": 1.0,
    "legenda": [
     [
@@ -158,7 +168,7 @@
   {
    "tipo": "s9_gravidade",
    "duracao": 27.633333333333333,
-   "audio": "/home/user/trabalho-eleicao/video2/p2b/plano/cena03.wav",
+   "audio": "/home/user/trabalho-eleicao/video2/p2c/plano/cena03.wav",
    "velocidade": 1.14,
    "legenda": [
     [
@@ -226,7 +236,7 @@
   {
    "tipo": "n5_apelo",
    "duracao": 14.533333333333333,
-   "audio": "/home/user/trabalho-eleicao/video2/p2b/plano/cena04.wav",
+   "audio": "/home/user/trabalho-eleicao/video2/p2c/plano/cena04.wav",
    "velocidade": 1.141,
    "legenda": [
     [
@@ -279,7 +289,7 @@
   {
    "tipo": "s10_possib",
    "duracao": 46.833333333333336,
-   "audio": "/home/user/trabalho-eleicao/video2/p2b/plano/cena05.wav",
+   "audio": "/home/user/trabalho-eleicao/video2/p2c/plano/cena05.wav",
    "velocidade": 1.11,
    "legenda": [
     [
@@ -397,7 +407,7 @@
   {
    "tipo": "n7_declarada",
    "duracao": 13.366666666666667,
-   "audio": "/home/user/trabalho-eleicao/video2/p2b/plano/cena06.wav",
+   "audio": "/home/user/trabalho-eleicao/video2/p2c/plano/cena06.wav",
    "velocidade": 1.199,
    "legenda": [
     [
@@ -439,93 +449,93 @@
   },
   {
    "tipo": "n8_publica",
-   "duracao": 28.933333333333334,
-   "audio": "/home/user/trabalho-eleicao/video2/p2b/plano/cena07.wav",
-   "velocidade": 1.114,
+   "duracao": 31.433333333333334,
+   "audio": "/home/user/trabalho-eleicao/video2/p2c/plano/cena07.wav",
+   "velocidade": 1.2,
    "legenda": [
     [
      0.0,
-     1.28,
+     1.18,
      "O TSE tem a lista"
     ],
     [
-     1.28,
-     3.27,
+     1.18,
+     3.19,
      "de quem foi convocado para cada mesa."
     ],
     [
-     3.27,
+     3.19,
      4.86,
      "Publica, TSE."
     ],
     [
      4.86,
-     5.78,
+     6.06,
      "Tem o caderno"
     ],
     [
-     5.78,
-     7.06,
+     6.06,
+     7.94,
      "que cada eleitor assinou."
     ],
     [
-     7.06,
-     8.78,
+     7.94,
+     9.63,
      "Publica, TSE."
     ],
     [
-     8.78,
-     10.5,
+     9.63,
+     11.5,
      "Tem as digitais que a urna guardou"
     ],
     [
-     10.5,
-     12.03,
+     11.5,
+     13.28,
      "de quem liberou cada voto."
     ],
     [
-     12.03,
-     13.59,
+     13.28,
+     15.31,
      "Publica, TSE."
     ],
     [
-     13.59,
-     15.68,
+     15.31,
+     17.41,
      "Em vez de chamar a pergunta de boato,"
     ],
     [
-     15.68,
-     16.67,
+     17.41,
+     18.52,
      "mostra."
     ],
     [
-     16.67,
-     19.41,
+     18.52,
+     21.18,
      "Eleição não se garante pedindo confiança."
     ],
     [
-     19.41,
-     21.67,
+     21.18,
+     23.24,
      "Se garante deixando conferir."
     ],
     [
-     21.67,
-     23.38,
+     23.24,
+     24.86,
      "Se você também quer conferir,"
     ],
     [
-     23.38,
-     24.3,
+     24.86,
+     26.1,
      "compartilha esse vídeo"
     ],
     [
-     24.3,
-     25.96,
+     26.1,
+     27.36,
      "e escreve nos comentários:"
     ],
     [
-     25.96,
-     28.933,
+     27.36,
+     31.433,
      "publica, TSE."
     ]
    ]

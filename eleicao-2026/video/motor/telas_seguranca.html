@@ -549,17 +549,18 @@ const CENAS = {
   n1_abertura(t, d) {
     ALFA = SOME(t, d);
     selo('PARTE 2', W / 2, 250, entra(t, 0.1), COR.destaque, 40);
-    texto('14 milhões', W / 2, 420, 150, COR.destaque, 900, 'center', entra(t, 0.2));
-    texto('de votos na confiança de quem estava na mesa', W / 2, 530, 36, COR.texto, 700, 'center', entra(t, L(1, 2)));
+    texto('na parte 1: a urna não confere quem a opera', W / 2, 330, 32, COR.fraco, 700, 'center', entra(t, L(1, 1.5)));
+    texto('14 milhões', W / 2, 440, 150, COR.destaque, 900, 'center', entra(t, L(2, 4)));
+    texto('de votos na confiança de quem estava na mesa', W / 2, 530, 36, COR.texto, 700, 'center', entra(t, L(3, 6)));
     const esc = 900 / 14.4, bx = 90, by = 640;
-    const kB = entra(t, L(1, 2));
+    const kB = entra(t, L(3, 6));
     caixa(bx, by, 900, 120, 14, rgba(COR.destaque, 0.9), kB);
-    const kM = entra(t, L(2, 5)), km = saida(fase(t, L(3, 6.5) - 0.2, 0.8));
+    const kM = entra(t, L(4, 9)), km = saida(fase(t, L(5, 10.5) - 0.2, 0.8));
     texto('a eleição foi decidida por', bx, by + 220, 34, COR.fraco, 600, 'left', kM);
     caixa(bx, by + 250, 4.43 * esc * km, 120, 14, COR.azul, kM);
-    texto('4,4 milhões', bx + 4.43 * esc + 26, by + 310, 60, COR.azul, 900, 'left', entra(t, L(3, 6.5)));
+    texto('4,4 milhões', bx + 4.43 * esc + 26, by + 310, 60, COR.azul, 900, 'left', entra(t, L(5, 10.5)));
     // a margem cabe 3 vezes dentro da barra dos 14 milhões
-    const t3 = L(4, 9);
+    const t3 = L(6, 13);
     for (let i = 0; i < 3; i++) {
       const k = saida(fase(t, t3 + i * 0.35, 0.45)); if (k <= 0) continue;
       const x = bx + i * 4.43 * esc;
@@ -568,8 +569,8 @@ const CENAS = {
     }
     const k3 = entra(t, t3 + 0.9);
     texto('3×', W / 2, 1150, 260, COR.destaque, 900, 'center', k3);
-    texto('a margem cabe três vezes dentro dessa falha', W / 2, 1300, 38, COR.texto, 800, 'center', entra(t, L(5, 11)));
-    paragrafo('Isso prova fraude?', W / 2, 1420, 900, 76, COR.texto, 900, entra(t, L(6, 12.5)), 1.1);
+    texto('a margem cabe três vezes dentro dessa falha', W / 2, 1300, 38, COR.texto, 800, 'center', entra(t, L(7, 15)));
+    paragrafo('Isso prova fraude?', W / 2, 1420, 900, 76, COR.texto, 900, entra(t, L(8, 17)), 1.1);
     ALFA = 1; rodape('amostra aleatória de 400 seções do 2º turno; 14,4 milhões, entre 13,2 e 15,6; margem oficial 4.430.191');
   },
   n3_ponte(t, d) {
