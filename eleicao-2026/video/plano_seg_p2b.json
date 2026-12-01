@@ -4,7 +4,7 @@
   {
    "tipo": "n1_abertura",
    "duracao": 21.066666666666666,
-   "audio": "/home/user/trabalho-eleicao/video2/p2j/plano/cena00.wav",
+   "audio": "/home/user/trabalho-eleicao/video2/p2k/plano/cena00.wav",
    "velocidade": 1.001,
    "legenda": [
     [
@@ -62,7 +62,7 @@
   {
    "tipo": "s8_prova",
    "duracao": 31.066666666666666,
-   "audio": "/home/user/trabalho-eleicao/video2/p2j/plano/cena01.wav",
+   "audio": "/home/user/trabalho-eleicao/video2/p2k/plano/cena01.wav",
    "velocidade": 1.032,
    "legenda": [
     [
@@ -145,7 +145,7 @@
   {
    "tipo": "n3_ponte",
    "duracao": 6.133333333333334,
-   "audio": "/home/user/trabalho-eleicao/video2/p2j/plano/cena02.wav",
+   "audio": "/home/user/trabalho-eleicao/video2/p2k/plano/cena02.wav",
    "velocidade": 1.0,
    "legenda": [
     [
@@ -168,7 +168,7 @@
   {
    "tipo": "s9_gravidade",
    "duracao": 27.633333333333333,
-   "audio": "/home/user/trabalho-eleicao/video2/p2j/plano/cena03.wav",
+   "audio": "/home/user/trabalho-eleicao/video2/p2k/plano/cena03.wav",
    "velocidade": 1.14,
    "legenda": [
     [
@@ -236,7 +236,7 @@
   {
    "tipo": "n5_apelo",
    "duracao": 14.533333333333333,
-   "audio": "/home/user/trabalho-eleicao/video2/p2j/plano/cena04.wav",
+   "audio": "/home/user/trabalho-eleicao/video2/p2k/plano/cena04.wav",
    "velocidade": 1.141,
    "legenda": [
     [
@@ -289,7 +289,7 @@
   {
    "tipo": "s10_possib",
    "duracao": 46.833333333333336,
-   "audio": "/home/user/trabalho-eleicao/video2/p2j/plano/cena05.wav",
+   "audio": "/home/user/trabalho-eleicao/video2/p2k/plano/cena05.wav",
    "velocidade": 1.092,
    "legenda": [
     [
@@ -407,7 +407,7 @@
   {
    "tipo": "n7_declarada",
    "duracao": 13.366666666666667,
-   "audio": "/home/user/trabalho-eleicao/video2/p2j/plano/cena06.wav",
+   "audio": "/home/user/trabalho-eleicao/video2/p2k/plano/cena06.wav",
    "velocidade": 1.199,
    "legenda": [
     [
@@ -449,93 +449,93 @@
   },
   {
    "tipo": "n8_publica",
-   "duracao": 38.166666666666664,
-   "audio": "/home/user/trabalho-eleicao/video2/p2j/plano/cena07.wav",
+   "duracao": 34.4,
+   "audio": "/home/user/trabalho-eleicao/video2/p2k/plano/cena07.wav",
    "velocidade": 1.2,
    "legenda": [
     [
      0.0,
-     1.66,
+     1.42,
      "O TSE tem a lista"
     ],
     [
-     1.66,
-     4.39,
+     1.42,
+     3.63,
      "de quem foi convocado para cada mesa."
     ],
     [
-     4.39,
-     6.58,
+     3.63,
+     5.68,
      "Publica, TSE."
     ],
     [
-     6.58,
-     7.7,
+     5.68,
+     6.74,
      "Tem o caderno"
     ],
     [
-     7.7,
-     9.89,
+     6.74,
+     8.65,
      "que cada eleitor assinou."
     ],
     [
-     9.89,
-     11.83,
+     8.65,
+     10.43,
      "Publica, TSE."
     ],
     [
-     11.83,
-     14.36,
+     10.43,
+     12.62,
      "Tem as digitais que a urna guardou"
     ],
     [
-     14.36,
-     16.75,
+     12.62,
+     14.56,
      "de quem liberou cada voto."
     ],
     [
-     16.75,
-     19.08,
+     14.56,
+     16.74,
      "Publica, TSE."
     ],
     [
-     19.08,
-     21.56,
+     16.74,
+     19.02,
      "Em vez de chamar a pergunta de boato,"
     ],
     [
-     21.56,
-     22.94,
+     19.02,
+     20.25,
      "mostra."
     ],
     [
-     22.94,
-     26.11,
+     20.25,
+     23.14,
      "Eleição não se garante pedindo confiança."
     ],
     [
-     26.11,
-     28.61,
+     23.14,
+     25.41,
      "Se garante deixando conferir."
     ],
     [
-     28.61,
-     30.54,
+     25.41,
+     27.15,
      "Se você também quer conferir,"
     ],
     [
-     30.54,
-     31.98,
+     27.15,
+     28.48,
      "compartilha esse vídeo"
     ],
     [
-     31.98,
-     34.39,
+     28.48,
+     30.63,
      "e escreve nos comentários:"
     ],
     [
-     34.39,
-     38.167,
+     30.63,
+     34.4,
      "publica, TSE."
     ]
    ]
