@@ -22,6 +22,17 @@ P2 = [
  ('s10_possib', "E fica uma pergunta. | Se a urna confia assim em quem a opera, | onde mais ela confia? | Uma coisa eu já achei: | o relógio da urna é digitado à mão | por quem a prepara, | em todas as quatrocentas que eu sorteei. | O resto eu digo como possibilidade, | não como afirmação. | Pode ser que ninguém confira depois | as digitais que a urna guarda. | Se conferisse, | esses milhares de números errados | já seriam conhecidos. | Pode ser que o cadastro tenha falhas, | e a urna obedece ao cadastro. | E pode haver erro no próprio programa: | a urna confere que o programa | é o que o TSE assinou, | não que ele conta certo. | Eu não tenho nenhum indício disso. | Mas nenhum dado público permite descartar."),
  ('s11_pedido', "O TSE tem tudo isso. | Pode mostrar, seção por seção, | quem estava em cada mesa | e quem autorizou cada liberação. | Em vez de chamar a pergunta de boato, | é só publicar. | Eleição não se garante pedindo confiança. | Se garante deixando conferir."),
 ]
+# Parte 2, versão B (aprovada em 01/12/2026): mantém as cenas s8, s9 e s10 e troca a abertura, a ponte, o apelo e o fim ("Publica, TSE")
+P2B = [
+ ('n1_abertura', "Catorze milhões de votos | entraram na confiança de quem estava na mesa. | A eleição foi decidida | por quatro vírgula quatro milhões. | Cabe três vezes a margem | dentro dessa falha. | Agora, a pergunta | que todo mundo me fez."),
+ P2[1],
+ ('n3_ponte', "Só que não achar sinal | não é provar que não aconteceu. | E é aqui que fica sério."),
+ P2[2],
+ ('n5_apelo', "Pensa no que isso significa. | Você enfrentou fila, | pôs o dedo, | e a urna conferiu você. | Quem liberou catorze milhões de votos, | ela não conferiu. | De você ela exige prova. | De quem opera, | ela aceita a palavra."),
+ P2[3],
+ ('n7_declarada', "Então o que a gente tem hoje | não é uma eleição provada. | É uma eleição declarada. | O resultado pode estar certo. | Mas ninguém fora do TSE | consegue conferir. | E dá para resolver isso amanhã."),
+ ('n8_publica', "O TSE tem a lista | de quem foi convocado para cada mesa. | Publica, TSE. | Tem o caderno | que cada eleitor assinou. | Publica, TSE. | Tem as digitais que a urna guardou | de quem liberou cada voto. | Publica, TSE. | Em vez de chamar a pergunta de boato, | mostra. | Eleição não se garante pedindo confiança. | Se garante deixando conferir. | Se você também quer conferir, | compartilha esse vídeo | e escreve nos comentários: | publica, TSE."),
+]
 TROCAS = [
  ("cinco e sete da tarde", "17h07"), ("Dois segundos depois", "2 segundos depois"), ("Setecentos e oitenta e seis quilômetros", "786 quilômetros"),
  ("em dois segundos", "em 2 segundos"), ("dos dois turnos", "dos 2 turnos"), ("Mais de um milhão", "Mais de 1 milhão"),
@@ -32,7 +43,7 @@ TROCAS = [
  ("De cada cem votos do segundo turno", "De cada 100 votos do 2º turno"), ("oitenta e sete entraram", "87 entraram"), ("Os outros treze", "Os outros 13"),
  ("mais de dezesseis milhões", "mais de 16 milhões"), ("Desses dezesseis milhões", "Desses 16 milhões"), ("só dois milhões", "só 2 milhões"),
  ("cerca de catorze milhões", "cerca de 14 milhões"), ("por quatro vírgula quatro milhões", "por 4,4 milhões"), ("Catorze milhões de votos", "14 milhões de votos"),
- ("Na parte dois", "Na parte 2"), ("Na parte um", "Na parte 1"), ("esses catorze milhões", "esses 14 milhões"), ("todas as quatrocentas", "todas as 400"),
+ ("Cabe três vezes a margem", "Cabe 3 vezes a margem"), ("Quem liberou catorze milhões", "Quem liberou 14 milhões"), ("Na parte dois", "Na parte 2"), ("Na parte um", "Na parte 1"), ("esses catorze milhões", "esses 14 milhões"), ("todas as quatrocentas", "todas as 400"),
 ]
 EXTENSO = re.compile(r'\b(dois|duas|três|treze|catorze|dezesseis|vinte|trinta|oitenta|cem|cento|quatrocentas|duzentas|mil|milhão)\b', re.I)
 
@@ -55,7 +66,8 @@ def cenas(lista):
 if __name__ == '__main__':
     aqui = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     for nome, lista, versao in (('narracao_seg_p1.json', P1, 'Vídeo 2, parte 1 (o achado e o tamanho), roteiro v4'),
-                                ('narracao_seg_p2.json', P2, 'Vídeo 2, parte 2 (o que prova, o que não prova e o que mais pode haver), roteiro v4')):
+                                ('narracao_seg_p2.json', P2, 'Vídeo 2, parte 2 (o que prova, o que não prova e o que mais pode haver), roteiro v4'),
+                                ('narracao_seg_p2b.json', P2B, 'Vídeo 2, parte 2, versão B (Publica, TSE), aprovada em 01/12/2026')):
         cs = cenas(lista)
         json.dump({'versao': versao, 'cenas': cs}, open(os.path.join(aqui, nome), 'w'), ensure_ascii=False, indent=1)
         pal = sum(len(c['texto'].split()) for c in cs)

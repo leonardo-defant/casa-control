@@ -64,7 +64,7 @@ function fundo(t) {
   for (let y = -60 + desl; y < H; y += 60) { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); }
   texto('ELEIÇÃO 2026 · QUEM OPERA A URNA', 60, 96, 30, COR.fraco, 700, 'left');
   g.fillStyle = COR.destaque; g.fillRect(60, 124, 72, 6);
-  const p2 = window.PLANO.cenas[0].tipo.startsWith('s8');
+  const p2 = /^(s8|n1)/.test(window.PLANO.cenas[0].tipo);
   g.font = `800 26px "${FONTE}"`; const s = p2 ? 'PARTE 2 DE 2' : 'PARTE 1 DE 2', w = g.measureText(s).width + 40;
   caixa(W - 60 - w, 72, w, 48, 24, rgba(COR.destaque, 0.14), 1, rgba(COR.destaque, 0.7));
   texto(s, W - 60 - w / 2, 97, 26, COR.destaque, 800);
@@ -544,6 +544,128 @@ const CENAS = {
     texto('Confiança não se pede.', W / 2, 760, 78, COR.texto, 900, 'center', k1);
     texto('Se confere.', W / 2, 900, 120, COR.destaque, 900, 'center', k2);
     rodape('diário público das urnas (TSE); método e números abertos', k1);
+  },
+  // ===== PARTE 2, versão B ("Publica, TSE") =====
+  n1_abertura(t, d) {
+    ALFA = SOME(t, d);
+    selo('PARTE 2', W / 2, 250, entra(t, 0.1), COR.destaque, 40);
+    texto('14 milhões', W / 2, 420, 150, COR.destaque, 900, 'center', entra(t, 0.2));
+    texto('de votos na confiança de quem estava na mesa', W / 2, 530, 36, COR.texto, 700, 'center', entra(t, L(1, 2)));
+    const esc = 900 / 14.4, bx = 90, by = 640;
+    const kB = entra(t, L(1, 2));
+    caixa(bx, by, 900, 120, 14, rgba(COR.destaque, 0.9), kB);
+    const kM = entra(t, L(2, 5)), km = saida(fase(t, L(3, 6.5) - 0.2, 0.8));
+    texto('a eleição foi decidida por', bx, by + 220, 34, COR.fraco, 600, 'left', kM);
+    caixa(bx, by + 250, 4.43 * esc * km, 120, 14, COR.azul, kM);
+    texto('4,4 milhões', bx + 4.43 * esc + 26, by + 310, 60, COR.azul, 900, 'left', entra(t, L(3, 6.5)));
+    // a margem cabe 3 vezes dentro da barra dos 14 milhões
+    const t3 = L(4, 9);
+    for (let i = 0; i < 3; i++) {
+      const k = saida(fase(t, t3 + i * 0.35, 0.45)); if (k <= 0) continue;
+      const x = bx + i * 4.43 * esc;
+      caixa(x + 5, by + 8, (4.43 * esc - 10) * k, 104, 10, rgba(COR.azul, 0.95), 1, '#0A0F1C', 3);
+      texto(String(i + 1), x + 4.43 * esc / 2, by + 60, 56, '#0A0F1C', 900, 'center', k);
+    }
+    const k3 = entra(t, t3 + 0.9);
+    texto('3×', W / 2, 1150, 260, COR.destaque, 900, 'center', k3);
+    texto('a margem cabe três vezes dentro dessa falha', W / 2, 1300, 38, COR.texto, 800, 'center', entra(t, L(5, 11)));
+    paragrafo('Isso prova fraude?', W / 2, 1420, 900, 76, COR.texto, 900, entra(t, L(6, 12.5)), 1.1);
+    ALFA = 1; rodape('amostra aleatória de 400 seções do 2º turno; 14,4 milhões, entre 13,2 e 15,6; margem oficial 4.430.191');
+  },
+  n3_ponte(t, d) {
+    ALFA = SOME(t, d);
+    caixa(120, 420, 840, 170, 28, rgba(COR.ok, 0.12), entra(t, 0.2), rgba(COR.ok, 0.6));
+    texto('não achar sinal', W / 2, 505, 72, COR.ok, 900, 'center', entra(t, 0.2));
+    texto('≠', W / 2, 700, 150, COR.texto, 900, 'center', entra(t, L(1, 2)));
+    caixa(90, 800, 900, 230, 28, rgba(COR.erro, 0.12), entra(t, L(1, 2)), rgba(COR.erro, 0.6));
+    texto('provar que', W / 2, 870, 64, COR.erro, 900, 'center', entra(t, L(1, 2)));
+    texto('não aconteceu', W / 2, 955, 64, COR.erro, 900, 'center', entra(t, L(1, 2)));
+    texto('É aqui que fica sério', W / 2, 1260, 80, COR.destaque, 900, 'center', entra(t, L(2, 4)));
+    ALFA = 1;
+  },
+  n5_apelo(t, d) {
+    ALFA = SOME(t, d);
+    titulo('O que isso significa', t, 0.2, 240, 56);
+    const k1 = entra(t, L(1, 2));
+    caixa(60, 340, 960, 420, 30, COR.cartao, k1, rgba(COR.ok, 0.6), 3);
+    seloEsq('VOCÊ', 110, 400, k1, COR.ok, 30);
+    digital(230, 590, 100, COR.ok, entra(t, L(2, 4)));
+    texto('fila, dedo no leitor', 400, 540, 40, COR.texto, 700, 'left', entra(t, L(2, 4)));
+    texto('a urna conferiu você', 400, 610, 42, COR.ok, 900, 'left', entra(t, L(3, 5)));
+    marca(930, 560, 42, 'ok', entra(t, L(3, 5)));
+    const k2 = entra(t, L(4, 7));
+    caixa(60, 800, 960, 460, 30, COR.cartao, k2, rgba(COR.erro, 0.6), 3);
+    seloEsq('QUEM OPERA A URNA', 110, 860, k2, COR.erro, 30);
+    digital(230, 1060, 100, COR.erro, k2);
+    texto('liberou 14 milhões', 400, 1000, 50, COR.destaque, 900, 'left', k2);
+    texto('de votos', 400, 1060, 40, COR.texto, 700, 'left', k2);
+    texto('ela não conferiu', 400, 1140, 46, COR.erro, 900, 'left', entra(t, L(5, 9)));
+    marca(930, 1040, 42, 'erro', entra(t, L(5, 9)));
+    texto('De você, exige prova.', W / 2, 1380, 62, COR.texto, 900, 'center', entra(t, L(6, 10)));
+    texto('De quem opera, aceita a palavra.', W / 2, 1470, 54, COR.destaque, 900, 'center', entra(t, L(8, 12.5)));
+    ALFA = 1; rodape('diário inteiro de 400 seções sorteadas do 2º turno; 14,4 milhões, entre 13,2 e 15,6');
+  },
+  n7_declarada(t, d) {
+    ALFA = SOME(t, d);
+    texto('o que a gente tem hoje', W / 2, 330, 44, COR.fraco, 700, 'center', entra(t, 0.2));
+    texto('ELEIÇÃO', W / 2, 520, 130, COR.texto, 900, 'center', entra(t, 0.4));
+    const kP = entra(t, L(1, 2)), kR = suave(fase(t, L(1, 2) + 0.5, 0.45));
+    texto('PROVADA', W / 2, 700, 150, rgba(COR.texto, 0.55), 900, 'center', kP);
+    g.save(); g.globalAlpha = clamp(kP * ALFA); g.strokeStyle = COR.erro; g.lineWidth = 16; g.lineCap = 'round';
+    g.beginPath(); g.moveTo(170, 706); g.lineTo(170 + 740 * kR, 706); g.stroke(); g.restore();
+    const kD = entra(t, L(2, 4.5));
+    texto('DECLARADA', W / 2, 900 + (1 - kD) * 40, 158, COR.destaque, 900, 'center', kD);
+    texto('o resultado pode estar certo', W / 2, 1130, 46, COR.texto, 700, 'center', entra(t, L(3, 7)));
+    texto('mas ninguém fora do TSE', W / 2, 1230, 54, COR.texto, 900, 'center', entra(t, L(4, 9)));
+    texto('consegue conferir', W / 2, 1310, 54, COR.erro, 900, 'center', entra(t, L(5, 10.5)));
+    const kA = entra(t, L(6, 11.5));
+    caixa(170, 1410, 740, 96, 48, rgba(COR.destaque, 0.14), kA, COR.destaque, 3);
+    texto('dá para resolver amanhã', W / 2, 1460, 42, COR.destaque, 900, 'center', kA);
+    ALFA = 1;
+  },
+  n8_publica(t, d) {
+    const tCoro = L(11, 16), tFim = L(13, 21);
+    const carimbo = (x, y, k) => {
+      if (k <= 0) return;
+      g.save(); g.translate(x, y); g.rotate(-0.07); const e = 1 + (1 - k) * 0.6; g.scale(e, e); g.globalAlpha = clamp(k * ALFA);
+      g.fillStyle = COR.erro; g.beginPath(); g.roundRect(-190, -44, 380, 88, 12); g.fill();
+      g.font = `900 46px "${FONTE}"`; g.fillStyle = '#FFFFFF'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('PUBLICA, TSE', 0, 3); g.restore();
+    };
+    // 1) os três documentos, cada um carimbado
+    ALFA = 1 - suave(fase(t, tCoro - 0.5, 0.4));
+    if (ALFA > 0) {
+      titulo('O TSE tem tudo guardado', t, 0.1, 240, 56);
+      const it = [['a lista de quem foi convocado', 'para cada mesa', L(0, 0.2), L(2, 4)], ['o caderno que cada eleitor', 'assinou', L(3, 5.5), L(5, 8)], ['as digitais que a urna guardou', 'de quem liberou cada voto', L(6, 9.5), L(8, 13.5)]];
+      it.forEach(([a, b, t0, tc], i) => {
+        const k = entra(t, t0), y = 360 + i * 330;
+        caixa(60, y, 960, 280, 28, COR.cartao, k, 'rgba(255,255,255,0.14)');
+        cadeado(140, y + 110, 70, COR.fraco, k);
+        texto(a, 230, y + 86, 42, COR.texto, 800, 'left', k);
+        texto(b, 230, y + 144, 38, COR.fraco, 700, 'left', k);
+        carimbo(770, y + 216, saida(fase(t, tc - 0.05, 0.3)));
+      });
+      texto('em vez de chamar de boato, mostra', W / 2, 1400, 44, COR.destaque, 800, 'center', entra(t, L(9, 14)));
+    }
+    // 2) a frase do fecho
+    ALFA = (1 - suave(fase(t, tFim - 0.5, 0.4))) * suave(fase(t, tCoro - 0.1, 0.4));
+    if (ALFA > 0) {
+      texto('Confiança não se pede.', W / 2, 760, 78, COR.texto, 900, 'center', entra(t, tCoro));
+      texto('Se confere.', W / 2, 900, 120, COR.destaque, 900, 'center', entra(t, L(12, 18.5)));
+    }
+    // 3) o coro
+    ALFA = 1;
+    const kF = entra(t, tFim);
+    if (kF > 0) {
+      const pulso = 1 + 0.025 * Math.sin((t - tFim) * 5);
+      g.save(); g.translate(W / 2, 760); g.scale(pulso, pulso); g.globalAlpha = clamp(kF);
+      g.fillStyle = COR.erro; g.beginPath(); g.roundRect(-460, -260, 920, 520, 36); g.fill(); g.restore();
+      texto('PUBLICA,', W / 2, 670, 170 * pulso, '#FFFFFF', 900, 'center', kF);
+      texto('TSE', W / 2, 870, 230 * pulso, '#FFFFFF', 900, 'center', kF);
+      texto('#PublicaTSE', W / 2, 1150, 76, COR.destaque, 900, 'center', entra(t, L(14, 22.5)));
+      texto('compartilha e comenta', W / 2, 1270, 50, COR.texto, 800, 'center', entra(t, L(14, 22.5)));
+      texto('“publica, TSE”', W / 2, 1350, 50, COR.texto, 800, 'center', entra(t, L(15, 24)));
+    }
+    rodape('diário público das urnas (TSE); método e números abertos', 1);
   },
 };
 

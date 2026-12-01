@@ -1,0 +1,425 @@
+{
+ "versao": "Vídeo 2, parte 2, versão B (Publica, TSE), aprovada em 01/12/2026",
+ "cenas": [
+  {
+   "tipo": "n1_abertura",
+   "texto": "Catorze milhões de votos entraram na confiança de quem estava na mesa. A eleição foi decidida por quatro vírgula quatro milhões. Cabe três vezes a margem dentro dessa falha. Agora, a pergunta que todo mundo me fez.",
+   "legendas": [
+    [
+     "Catorze milhões de votos",
+     "14 milhões de votos"
+    ],
+    [
+     "entraram na confiança de quem estava na mesa.",
+     "entraram na confiança de quem estava na mesa."
+    ],
+    [
+     "A eleição foi decidida",
+     "A eleição foi decidida"
+    ],
+    [
+     "por quatro vírgula quatro milhões.",
+     "por 4,4 milhões."
+    ],
+    [
+     "Cabe três vezes a margem",
+     "Cabe 3 vezes a margem"
+    ],
+    [
+     "dentro dessa falha.",
+     "dentro dessa falha."
+    ],
+    [
+     "Agora, a pergunta",
+     "Agora, a pergunta"
+    ],
+    [
+     "que todo mundo me fez.",
+     "que todo mundo me fez."
+    ]
+   ]
+  },
+  {
+   "tipo": "s8_prova",
+   "texto": "Isso prova que houve fraude? Não. E eu preciso ser honesto. Se alguém tivesse usado essa porta para votar no lugar de quem faltou, as seções mais expostas teriam mais gente votando e mais voto para um lado. Eu medi. Elas não tiveram mais comparecimento nem mais voto para um lado que as vizinhas do mesmo prédio. E da urna para fora, o boletim impresso e a soma oficial batem. Eu não achei sinal de que essa porta foi usada.",
+   "legendas": [
+    [
+     "Isso prova que houve fraude?",
+     "Isso prova que houve fraude?"
+    ],
+    [
+     "Não.",
+     "Não."
+    ],
+    [
+     "E eu preciso ser honesto.",
+     "E eu preciso ser honesto."
+    ],
+    [
+     "Se alguém tivesse usado essa porta",
+     "Se alguém tivesse usado essa porta"
+    ],
+    [
+     "para votar no lugar de quem faltou,",
+     "para votar no lugar de quem faltou,"
+    ],
+    [
+     "as seções mais expostas teriam mais gente votando",
+     "as seções mais expostas teriam mais gente votando"
+    ],
+    [
+     "e mais voto para um lado.",
+     "e mais voto para um lado."
+    ],
+    [
+     "Eu medi.",
+     "Eu medi."
+    ],
+    [
+     "Elas não tiveram mais comparecimento",
+     "Elas não tiveram mais comparecimento"
+    ],
+    [
+     "nem mais voto para um lado",
+     "nem mais voto para um lado"
+    ],
+    [
+     "que as vizinhas do mesmo prédio.",
+     "que as vizinhas do mesmo prédio."
+    ],
+    [
+     "E da urna para fora,",
+     "E da urna para fora,"
+    ],
+    [
+     "o boletim impresso e a soma oficial batem.",
+     "o boletim impresso e a soma oficial batem."
+    ],
+    [
+     "Eu não achei sinal",
+     "Eu não achei sinal"
+    ],
+    [
+     "de que essa porta foi usada.",
+     "de que essa porta foi usada."
+    ]
+   ]
+  },
+  {
+   "tipo": "n3_ponte",
+   "texto": "Só que não achar sinal não é provar que não aconteceu. E é aqui que fica sério.",
+   "legendas": [
+    [
+     "Só que não achar sinal",
+     "Só que não achar sinal"
+    ],
+    [
+     "não é provar que não aconteceu.",
+     "não é provar que não aconteceu."
+    ],
+    [
+     "E é aqui que fica sério.",
+     "E é aqui que fica sério."
+    ]
+   ]
+  },
+  {
+   "tipo": "s9_gravidade",
+   "texto": "Então qual é a gravidade? É que ninguém de fora consegue provar que ela não foi usada. A urna não sabe quem a operou. O que garante esses catorze milhões de votos está fora dela: o caderno que o eleitor assina, a lista dos mesários convocados e as digitais que a urna guardou. Nada disso é público. A urna foi feita para desconfiar do eleitor e confiar em quem a opera.",
+   "legendas": [
+    [
+     "Então qual é a gravidade?",
+     "Então qual é a gravidade?"
+    ],
+    [
+     "É que ninguém de fora consegue provar",
+     "É que ninguém de fora consegue provar"
+    ],
+    [
+     "que ela não foi usada.",
+     "que ela não foi usada."
+    ],
+    [
+     "A urna não sabe quem a operou.",
+     "A urna não sabe quem a operou."
+    ],
+    [
+     "O que garante esses catorze milhões de votos",
+     "O que garante esses 14 milhões de votos"
+    ],
+    [
+     "está fora dela:",
+     "está fora dela:"
+    ],
+    [
+     "o caderno que o eleitor assina,",
+     "o caderno que o eleitor assina,"
+    ],
+    [
+     "a lista dos mesários convocados",
+     "a lista dos mesários convocados"
+    ],
+    [
+     "e as digitais que a urna guardou.",
+     "e as digitais que a urna guardou."
+    ],
+    [
+     "Nada disso é público.",
+     "Nada disso é público."
+    ],
+    [
+     "A urna foi feita para desconfiar do eleitor",
+     "A urna foi feita para desconfiar do eleitor"
+    ],
+    [
+     "e confiar em quem a opera.",
+     "e confiar em quem a opera."
+    ]
+   ]
+  },
+  {
+   "tipo": "n5_apelo",
+   "texto": "Pensa no que isso significa. Você enfrentou fila, pôs o dedo, e a urna conferiu você. Quem liberou catorze milhões de votos, ela não conferiu. De você ela exige prova. De quem opera, ela aceita a palavra.",
+   "legendas": [
+    [
+     "Pensa no que isso significa.",
+     "Pensa no que isso significa."
+    ],
+    [
+     "Você enfrentou fila,",
+     "Você enfrentou fila,"
+    ],
+    [
+     "pôs o dedo,",
+     "pôs o dedo,"
+    ],
+    [
+     "e a urna conferiu você.",
+     "e a urna conferiu você."
+    ],
+    [
+     "Quem liberou catorze milhões de votos,",
+     "Quem liberou 14 milhões de votos,"
+    ],
+    [
+     "ela não conferiu.",
+     "ela não conferiu."
+    ],
+    [
+     "De você ela exige prova.",
+     "De você ela exige prova."
+    ],
+    [
+     "De quem opera,",
+     "De quem opera,"
+    ],
+    [
+     "ela aceita a palavra.",
+     "ela aceita a palavra."
+    ]
+   ]
+  },
+  {
+   "tipo": "s10_possib",
+   "texto": "E fica uma pergunta. Se a urna confia assim em quem a opera, onde mais ela confia? Uma coisa eu já achei: o relógio da urna é digitado à mão por quem a prepara, em todas as quatrocentas que eu sorteei. O resto eu digo como possibilidade, não como afirmação. Pode ser que ninguém confira depois as digitais que a urna guarda. Se conferisse, esses milhares de números errados já seriam conhecidos. Pode ser que o cadastro tenha falhas, e a urna obedece ao cadastro. E pode haver erro no próprio programa: a urna confere que o programa é o que o TSE assinou, não que ele conta certo. Eu não tenho nenhum indício disso. Mas nenhum dado público permite descartar.",
+   "legendas": [
+    [
+     "E fica uma pergunta.",
+     "E fica uma pergunta."
+    ],
+    [
+     "Se a urna confia assim em quem a opera,",
+     "Se a urna confia assim em quem a opera,"
+    ],
+    [
+     "onde mais ela confia?",
+     "onde mais ela confia?"
+    ],
+    [
+     "Uma coisa eu já achei:",
+     "Uma coisa eu já achei:"
+    ],
+    [
+     "o relógio da urna é digitado à mão",
+     "o relógio da urna é digitado à mão"
+    ],
+    [
+     "por quem a prepara,",
+     "por quem a prepara,"
+    ],
+    [
+     "em todas as quatrocentas que eu sorteei.",
+     "em todas as 400 que eu sorteei."
+    ],
+    [
+     "O resto eu digo como possibilidade,",
+     "O resto eu digo como possibilidade,"
+    ],
+    [
+     "não como afirmação.",
+     "não como afirmação."
+    ],
+    [
+     "Pode ser que ninguém confira depois",
+     "Pode ser que ninguém confira depois"
+    ],
+    [
+     "as digitais que a urna guarda.",
+     "as digitais que a urna guarda."
+    ],
+    [
+     "Se conferisse,",
+     "Se conferisse,"
+    ],
+    [
+     "esses milhares de números errados",
+     "esses milhares de números errados"
+    ],
+    [
+     "já seriam conhecidos.",
+     "já seriam conhecidos."
+    ],
+    [
+     "Pode ser que o cadastro tenha falhas,",
+     "Pode ser que o cadastro tenha falhas,"
+    ],
+    [
+     "e a urna obedece ao cadastro.",
+     "e a urna obedece ao cadastro."
+    ],
+    [
+     "E pode haver erro no próprio programa:",
+     "E pode haver erro no próprio programa:"
+    ],
+    [
+     "a urna confere que o programa",
+     "a urna confere que o programa"
+    ],
+    [
+     "é o que o TSE assinou,",
+     "é o que o TSE assinou,"
+    ],
+    [
+     "não que ele conta certo.",
+     "não que ele conta certo."
+    ],
+    [
+     "Eu não tenho nenhum indício disso.",
+     "Eu não tenho nenhum indício disso."
+    ],
+    [
+     "Mas nenhum dado público permite descartar.",
+     "Mas nenhum dado público permite descartar."
+    ]
+   ]
+  },
+  {
+   "tipo": "n7_declarada",
+   "texto": "Então o que a gente tem hoje não é uma eleição provada. É uma eleição declarada. O resultado pode estar certo. Mas ninguém fora do TSE consegue conferir. E dá para resolver isso amanhã.",
+   "legendas": [
+    [
+     "Então o que a gente tem hoje",
+     "Então o que a gente tem hoje"
+    ],
+    [
+     "não é uma eleição provada.",
+     "não é uma eleição provada."
+    ],
+    [
+     "É uma eleição declarada.",
+     "É uma eleição declarada."
+    ],
+    [
+     "O resultado pode estar certo.",
+     "O resultado pode estar certo."
+    ],
+    [
+     "Mas ninguém fora do TSE",
+     "Mas ninguém fora do TSE"
+    ],
+    [
+     "consegue conferir.",
+     "consegue conferir."
+    ],
+    [
+     "E dá para resolver isso amanhã.",
+     "E dá para resolver isso amanhã."
+    ]
+   ]
+  },
+  {
+   "tipo": "n8_publica",
+   "texto": "O TSE tem a lista de quem foi convocado para cada mesa. Publica, TSE. Tem o caderno que cada eleitor assinou. Publica, TSE. Tem as digitais que a urna guardou de quem liberou cada voto. Publica, TSE. Em vez de chamar a pergunta de boato, mostra. Eleição não se garante pedindo confiança. Se garante deixando conferir. Se você também quer conferir, compartilha esse vídeo e escreve nos comentários: publica, TSE.",
+   "legendas": [
+    [
+     "O TSE tem a lista",
+     "O TSE tem a lista"
+    ],
+    [
+     "de quem foi convocado para cada mesa.",
+     "de quem foi convocado para cada mesa."
+    ],
+    [
+     "Publica, TSE.",
+     "Publica, TSE."
+    ],
+    [
+     "Tem o caderno",
+     "Tem o caderno"
+    ],
+    [
+     "que cada eleitor assinou.",
+     "que cada eleitor assinou."
+    ],
+    [
+     "Publica, TSE.",
+     "Publica, TSE."
+    ],
+    [
+     "Tem as digitais que a urna guardou",
+     "Tem as digitais que a urna guardou"
+    ],
+    [
+     "de quem liberou cada voto.",
+     "de quem liberou cada voto."
+    ],
+    [
+     "Publica, TSE.",
+     "Publica, TSE."
+    ],
+    [
+     "Em vez de chamar a pergunta de boato,",
+     "Em vez de chamar a pergunta de boato,"
+    ],
+    [
+     "mostra.",
+     "mostra."
+    ],
+    [
+     "Eleição não se garante pedindo confiança.",
+     "Eleição não se garante pedindo confiança."
+    ],
+    [
+     "Se garante deixando conferir.",
+     "Se garante deixando conferir."
+    ],
+    [
+     "Se você também quer conferir,",
+     "Se você também quer conferir,"
+    ],
+    [
+     "compartilha esse vídeo",
+     "compartilha esse vídeo"
+    ],
+    [
+     "e escreve nos comentários:",
+     "e escreve nos comentários:"
+    ],
+    [
+     "publica, TSE.",
+     "publica, TSE."
+    ]
+   ]
+  }
+ ]
+}
